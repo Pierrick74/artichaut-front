@@ -1,0 +1,31 @@
+# Structure minimale
+image: node:20
+
+stages:
+  - build
+  - test
+  - deploy
+
+build-job:
+  stage: build
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@latest --activate
+  script:
+    - echo "Building the application"
+    - pnpm install
+    - pnpm run build
+
+test-job:
+  stage: test
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@latest --activate
+  script:
+    - echo "Running tests"
+    - pnpm test
+
+deploy-job:
+  stage: deploy
+  script:
+    - echo "Deploying to production"
