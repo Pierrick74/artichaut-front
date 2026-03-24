@@ -1,12 +1,10 @@
-<script lang="ts">
+<script setup, lang="ts">
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { MailIcon } from 'lucide-vue-next'
-import { AuthentificationService } from '@/service/AuthentificationService'
-import { useCookies } from 'vue3-cookies'
-
-const { cookies } = useCookies()
+import { mapStores } from 'pinia'
+import { useAuthentificationStore } from '@/stores/authentificationStore'
 
 export default {
   components: { InputGroupAddon, InputGroupInput, InputGroup, MailIcon, Input, Button },
@@ -14,19 +12,26 @@ export default {
     return {
       email: '',
       password: '',
-      token: 'token',
     }
   },
   methods: {
-    handleLogin() {
-      AuthentificationService.login(this.email, this.password)
-        .then(() => {
-          //this.$router.push('/')
-          this.token = cookies.get('token')
-        })
-        .catch((error) => {
-          console.error('Login failed:', error)
-        })
+    async handleLogin() {
+      try {
+        const store = useAuthentificationStore()
+        await store.login(this.email, this.password)
+      } catch (error) {
+        console.error('Login failed:', error)
+      }
+    },
+    removeLogin() {
+      const store = useAuthentificationStore()
+      store.removetoken()
+    },
+  },
+  computed: {
+    token() {
+      const store = useAuthentificationStore()
+      return store.token
     },
   },
 }
@@ -45,8 +50,9 @@ export default {
         </InputGroup>
         <Input v-model="password" type="password" placeholder="Password" />
         <Button type="submit" @click="handleLogin"> Connexion </Button>
+        <Button type="submit" @click="removeLogin"> Remove </Button>
         <p class="m-auto">Pas de compte?, <span>créer un compte</span></p>
-        <p class="m-auto">{{ token }}</p>
+        <p class="m-auto">isAuthenticate: {{ token }}</p>
       </div>
     </div>
   </main>

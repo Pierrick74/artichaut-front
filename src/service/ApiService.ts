@@ -1,8 +1,6 @@
 import axios from 'axios'
-import { useCookies } from 'vue3-cookies'
 import router from '@/router'
-
-const { cookies } = useCookies()
+import { useAuthentificationStore } from '@/stores/authentificationStore'
 
 const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -12,7 +10,8 @@ const apiClient = axios.create({
 })
 
 apiClient.interceptors.request.use((config) => {
-  const token = cookies.get('token')
+  const store = useAuthentificationStore()
+  const token = store.token
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
@@ -24,7 +23,9 @@ apiClient.interceptors.response.use(
     return response
   },
   async (error) => {
+    const store = useAuthentificationStore()
     if (error.response?.status === 401) {
+      store.removetoken
       router.push({ path: '/' })
     }
     return Promise.reject(error)
