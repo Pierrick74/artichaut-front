@@ -7,21 +7,25 @@ export const useAuthentificationStore = defineStore('authentification', {
   state: () => ({
     token: '',
     role: 'Client',
+    name: '',
+    surname: '',
+    email: '',
   }),
   //comme les methodes
   actions: {
     async login(email: string, password: string) {
       const response = await AuthentificationService.login(email, password)
-      console.log('Login response:', response.data.token)
-      const mytoken = response.data.token
-      console.log('Login mytoken save:', mytoken)
-      this.token = mytoken
-      console.log('Login token save:', this.token)
+      this.token = response.data.token
+      this.role = response.data.role
+      this.name = response.data.nameUser
+      this.surname = response.data.surnameUser
     },
-    removetoken() {
-      console.log('remove ici')
+    removeToken() {
       this.token = ''
-      console.log('remove token', this.token)
+      this.role = 'Client'
+      this.name = ''
+      this.surname = ''
+      this.email = ''
     },
   },
   //comme du computed

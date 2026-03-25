@@ -2,6 +2,9 @@ import axios from 'axios'
 import router from '@/router'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 
+let _store: ReturnType<typeof useAuthentificationStore> | null = null
+const getStore = () => (_store ??= useAuthentificationStore())
+
 const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   headers: {
@@ -10,8 +13,7 @@ const apiClient = axios.create({
 })
 
 apiClient.interceptors.request.use((config) => {
-  const store = useAuthentificationStore()
-  const token = store.token
+  const token = getStore().token
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
@@ -23,9 +25,8 @@ apiClient.interceptors.response.use(
     return response
   },
   async (error) => {
-    const store = useAuthentificationStore()
     if (error.response?.status === 401) {
-      store.removetoken
+      getStore().removeToken
       router.push({ path: '/' })
     }
     return Promise.reject(error)

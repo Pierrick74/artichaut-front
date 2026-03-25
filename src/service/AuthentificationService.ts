@@ -1,3 +1,4 @@
+import { useAuthentificationStore } from '@/stores/authentificationStore'
 import apiClient from './ApiService'
 import { useCookies } from 'vue3-cookies'
 
@@ -9,6 +10,8 @@ export const AuthentificationService = {
     const token = response.data.token
     if (token) {
       cookies.set('token', token)
+      const store = useAuthentificationStore()
+      store.email = email
     }
     return response
   },
