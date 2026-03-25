@@ -20,6 +20,14 @@ export const useAuthentificationStore = defineStore('authentification', {
 			this.name = response.data.nameUser
 			this.surname = response.data.surnameUser
 		},
+		async create(name: string, surname: string, email: string, password: string) {
+			const response = await AuthentificationService.create(name, surname, email, password)
+			this.token = response.data.token
+			this.role = response.data.role
+			this.name = response.data.nameUser
+			this.surname = response.data.surnameUser
+			this.email = email
+		},
 		removeToken() {
 			this.token = ''
 			this.role = 'Client'

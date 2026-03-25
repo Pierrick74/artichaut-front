@@ -59,23 +59,11 @@ src/
     └── AboutView.vue
 ```
 
-## Store authentification (`useAuthentificationStore`)
+## Store
 
-État : `token`, `role`, `name`, `surname`, `email`
-
-Actions :
-- `login(email, password)` — appelle l'API, stocke token/role/name/surname
-- `removeToken()` — vide tout le state
-
-Getter : `isAuthenticate` — `true` si token non vide
+les composants passe par des store qui appel des service qui appel l'apiService
 
 ## Routing
-
-| Path         | Vue              | Meta                                  | Description               |
-|--------------|------------------|---------------------------------------|---------------------------|
-| `/`          | HomeView         | —                                     | Formulaire de connexion   |
-| `/dashboard` | DashboardView    | requiresAuth, requiresAdmin           | Page accueil post-login   |
-| `/about`     | AboutView        | —                                     | Page about                |
 
 Guard `beforeEach` : redirige vers `/` si non authentifié ou rôle hors `['ADMIN', 'SUPER_ADMIN']`.
 `RouteMeta` typé via `declare module 'vue-router'` dans `index.ts`.

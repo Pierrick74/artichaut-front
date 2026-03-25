@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import DashboardView from '@/views/DashboardView.vue'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
+import CreateAcountView from '@/views/CreateAcountView.vue'
 
 declare module 'vue-router' {
 	interface RouteMeta {
@@ -10,7 +11,7 @@ declare module 'vue-router' {
 	}
 }
 
-const ADMIN_ROLES = ['ADMIN', 'SUPER_ADMIN']
+const ADMIN_ROLES = ['ADMIN', 'SUPER_ADMIN', 'CLIENT']
 
 const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
@@ -25,6 +26,11 @@ const router = createRouter({
 			name: 'dashboard',
 			component: DashboardView,
 			meta: { requiresAuth: true, requiresAdmin: true },
+		},
+		{
+			path: '/acount',
+			name: 'createAcount',
+			component: CreateAcountView,
 		},
 		{
 			path: '/about',
