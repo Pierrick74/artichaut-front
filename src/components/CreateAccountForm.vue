@@ -34,7 +34,12 @@ export default {
 			try {
 				const store = useAuthentificationStore()
 				await store.create(this.name, this.surname, this.email, this.password)
-				router.push('/dashboard')
+				const role = store.role
+				if (role == 'CLIENT') {
+					router.push('/profile')
+				} else {
+					router.push('/dashboard')
+				}
 			} catch {
 				this.errorMessage = 'Une erreur est survenue, veuillez réessayer.'
 			}

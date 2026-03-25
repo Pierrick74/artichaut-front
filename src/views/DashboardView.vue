@@ -25,7 +25,9 @@ export default {
 
 <template>
 	<div class="flex flex-col items-center justify-center min-h-screen gap-6">
-		<h1 class="text-3xl font-bold text-brand-primary">Bonjour {{ name }} {{ surname }} !</h1>
+		<h1 class="text-3xl font-bold text-brand-primary">
+			Bonjour dashboard {{ name }} {{ surname }} !
+		</h1>
 		<Button
 			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
 			@click="handleLogout"

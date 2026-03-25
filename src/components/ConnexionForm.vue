@@ -23,7 +23,12 @@ export default {
 			try {
 				const store = useAuthentificationStore()
 				await store.login(this.email, this.password)
-				router.push('/dashboard')
+				const role = store.role
+				if (role == 'CLIENT') {
+					router.push('/profile')
+				} else {
+					router.push('/dashboard')
+				}
 			} catch {
 				this.loginFailed = true
 			}
