@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { MailIcon } from 'lucide-vue-next'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
+import router from '@/router'
 
 export default {
   components: { InputGroupAddon, InputGroupInput, InputGroup, MailIcon, Input, Button },
@@ -22,6 +23,7 @@ export default {
       try {
         const store = useAuthentificationStore()
         await store.login(this.email, this.password)
+        router.push('/dashboard')
       } catch {
         this.loginFailed = true
       }
