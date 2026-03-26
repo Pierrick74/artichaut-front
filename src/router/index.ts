@@ -1,9 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-import DashboardView from '@/views/DashboardView.vue'
+import HomeView from '../views/profile/ConnexionView.vue'
+import DashboardView from '@/views/dashboard/DashboardView.vue'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
-import CreateAcountView from '@/views/CreateAcountView.vue'
-import ProfileView from '@/views/ProfileView.vue'
+import CreateAcountView from '@/views/profile/CreateAcountView.vue'
+import ProfileView from '@/views/profile/ProfileView.vue'
+import LandingView from '@/views/showcase/LandingView.vue'
+import RoomsView from '@/views/showcase/RoomsView.vue'
+import ServicesView from '@/views/showcase/ServicesView.vue'
+import NewsletterView from '@/views/showcase/NewsletterView.vue'
+import ConnexionView from '../views/profile/ConnexionView.vue'
+import BookingSelectView from '@/views/booking/BookingSelectView.vue'
+import BookingRoomsView from '@/views/booking/BookingRoomsView.vue'
+import BookingOptionView from '@/views/booking/BookingOptionView.vue'
+import BookingInformationView from '@/views/booking/BookingInformationView.vue'
+import BookingPaiementView from '@/views/booking/BookingPaiementView.vue'
+import BookingSummaryView from '@/views/booking/BookingSummaryView.vue'
+import UserAdminView from '@/views/dashboard/UserAdminView.vue'
+import RoomsAdminView from '@/views/dashboard/RoomsAdminView.vue'
+import OptionRoomsAdminView from '@/views/dashboard/OptionRoomsAdminView.vue'
+import ServiceOptionAdminView from '@/views/dashboard/ServiceOptionAdminView.vue'
+import BookingListAdminView from '@/views/dashboard/BookingListAdminView.vue'
+import BookingUpdateAdminView from '@/views/dashboard/BookingUpdateAdminView.vue'
 
 declare module 'vue-router' {
 	interface RouteMeta {
@@ -22,32 +39,117 @@ const router = createRouter({
 		{
 			path: '/',
 			name: 'home',
-			component: HomeView,
+			component: LandingView,
 		},
 		{
-			path: '/dashboard',
+			path: '/chambres',
+			name: 'rooms',
+			component: RoomsView,
+		},
+		{
+			path: '/services',
+			name: 'services',
+			component: ServicesView,
+		},
+		{
+			path: '/actualités',
+			name: 'actualités',
+			component: NewsletterView,
+		},
+		{
+			path: '/connexion',
+			name: 'connexion',
+			component: ConnexionView,
+		},
+		{
+			path: '/profil',
+			name: 'profil',
+			component: ProfileView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: '/inscription',
+			name: 'createAcount',
+			component: CreateAcountView,
+		},
+		{
+			path: 'booking/selection-date',
+			name: 'selection-date',
+			component: BookingSelectView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: 'booking/selection-chambre',
+			name: 'selection-date',
+			component: BookingRoomsView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: 'booking/selection-option-chambre',
+			name: 'selection-option-chambre',
+			component: BookingOptionView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: 'booking/resume',
+			name: 'resume',
+			component: BookingInformationView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: 'booking/paiement',
+			name: 'repaiementsume',
+			component: BookingPaiementView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: 'booking/validation',
+			name: 'validation',
+			component: BookingSummaryView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: '/admin/resume',
 			name: 'dashboard',
 			component: DashboardView,
 			meta: { requiresAuth: true, requiresAdmin: true },
 		},
 		{
-			path: '/profile',
-			name: 'profile',
-			component: ProfileView,
-			meta: { requiresAuth: true, requiresClient: true },
+			path: '/admin/user',
+			name: 'adminUser',
+			component: UserAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
 		},
 		{
-			path: '/acount',
-			name: 'createAcount',
-			component: CreateAcountView,
+			path: '/admin/rooms',
+			name: 'adminRooms',
+			component: RoomsAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
 		},
 		{
-			path: '/about',
-			name: 'about',
-			// route level code-splitting
-			// this generates a separate chunk (About.[hash].js) for this route
-			// which is lazy-loaded when the route is visited.
-			component: () => import('../views/AboutView.vue'),
+			path: '/admin/rooms/option',
+			name: 'adminRoomsOption',
+			component: OptionRoomsAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
+		},
+		{
+			path: '/admin/services',
+			name: 'adminService',
+			component: ServiceOptionAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
+		},
+		{
+			path: '/admin/reservation',
+			name: 'adminreservation',
+			component: BookingListAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
+		},
+		//TODO a modifier
+		{
+			path: '/admin/reservation/:BookingId?',
+			name: 'adminreservation',
+			component: BookingUpdateAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
 		},
 	],
 })
