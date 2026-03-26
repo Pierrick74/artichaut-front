@@ -9,7 +9,7 @@ export default {
 		handleLogout() {
 			const store = useAuthentificationStore()
 			store.removeToken()
-			router.push('/')
+			router.push('/connexion')
 		},
 	},
 	computed: {

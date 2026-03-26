@@ -36,9 +36,9 @@ export default {
 				await store.create(this.name, this.surname, this.email, this.password)
 				const role = store.role
 				if (role == 'CLIENT') {
-					router.push('/profile')
+					router.push('/profil')
 				} else {
-					router.push('/dashboard')
+					router.push('/admin/resume')
 				}
 			} catch {
 				this.errorMessage = 'Une erreur est survenue, veuillez réessayer.'
