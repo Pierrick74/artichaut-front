@@ -110,3 +110,4 @@ export default {
 		</div>
 	</div>
 </template>
+<img :src="logoArtichaut" alt="Artichaut" class="h-16 object-contain" />

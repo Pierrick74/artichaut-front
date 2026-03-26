@@ -21,6 +21,7 @@ import OptionRoomsAdminView from '@/views/dashboard/OptionRoomsAdminView.vue'
 import ServiceOptionAdminView from '@/views/dashboard/ServiceOptionAdminView.vue'
 import BookingListAdminView from '@/views/dashboard/BookingListAdminView.vue'
 import BookingUpdateAdminView from '@/views/dashboard/BookingUpdateAdminView.vue'
+import ProfileNotAllowed from '@/views/profile/ProfileNotAllowed.vue'
 
 declare module 'vue-router' {
 	interface RouteMeta {
@@ -66,6 +67,11 @@ const router = createRouter({
 			name: 'profil',
 			component: ProfileView,
 			meta: { requiresAuth: true },
+		},
+		{
+			path: '/profil/role-erreur',
+			name: 'erreurProfile',
+			component: ProfileNotAllowed,
 		},
 		{
 			path: '/inscription',
@@ -161,10 +167,10 @@ router.beforeEach((to) => {
 			return { name: 'home' }
 		}
 		if (to.meta.requiresAdmin && !ADMIN_ROLES.includes(store.role)) {
-			return { name: 'home' }
+			return { name: 'erreurProfile' }
 		}
 		if (to.meta.requiresClient && !CLIENT_ROLES.includes(store.role)) {
-			return { name: 'home' }
+			return { name: 'erreurProfile' }
 		}
 	}
 })
