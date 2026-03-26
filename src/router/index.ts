@@ -82,7 +82,7 @@ const router = createRouter({
 			path: '/booking/selection-chambre',
 			name: 'selection-chambre',
 			component: BookingRoomsView,
-			meta: { requiresAuth: true },
+			//meta: { requiresAuth: true },
 		},
 		{
 			path: '/booking/selection-option-chambre',
