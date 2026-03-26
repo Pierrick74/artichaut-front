@@ -27,6 +27,24 @@ export default {
 				this.errorMessage = 'Veuillez remplir tous les champs.'
 				return
 			}
+			const nameRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/
+			if (!nameRegex.test(this.name)) {
+				this.errorMessage = 'Le nom doit contenir entre 2 et 50 caractères alphabétiques.'
+				return
+			}
+			if (!nameRegex.test(this.surname)) {
+				this.errorMessage = 'Le prénom doit contenir entre 2 et 50 caractères alphabétiques.'
+				return
+			}
+			const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+			if (!emailRegex.test(this.email)) {
+				this.errorMessage = 'Veuillez entrer une adresse email valide.'
+				return
+			}
+			if (this.password.length < 8) {
+				this.errorMessage = 'Le mot de passe doit contenir au moins 8 caractères.'
+				return
+			}
 			if (this.password !== this.password2) {
 				this.errorMessage = 'Les mots de passe ne correspondent pas.'
 				return
@@ -40,8 +58,11 @@ export default {
 				} else {
 					router.push('/admin/resume')
 				}
-			} catch {
-				this.errorMessage = 'Une erreur est survenue, veuillez réessayer.'
+			} catch (error: any) {
+				this.errorMessage =
+					error.response?.data?.error ||
+					error.response?.data?.message ||
+					'Une erreur est survenue, veuillez réessayer.'
 			}
 		},
 		removeLogin() {
