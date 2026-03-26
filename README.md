@@ -1,6 +1,6 @@
 # Artichaut Front
 
-Application frontend construite avec Nuxt 4 et Vue 3.
+Application frontend construite avec Vue 3 et Vite.
 
 ## Prérequis
 
@@ -15,7 +15,7 @@ pnpm install
 
 ## Développement
 
-Lancer le serveur de développement sur `http://localhost:3000` :
+Lancer le serveur de développement sur `http://localhost:5173` :
 
 ```bash
 pnpm dev
@@ -46,7 +46,7 @@ docker run -p 80:80 artichaut-front
 
 ## Stack technique
 
-- **Nuxt 4** - Framework Vue fullstack
 - **Vue 3** - Framework JavaScript
+- **Vite** - Bundler et serveur de développement
 - **TypeScript** - Typage statique
 - **pnpm** - Gestionnaire de paquets
