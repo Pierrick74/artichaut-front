@@ -33,11 +33,13 @@ export default {
 		</div>
 		<div class="flex flex-col justify-start gap-6">
 			<p class="text-brand-primary text-xl uppercase">POUR EN SAVOIR PLUS</p>
-			<p class="text-brand-primary">Accès & contact</p>
-			<p class="text-brand-primary">Mobilité réduite</p>
-			<p class="text-brand-primary">Presse</p>
-			<p class="text-brand-primary">Recrutement</p>
-			<p class="text-brand-primary">Gallerie Photos</p>
+			<span class="flex flex-col gap-2">
+				<p class="text-brand-primary">Accès & contact</p>
+				<p class="text-brand-primary">Mobilité réduite</p>
+				<p class="text-brand-primary">Presse</p>
+				<p class="text-brand-primary">Recrutement</p>
+				<p class="text-brand-primary">Gallerie Photos</p>
+			</span>
 		</div>
 		<div class="col-span-2 flex w-full flex-col gap-4">
 			<p class="text-brand-primary text-xl uppercase">SUIVEZ-nous</p>
