@@ -1,10 +1,11 @@
 <script lang="ts">
 import BookingSummaryToolbarre from '@/components/booking/BookingSummaryToolbarre.vue'
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
+import Footer from '@/components/layout/Footer.vue'
 
 export default {
 	name: 'BookingLayout',
-	components: { BookingSummaryToolbarre },
+	components: { BookingSummaryToolbarre, Footer },
 	data() {
 		return { logoArtichaut }
 	},
@@ -24,6 +25,7 @@ export default {
 			</div>
 			<BookingSummaryToolbarre />
 			<router-view />
+			<Footer />
 		</div>
 	</div>
 </template>

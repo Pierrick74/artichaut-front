@@ -76,7 +76,7 @@ const router = createRouter({
 		{
 			path: '/booking',
 			component: BookingLayout,
-			meta: { requiresAuth: true },
+			//meta: { requiresAuth: true },
 			children: [
 				{
 					path: 'selection-date',
