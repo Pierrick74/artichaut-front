@@ -1,0 +1,115 @@
+<script lang="ts">
+import { Users, Expand, BedSingle, ChevronDown } from 'lucide-vue-next'
+import type { PropType } from 'vue'
+import type { RoomType } from '@/stores/roomsTypeStore'
+
+const roomImages = import.meta.glob('@/assets/rooms/*', {
+	eager: true,
+	import: 'default',
+}) as Record<string, string>
+
+export default {
+	components: { Users, Expand, BedSingle, ChevronDown },
+	props: {
+		roomType: {
+			type: Object as PropType<RoomType>,
+			required: true,
+		},
+	},
+	data() {
+		return {
+			isDetailsOpen: false,
+			items: [
+				'Non fumeur',
+				'Climatisation',
+				'Coffre-fort',
+				'Téléphone',
+				'Salle de bains privée',
+				'Sèche cheveux',
+				'Télévision à écran plat',
+				'Accès internet sans fil',
+			],
+		}
+	},
+	computed: {
+		bedCount(): number {
+			return Math.ceil(this.roomType.capacityRoom / 2)
+		},
+		roomImage(): string {
+			const match = Object.entries(roomImages).find(([path]) =>
+				path.toLowerCase().includes(this.roomType.typeName.toLowerCase()),
+			)
+			const fallback = Object.entries(roomImages).find(([path]) =>
+				path.toLowerCase().includes('default'),
+			)
+			return match ? match[1] : fallback ? fallback[1] : ''
+		},
+	},
+	methods: {
+		toggleDetails() {
+			this.isDetailsOpen = !this.isDetailsOpen
+		},
+	},
+}
+</script>
+//changer le type de room avec personne max
+<template>
+	<div
+		class="border-brand-secondary bg-brand-fond mx-3 flex w-full w-md flex-col gap-3 rounded-lg border"
+	>
+		<img
+			v-if="roomImage"
+			:src="roomImage"
+			:alt="roomType.typeName"
+			class="h-48 w-full rounded-t-lg object-cover"
+		/>
+		<span class="mb-5 md:mx-0 md:px-5">
+			<h2 class="text-brand-primary text-lg font-bold">{{ roomType.typeName }}</h2>
+			<div class="flex place-content-around gap-2">
+				<span class="flex items-end gap-2">
+					<Users />
+					<p>{{ roomType.capacityRoom }}</p>
+				</span>
+				<span class="flex items-end gap-2">
+					<Expand />
+					<p>{{ roomType.sizeRoom }}</p>
+				</span>
+				<span class="flex items-end gap-2">
+					<BedSingle />
+					<p>{{ bedCount }} x Lit(s) queen-size</p>
+				</span>
+			</div>
+			<button
+				class="text-brand-primary ml-auto flex cursor-pointer items-center gap-1 text-sm font-medium hover:underline"
+				@click="toggleDetails"
+			>
+				Plus de détails
+				<ChevronDown
+					class="h-4 w-4 transition-transform duration-200"
+					:class="{ 'rotate-180': isDetailsOpen }"
+				/>
+			</button>
+			<div v-if="isDetailsOpen" class="pt-3 text-sm text-gray-600">
+				<div class="flex flex-wrap gap-2">
+					<span
+						v-for="item in items"
+						:key="item"
+						class="bg-brand-secondary/10 text-brand-primary rounded-full px-3 py-1 text-xs"
+					>
+						{{ item }}
+					</span>
+				</div>
+			</div>
+			<div class="my-4">
+				A partir de
+				<span class="text-brand-primary text-lg font-bold">{{ roomType.priceRoom }} €</span>
+			</div>
+			<Button
+				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold hover:text-white"
+				@click="$emit('select', roomType)"
+			>
+				Se connecter
+			</Button>
+		</span>
+	</div>
+</template>
