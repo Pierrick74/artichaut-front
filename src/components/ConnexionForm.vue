@@ -25,9 +25,9 @@ export default {
 				await store.login(this.email, this.password)
 				const role = store.role
 				if (role == 'CLIENT') {
-					router.push('/profile')
+					router.push('/profil')
 				} else {
-					router.push('/dashboard')
+					router.push('/connexion')
 				}
 			} catch {
 				this.loginFailed = true
