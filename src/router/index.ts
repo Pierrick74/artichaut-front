@@ -32,7 +32,6 @@ declare module 'vue-router' {
 }
 
 const ADMIN_ROLES = ['ADMIN', 'SUPER_ADMIN']
-const CLIENT_ROLES = ['CLIENT']
 
 const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
@@ -167,9 +166,6 @@ router.beforeEach((to) => {
 			return { name: 'home' }
 		}
 		if (to.meta.requiresAdmin && !ADMIN_ROLES.includes(store.role)) {
-			return { name: 'erreurProfile' }
-		}
-		if (to.meta.requiresClient && !CLIENT_ROLES.includes(store.role)) {
 			return { name: 'erreurProfile' }
 		}
 	}
