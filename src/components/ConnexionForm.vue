@@ -69,7 +69,9 @@ export default {
 		<h1 class="text-3xl font-bold mb-2 text-brand-primary">Se connecter</h1>
 		<p class="text-brand-secondary mb-6">
 			Pas de compte ?
-			<a href="/acount" class="text-brand-primary font-semibold underline hover:text-brand-hover"
+			<a
+				href="/inscription"
+				class="text-brand-primary font-semibold underline hover:text-brand-hover"
 				>Créer un compte</a
 			>.
 		</p>
