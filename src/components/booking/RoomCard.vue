@@ -52,10 +52,9 @@ export default {
 	},
 }
 </script>
-//changer le type de room avec personne max
 <template>
 	<div
-		class="border-brand-secondary bg-brand-fond mx-3 flex w-full w-md flex-col gap-3 rounded-lg border"
+		class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col gap-3 rounded-lg border md:w-md"
 	>
 		<img
 			v-if="roomImage"
@@ -63,9 +62,9 @@ export default {
 			:alt="roomType.typeName"
 			class="h-48 w-full rounded-t-lg object-cover"
 		/>
-		<span class="mb-5 md:mx-0 md:px-5">
+		<span class="mb-2 px-2">
 			<h2 class="text-brand-primary text-lg font-bold">{{ roomType.typeName }}</h2>
-			<div class="flex place-content-around gap-2">
+			<div class="flex flex-wrap place-content-around gap-2">
 				<span class="flex items-end gap-2">
 					<Users />
 					<p>{{ roomType.capacityRoom }}</p>
@@ -105,10 +104,10 @@ export default {
 				<span class="text-brand-primary text-lg font-bold">{{ roomType.priceRoom }} €</span>
 			</div>
 			<Button
-				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold hover:text-white"
+				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white"
 				@click="$emit('select', roomType)"
 			>
-				Se connecter
+				Reserver
 			</Button>
 		</span>
 	</div>
