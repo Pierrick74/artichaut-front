@@ -24,10 +24,8 @@ export default {
 				'Climatisation',
 				'Coffre-fort',
 				'Téléphone',
-				'Salle de bains privée',
 				'Sèche cheveux',
-				'Télévision à écran plat',
-				'Accès internet sans fil',
+				'Salle de bains privée',
 			],
 		}
 	},
