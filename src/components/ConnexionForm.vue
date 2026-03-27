@@ -2,19 +2,20 @@
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { MailIcon } from 'lucide-vue-next'
+import { MailIcon, EyeIcon, EyeOffIcon } from 'lucide-vue-next'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
 import router from '@/router'
 
 export default {
-	components: { InputGroupAddon, InputGroupInput, InputGroup, MailIcon, Input, Button },
+	components: { InputGroupAddon, InputGroupInput, InputGroup, MailIcon, EyeIcon, EyeOffIcon, Input, Button },
 	data() {
 		return {
 			email: '',
 			password: '',
 			loginFailed: false,
 			logoArtichaut,
+			showPassword: false,
 		}
 	},
 	methods: {
@@ -89,7 +90,15 @@ export default {
 
 			<div class="flex flex-col gap-1">
 				<label class="text-sm font-medium text-brand-primary">Mot de passe</label>
-				<Input v-model="password" type="password" />
+				<InputGroup>
+					<InputGroupInput v-model="password" :type="showPassword ? 'text' : 'password'" />
+					<InputGroupAddon>
+						<button type="button" @click="showPassword = !showPassword">
+							<EyeOffIcon v-if="showPassword" class="text-brand-light" />
+							<EyeIcon v-else class="text-brand-light" />
+						</button>
+					</InputGroupAddon>
+				</InputGroup>
 			</div>
 
 			<Button
