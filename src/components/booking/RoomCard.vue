@@ -19,6 +19,10 @@ export default {
 			type: Boolean,
 			default: true,
 		},
+		availableCount: {
+			type: Number,
+			default: null,
+		},
 	},
 	data() {
 		return {
@@ -57,7 +61,7 @@ export default {
 <template>
 	<div
 		class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col gap-3 rounded-lg border md:w-md"
-		:class="{ 'grayscale opacity-50': !active }"
+		:class="{ 'opacity-50 grayscale': !active }"
 	>
 		<img
 			v-if="roomImage"
@@ -103,8 +107,16 @@ export default {
 				</div>
 			</div>
 			<div class="my-4">
-				A partir de
-				<span class="text-brand-primary text-lg font-bold">{{ roomType.priceRoom }} €</span>
+				<div>
+					A partir de
+					<span class="text-brand-primary text-lg font-bold">{{ roomType.priceRoom }} €</span>
+				</div>
+				<p
+					v-if="availableCount !== null && availableCount <= 2 && availableCount > 0"
+					class="text-sm font-semibold text-red-500"
+				>
+					Plus que {{ availableCount }} dispo{{ availableCount > 1 ? 's' : '' }}
+				</p>
 			</div>
 			<Button
 				:disabled="!active"

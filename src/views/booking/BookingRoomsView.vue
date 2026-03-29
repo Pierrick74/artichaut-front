@@ -43,6 +43,7 @@ export default {
 				v-for="availability in sortedAvailabilities"
 				:key="availability.roomType.idType"
 				:roomType="availability.roomType"
+				:availableCount="availability.availableRooms"
 				:active="availability.availableRooms > 0"
 				@select="selectRoom(availability)"
 			/>
