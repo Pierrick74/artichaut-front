@@ -2,12 +2,20 @@ import { RoomsTypeService } from '@/service/RoomsTypeService'
 import { defineStore } from 'pinia'
 import type { RoomTypeAvailability } from '@/stores/cartStore'
 
+export interface RoomOption {
+	id: number
+	priceOption: number
+	nameOption: string
+	priceMode: string
+}
+
 export interface RoomType {
 	idType: number
 	typeName: string
 	priceRoom: number
 	capacityRoom: number
 	sizeRoom: number
+	options: RoomOption[]
 }
 
 export const useRoomsTypeStore = defineStore('roomsType', {
