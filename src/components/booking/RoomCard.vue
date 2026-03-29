@@ -15,10 +15,20 @@ export default {
 			type: Object as PropType<RoomType>,
 			required: true,
 		},
+		active: {
+			type: Boolean,
+			default: true,
+		},
+		availableCount: {
+			type: Number,
+			default: null,
+		},
 	},
 	data() {
 		return {
 			isDetailsOpen: false,
+			isLg: false,
+			mediaQuery: null as MediaQueryList | null,
 			items: [
 				'Non fumeur',
 				'Climatisation',
@@ -28,6 +38,14 @@ export default {
 				'Salle de bains privée',
 			],
 		}
+	},
+	mounted() {
+		this.mediaQuery = window.matchMedia('(min-width: 1024px)')
+		this.isLg = this.mediaQuery.matches
+		this.mediaQuery.addEventListener('change', this.onMediaChange)
+	},
+	beforeUnmount() {
+		this.mediaQuery?.removeEventListener('change', this.onMediaChange)
 	},
 	computed: {
 		bedCount(): number {
@@ -47,20 +65,24 @@ export default {
 		toggleDetails() {
 			this.isDetailsOpen = !this.isDetailsOpen
 		},
+		onMediaChange(e: MediaQueryListEvent) {
+			this.isLg = e.matches
+		},
 	},
 }
 </script>
 <template>
 	<div
-		class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col gap-3 rounded-lg border md:w-md"
+		class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col gap-3 rounded-lg border md:w-md lg:w-full lg:flex-row"
+		:class="{ 'opacity-50 grayscale': !active }"
 	>
 		<img
 			v-if="roomImage"
 			:src="roomImage"
 			:alt="roomType.typeName"
-			class="h-48 w-full rounded-t-lg object-cover"
+			class="h-48 w-full shrink-0 rounded-t-lg object-cover lg:h-auto lg:w-1/2 lg:rounded-t-none lg:rounded-l-lg lg:rounded-tl-lg"
 		/>
-		<span class="mb-2 px-2">
+		<span class="mb-2 flex flex-1 flex-col justify-between px-2 lg:px-4 lg:py-4">
 			<h2 class="text-brand-primary text-lg font-bold">{{ roomType.typeName }}</h2>
 			<div class="flex flex-wrap place-content-around gap-2">
 				<span class="flex items-end gap-2">
@@ -77,6 +99,7 @@ export default {
 				</span>
 			</div>
 			<button
+				v-if="!isLg"
 				class="text-brand-primary ml-auto flex cursor-pointer items-center gap-1 text-sm font-medium hover:underline"
 				@click="toggleDetails"
 			>
@@ -86,7 +109,7 @@ export default {
 					:class="{ 'rotate-180': isDetailsOpen }"
 				/>
 			</button>
-			<div v-if="isDetailsOpen" class="pt-3 text-sm text-gray-600">
+			<div v-if="isDetailsOpen || isLg" class="pt-3 text-sm text-gray-600">
 				<div class="flex flex-wrap gap-2">
 					<span
 						v-for="item in items"
@@ -98,14 +121,23 @@ export default {
 				</div>
 			</div>
 			<div class="my-4">
-				A partir de
-				<span class="text-brand-primary text-lg font-bold">{{ roomType.priceRoom }} €</span>
+				<div>
+					A partir de
+					<span class="text-brand-primary text-lg font-bold">{{ roomType.priceRoom }} €</span>
+				</div>
+				<p
+					v-if="availableCount !== null && availableCount <= 2 && availableCount > 0"
+					class="text-sm font-semibold text-red-500"
+				>
+					Plus que {{ availableCount }} dispo{{ availableCount > 1 ? 's' : '' }}
+				</p>
 			</div>
 			<Button
-				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white"
+				:disabled="!active"
+				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
 				@click="$emit('select', roomType)"
 			>
-				Reserver
+				{{ active ? 'Reserver' : 'Indisponible' }}
 			</Button>
 		</span>
 	</div>

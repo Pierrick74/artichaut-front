@@ -1,5 +1,6 @@
 import { RoomsTypeService } from '@/service/RoomsTypeService'
 import { defineStore } from 'pinia'
+import type { RoomTypeAvailability } from '@/stores/cartStore'
 
 export interface RoomType {
 	idType: number
@@ -12,11 +13,16 @@ export interface RoomType {
 export const useRoomsTypeStore = defineStore('roomsType', {
 	state: () => ({
 		rooms: [] as RoomType[],
+		availabilities: [] as RoomTypeAvailability[],
 	}),
 	actions: {
 		async getAll() {
 			const response = await RoomsTypeService.getAll()
 			this.rooms = response.data
+		},
+		async getAvailability(beginDate: string, endDate: string) {
+			const response = await RoomsTypeService.getAvailability(beginDate, endDate)
+			this.availabilities = response.data
 		},
 	},
 })
