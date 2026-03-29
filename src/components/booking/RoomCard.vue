@@ -60,16 +60,16 @@ export default {
 </script>
 <template>
 	<div
-		class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col gap-3 rounded-lg border md:w-md"
+		class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col gap-3 rounded-lg border md:w-md lg:w-full lg:flex-row"
 		:class="{ 'opacity-50 grayscale': !active }"
 	>
 		<img
 			v-if="roomImage"
 			:src="roomImage"
 			:alt="roomType.typeName"
-			class="h-48 w-full rounded-t-lg object-cover"
+			class="h-48 w-full rounded-t-lg object-cover lg:h-auto lg:w-80 lg:rounded-l-lg lg:rounded-t-none lg:rounded-tl-lg"
 		/>
-		<span class="mb-2 px-2">
+		<span class="mb-2 flex-1 px-2">
 			<h2 class="text-brand-primary text-lg font-bold">{{ roomType.typeName }}</h2>
 			<div class="flex flex-wrap place-content-around gap-2">
 				<span class="flex items-end gap-2">
