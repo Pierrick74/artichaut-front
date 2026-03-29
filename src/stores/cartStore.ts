@@ -12,7 +12,7 @@ export const useCartStore = defineStore('cart', {
 	state: () => ({
 		beginDate: '2026-04-01' as string,
 		endDate: '2026-04-05' as string,
-		selectedRoom: null as RoomTypeAvailability | null,
+		selectedRoomType: null as RoomTypeAvailability | null,
 	}),
 	getters: {
 		hasDates(): boolean {
@@ -25,7 +25,7 @@ export const useCartStore = defineStore('cart', {
 			this.endDate = endDate
 		},
 		selectRoom(room: RoomTypeAvailability) {
-			this.selectedRoom = room
+			this.selectedRoomType = room
 		},
 	},
 })
