@@ -1,7 +1,7 @@
 <script lang="ts">
 import RoomCard from '@/components/booking/RoomCard.vue'
 import { useRoomsTypeStore } from '@/stores/roomsTypeStore'
-import { useCartStore } from '@/stores/cartStore'
+import { useCartStore, type RoomTypeAvailability } from '@/stores/cartStore'
 import router from '@/router'
 
 export default {
@@ -20,12 +20,14 @@ export default {
 		await this.roomsTypeStore.getAvailability(this.cartStore.beginDate, this.cartStore.endDate)
 	},
 	computed: {
-		availabilities() {
-			return this.roomsTypeStore.availabilities
+		sortedAvailabilities() {
+			return [...this.roomsTypeStore.availabilities].sort(
+				(a, b) => b.availableRooms - a.availableRooms,
+			)
 		},
 	},
 	methods: {
-		selectRoom(availability: any) {
+		selectRoom(availability: RoomTypeAvailability) {
 			this.cartStore.selectRoom(availability)
 			router.push({ name: 'selection-option-chambre' })
 		},
@@ -37,20 +39,13 @@ export default {
 	<div class="flex justify-center">
 		<div class="flex w-full flex-col gap-6">
 			<h1 class="text-brand-primary text-4xl">Sélectionner votre chambre</h1>
-			<div v-for="availability in availabilities" :key="availability.roomType.idType">
-				<RoomCard
-					v-if="availability.availableRooms > 0"
-					:roomType="availability.roomType"
-					@select="selectRoom(availability)"
-				/>
-				<div
-					v-else
-					class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col items-center gap-3 rounded-lg border p-4 opacity-50 md:w-md"
-				>
-					<p class="text-brand-primary text-lg font-bold">{{ availability.roomType.typeName }}</p>
-					<p class="text-gray-500">Aucune chambre disponible pour ces dates</p>
-				</div>
-			</div>
+			<RoomCard
+				v-for="availability in sortedAvailabilities"
+				:key="availability.roomType.idType"
+				:roomType="availability.roomType"
+				:active="availability.availableRooms > 0"
+				@select="selectRoom(availability)"
+			/>
 		</div>
 	</div>
 </template>

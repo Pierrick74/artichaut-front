@@ -15,6 +15,10 @@ export default {
 			type: Object as PropType<RoomType>,
 			required: true,
 		},
+		active: {
+			type: Boolean,
+			default: true,
+		},
 	},
 	data() {
 		return {
@@ -53,6 +57,7 @@ export default {
 <template>
 	<div
 		class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col gap-3 rounded-lg border md:w-md"
+		:class="{ 'grayscale opacity-50': !active }"
 	>
 		<img
 			v-if="roomImage"
@@ -102,10 +107,11 @@ export default {
 				<span class="text-brand-primary text-lg font-bold">{{ roomType.priceRoom }} €</span>
 			</div>
 			<Button
-				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white"
+				:disabled="!active"
+				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
 				@click="$emit('select', roomType)"
 			>
-				Reserver
+				{{ active ? 'Reserver' : 'Indisponible' }}
 			</Button>
 		</span>
 	</div>
