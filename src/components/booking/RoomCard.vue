@@ -27,6 +27,8 @@ export default {
 	data() {
 		return {
 			isDetailsOpen: false,
+			isLg: false,
+			mediaQuery: null as MediaQueryList | null,
 			items: [
 				'Non fumeur',
 				'Climatisation',
@@ -36,6 +38,14 @@ export default {
 				'Salle de bains privée',
 			],
 		}
+	},
+	mounted() {
+		this.mediaQuery = window.matchMedia('(min-width: 1024px)')
+		this.isLg = this.mediaQuery.matches
+		this.mediaQuery.addEventListener('change', this.onMediaChange)
+	},
+	beforeUnmount() {
+		this.mediaQuery?.removeEventListener('change', this.onMediaChange)
 	},
 	computed: {
 		bedCount(): number {
@@ -55,6 +65,9 @@ export default {
 		toggleDetails() {
 			this.isDetailsOpen = !this.isDetailsOpen
 		},
+		onMediaChange(e: MediaQueryListEvent) {
+			this.isLg = e.matches
+		},
 	},
 }
 </script>
@@ -67,9 +80,9 @@ export default {
 			v-if="roomImage"
 			:src="roomImage"
 			:alt="roomType.typeName"
-			class="h-48 w-full rounded-t-lg object-cover lg:h-auto lg:w-80 lg:rounded-l-lg lg:rounded-t-none lg:rounded-tl-lg"
+			class="h-48 w-full shrink-0 rounded-t-lg object-cover lg:h-auto lg:w-1/2 lg:rounded-t-none lg:rounded-l-lg lg:rounded-tl-lg"
 		/>
-		<span class="mb-2 flex-1 px-2">
+		<span class="mb-2 flex flex-1 flex-col justify-between px-2 lg:px-4 lg:py-4">
 			<h2 class="text-brand-primary text-lg font-bold">{{ roomType.typeName }}</h2>
 			<div class="flex flex-wrap place-content-around gap-2">
 				<span class="flex items-end gap-2">
@@ -86,6 +99,7 @@ export default {
 				</span>
 			</div>
 			<button
+				v-if="!isLg"
 				class="text-brand-primary ml-auto flex cursor-pointer items-center gap-1 text-sm font-medium hover:underline"
 				@click="toggleDetails"
 			>
@@ -95,7 +109,7 @@ export default {
 					:class="{ 'rotate-180': isDetailsOpen }"
 				/>
 			</button>
-			<div v-if="isDetailsOpen" class="pt-3 text-sm text-gray-600">
+			<div v-if="isDetailsOpen || isLg" class="pt-3 text-sm text-gray-600">
 				<div class="flex flex-wrap gap-2">
 					<span
 						v-for="item in items"
