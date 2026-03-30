@@ -1,0 +1,46 @@
+import { defineStore } from 'pinia'
+import type { RoomType, OptionType } from '@/stores/roomsTypeStore'
+
+export interface RoomTypeAvailability {
+	roomType: RoomType
+	totalRooms: number
+	availableRooms: number
+}
+
+export const useCartStore = defineStore('cart', {
+	//TODO changer en "" , j'ai modifier ca pour les test en local
+	state: () => ({
+		beginDate: '2026-04-01' as string,
+		endDate: '2026-04-05' as string,
+		selectedRoomType: null as RoomTypeAvailability | null,
+		selectedOptions: [] as OptionType[],
+	}),
+	getters: {
+		hasDates(): boolean {
+			return this.beginDate !== '' && this.endDate !== ''
+		},
+		hasSelectedRoomType(): boolean {
+			return this.selectedRoomType !== null
+		},
+	},
+	actions: {
+		setDates(beginDate: string, endDate: string) {
+			this.beginDate = beginDate
+			this.endDate = endDate
+		},
+		selectRoom(room: RoomTypeAvailability) {
+			this.selectedRoomType = room
+		},
+		setOptions(options: OptionType[]) {
+			this.selectedOptions = options
+		},
+		toggleOption(option: OptionType) {
+			const index = this.selectedOptions.findIndex((o) => o.id === option.id)
+			if (index === -1) {
+				this.selectedOptions.push(option)
+			} else {
+				this.selectedOptions.splice(index, 1)
+			}
+		},
+	},
+})
