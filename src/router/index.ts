@@ -167,7 +167,7 @@ router.beforeEach((to) => {
 		if (!store.isAuthenticate) {
 			return { name: 'home' }
 		}
-		if (to.meta.requiresAdmin && !ADMIN_ROLES.includes(store.role)) {
+		if (to.meta.requiresAdmin && !ADMIN_ROLES.includes(store.user.role)) {
 			return { name: 'erreurProfile' }
 		}
 	}
