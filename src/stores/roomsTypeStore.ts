@@ -18,6 +18,13 @@ export interface RoomType {
 	options: RoomOption[]
 }
 
+export interface OptionType {
+	id: number
+	priceOption: number
+	nameOption: string
+	priceMode: string
+}
+
 export const useRoomsTypeStore = defineStore('roomsType', {
 	state: () => ({
 		rooms: [] as RoomType[],
