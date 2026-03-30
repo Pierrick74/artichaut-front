@@ -2,9 +2,10 @@
 import { Button } from '@/components/ui/button'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import router from '@/router'
+import BookingSummaryCard from '@/components/booking/BookingSummaryCard.vue'
 
 export default {
-	components: { Button },
+	components: { Button, BookingSummaryCard },
 	methods: {
 		handleLogout() {
 			const store = useAuthentificationStore()
@@ -24,13 +25,7 @@ export default {
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center min-h-screen gap-6">
-		<h1 class="text-3xl font-bold text-brand-primary">Bonjour Client {{ name }} {{ surname }} !</h1>
-		<Button
-			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
-			@click="handleLogout"
-		>
-			Se déconnecter
-		</Button>
+	<div class="flex min-h-screen flex-col items-center justify-center gap-6">
+		<BookingSummaryCard />
 	</div>
 </template>
