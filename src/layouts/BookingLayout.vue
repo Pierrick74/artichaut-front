@@ -27,7 +27,7 @@ export default {
 </script>
 
 <template>
-	<div class="flex min-h-screen flex-col items-center">
+	<div class="bg-brand-fond flex min-h-screen flex-col items-center">
 		<div class="flex w-full max-w-5xl flex-col items-center gap-6 p-6">
 			<div class="flex items-center gap-3">
 				<img
