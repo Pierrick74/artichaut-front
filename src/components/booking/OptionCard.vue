@@ -3,6 +3,13 @@ import { Users, Expand, BedSingle, ChevronDown } from 'lucide-vue-next'
 import type { PropType } from 'vue'
 import type { OptionType } from '@/stores/roomsTypeStore'
 import Button from '@/components/ui/button/Button.vue'
+import {
+	NumberField,
+	NumberFieldContent,
+	NumberFieldDecrement,
+	NumberFieldIncrement,
+	NumberFieldInput,
+} from '@/components/ui/number-field'
 
 const optionImages = import.meta.glob('@/assets/option/*', {
 	eager: true,
@@ -11,7 +18,18 @@ const optionImages = import.meta.glob('@/assets/option/*', {
 
 //TODO mettre une description
 export default {
-	components: { Users, Expand, BedSingle, ChevronDown },
+	components: {
+		Users,
+		Expand,
+		BedSingle,
+		ChevronDown,
+		Button,
+		NumberField,
+		NumberFieldContent,
+		NumberFieldDecrement,
+		NumberFieldIncrement,
+		NumberFieldInput,
+	},
 	props: {
 		optionType: {
 			type: Object as PropType<OptionType>,
@@ -25,6 +43,7 @@ export default {
 			mediaQuery: null as MediaQueryList | null,
 			description: 'test de description a implementer',
 			isSelected: false,
+			quantity: 0,
 		}
 	},
 	mounted() {
@@ -45,6 +64,9 @@ export default {
 			)
 			return match ? match[1] : fallback ? fallback[1] : ''
 		},
+		isPerPerson(): boolean {
+			return this.optionType.priceMode === 'PER_PERSON_PER_NIGHT'
+		},
 	},
 	methods: {
 		onMediaChange(e: MediaQueryListEvent) {
@@ -55,7 +77,22 @@ export default {
 		},
 		toggleSelect() {
 			this.isSelected = !this.isSelected
-			this.$emit(this.isSelected ? 'select' : 'unselect', this.optionType)
+			if (this.isSelected) {
+				this.$emit('select', { ...this.optionType, quantity: this.quantity })
+			} else {
+				this.quantity = 0
+				this.$emit('unselect', this.optionType)
+			}
+		},
+		onQuantityChange(val: number) {
+			this.quantity = val
+			if (val > 0) {
+				this.isSelected = true
+				this.$emit('select', { ...this.optionType, quantity: val })
+			} else {
+				this.isSelected = false
+				this.$emit('unselect', this.optionType)
+			}
 		},
 	},
 }
@@ -103,7 +140,25 @@ export default {
 						<span class="text-brand-primary text-lg font-bold">{{ optionType.priceOption }} €</span>
 					</div>
 				</div>
+				<template v-if="isPerPerson">
+					<div>
+						<div class="mx-auto max-w-40">
+							<NumberField :min="0" :model-value="quantity" @update:model-value="onQuantityChange">
+								<NumberFieldContent>
+									<NumberFieldDecrement
+										class="bg-brand-secondary hover:bg-brand-primary hover:text-brand-light rounded-lg"
+									/>
+									<NumberFieldInput class="border-0 shadow-none focus-visible:ring-0" />
+									<NumberFieldIncrement
+										class="bg-brand-secondary hover:bg-brand-primary hover:text-brand-light rounded-lg"
+									/>
+								</NumberFieldContent>
+							</NumberField>
+						</div>
+					</div>
+				</template>
 				<Button
+					v-else
 					class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
 					@click="toggleSelect"
 				>

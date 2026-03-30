@@ -23,6 +23,7 @@ export interface OptionType {
 	priceOption: number
 	nameOption: string
 	priceMode: string
+	quantity: number
 }
 
 export const useRoomsTypeStore = defineStore('roomsType', {
