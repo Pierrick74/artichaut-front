@@ -110,7 +110,7 @@ export default {
 </script>
 <template>
 	<div
-		class="border-brand-secondary bg-brand-fond flex w-full flex-col gap-3 rounded-lg border md:w-md lg:mx-3 lg:w-full lg:flex-row"
+		class="border-brand-secondary bg-brand-fond flex w-full flex-col gap-3 rounded-lg border md:w-md lg:w-full lg:flex-row"
 	>
 		<img
 			v-if="optionImage"
@@ -157,6 +157,7 @@ export default {
 				</div>
 				<template v-if="isPerPerson">
 					<div>
+						//TODO changer le max suivant le nombre de personne
 						<div class="mx-auto max-w-40">
 							<NumberField :min="0" :model-value="quantity" @update:model-value="onQuantityChange">
 								<NumberFieldContent>
