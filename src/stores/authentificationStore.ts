@@ -1,45 +1,45 @@
 import { AuthentificationService } from '@/service/AuthentificationService'
 import { defineStore } from 'pinia'
 
+export interface User {
+	token: string
+	role: string
+	name: string
+	surname: string
+	email: string
+}
+
+const defaultUser = (): User => ({
+	token: '',
+	role: 'CLIENT',
+	name: '',
+	surname: '',
+	email: '',
+})
+
 export const useAuthentificationStore = defineStore('authentification', {
 	//comme le data
-
 	state: () => ({
-		token: '',
-		role: 'Client',
-		name: '',
-		surname: '',
-		email: '',
+		user: defaultUser(),
 	}),
 	//comme les methodes
 	actions: {
 		async login(email: string, password: string) {
 			const response = await AuthentificationService.login(email, password)
-			this.token = response.data.token
-			this.role = response.data.role
-			this.name = response.data.nameUser
-			this.surname = response.data.surnameUser
+			this.user = response.data
 		},
 		async create(name: string, surname: string, email: string, password: string) {
 			const response = await AuthentificationService.create(name, surname, email, password)
-			this.token = response.data.token
-			this.role = response.data.role
-			this.name = response.data.nameUser
-			this.surname = response.data.surnameUser
-			this.email = email
+			this.user = response.data
 		},
 		removeToken() {
-			this.token = ''
-			this.role = 'Client'
-			this.name = ''
-			this.surname = ''
-			this.email = ''
+			this.user = defaultUser()
 		},
 	},
 	//comme du computed
 	getters: {
 		isAuthenticate: (state) => {
-			return state.token != ''
+			return state.user.token != ''
 		},
 	},
 })

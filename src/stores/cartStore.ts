@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { RoomType } from '@/stores/roomsTypeStore'
+import type { RoomType, OptionType } from '@/stores/roomsTypeStore'
 
 export interface RoomTypeAvailability {
 	roomType: RoomType
@@ -13,10 +13,14 @@ export const useCartStore = defineStore('cart', {
 		beginDate: '2026-04-01' as string,
 		endDate: '2026-04-05' as string,
 		selectedRoomType: null as RoomTypeAvailability | null,
+		selectedOptions: [] as OptionType[],
 	}),
 	getters: {
 		hasDates(): boolean {
 			return this.beginDate !== '' && this.endDate !== ''
+		},
+		hasSelectedRoomType(): boolean {
+			return this.selectedRoomType !== null
 		},
 	},
 	actions: {
@@ -26,6 +30,17 @@ export const useCartStore = defineStore('cart', {
 		},
 		selectRoom(room: RoomTypeAvailability) {
 			this.selectedRoomType = room
+		},
+		setOptions(options: OptionType[]) {
+			this.selectedOptions = options
+		},
+		toggleOption(option: OptionType) {
+			const index = this.selectedOptions.findIndex((o) => o.id === option.id)
+			if (index === -1) {
+				this.selectedOptions.push(option)
+			} else {
+				this.selectedOptions.splice(index, 1)
+			}
 		},
 	},
 })

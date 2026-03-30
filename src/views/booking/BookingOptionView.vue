@@ -1,36 +1,53 @@
 <script lang="ts">
-import { Button } from '@/components/ui/button'
-import { useAuthentificationStore } from '@/stores/authentificationStore'
+import OptionCard from '@/components/booking/OptionCard.vue'
+import { type OptionType } from '@/stores/roomsTypeStore'
+import { useCartStore } from '@/stores/cartStore'
 import router from '@/router'
+import Button from '@/components/ui/button/Button.vue'
 
 export default {
-	components: { Button },
-	methods: {
-		handleLogout() {
-			const store = useAuthentificationStore()
-			store.removeToken()
-			router.push('/')
-		},
+	name: 'BookingOptionView',
+	components: { OptionCard, Button },
+	data() {
+		return {
+			cartStore: useCartStore(),
+		}
 	},
-	computed: {
-		name() {
-			return useAuthentificationStore().name
+	async created() {
+		if (!this.cartStore.hasSelectedRoomType) {
+			router.push({ name: '/booking/selection-date' })
+			return
+		}
+	},
+	methods: {
+		selectOption(option: OptionType) {
+			this.cartStore.toggleOption(option)
 		},
-		surname() {
-			return useAuthentificationStore().surname
+		continuer() {
+			router.push({ name: '/booking/resume' })
 		},
 	},
 }
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center min-h-screen gap-6">
-		<h1 class="text-3xl font-bold text-brand-primary">Bonjour Client {{ name }} {{ surname }} !</h1>
-		<Button
-			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
-			@click="handleLogout"
-		>
-			Se déconnecter
-		</Button>
+	<div class="flex justify-center">
+		<div class="flex w-full flex-col gap-6">
+			<h1 class="text-brand-primary text-4xl">Sélectionner vos options</h1>
+			<OptionCard
+				v-for="option in cartStore.selectedRoomType?.roomType.options"
+				:key="option.id"
+				:optionType="option"
+				@select="selectOption"
+			/>
+			<div class="flex w-full justify-center">
+				<Button
+					class="hover:bg-brand-primary bg-brand-hover text-brand-primary mx-auto w-full max-w-sm rounded-md py-3 font-semibold uppercase hover:text-white"
+					@click="continuer"
+				>
+					Continuer
+				</Button>
+			</div>
+		</div>
 	</div>
 </template>
