@@ -8,7 +8,22 @@ import logoArtichaut from '@/assets/photo/logo_artichaut.png'
 import router from '@/router'
 
 export default {
-	components: { InputGroupAddon, InputGroupInput, InputGroup, MailIcon, EyeIcon, EyeOffIcon, Input, Button },
+	components: {
+		InputGroupAddon,
+		InputGroupInput,
+		InputGroup,
+		MailIcon,
+		EyeIcon,
+		EyeOffIcon,
+		Input,
+		Button,
+	},
+	setup() {
+		const store = useAuthentificationStore()
+		return {
+			store,
+		}
+	},
 	data() {
 		return {
 			email: '',
@@ -22,64 +37,40 @@ export default {
 		async handleLogin() {
 			this.loginFailed = false
 			try {
-				const store = useAuthentificationStore()
-				await store.login(this.email, this.password)
-				const role = store.role
+				await this.store.login(this.email, this.password)
+				const role = this.store.user.role
 				if (role == 'CLIENT') {
 					router.push('/profil')
 				} else {
-					router.push('/connexion')
+					router.push('/admin/resume')
 				}
 			} catch {
 				this.loginFailed = true
 			}
 		},
 		removeLogin() {
-			const store = useAuthentificationStore()
-			store.removeToken()
-		},
-	},
-	computed: {
-		token() {
-			const store = useAuthentificationStore()
-			return store.token
-		},
-		role() {
-			const store = useAuthentificationStore()
-			return store.role
-		},
-		emailSore() {
-			const store = useAuthentificationStore()
-			return store.email
-		},
-		name() {
-			const store = useAuthentificationStore()
-			return store.name
-		},
-		surname() {
-			const store = useAuthentificationStore()
-			return store.surname
+			this.store.removeToken()
 		},
 	},
 }
 </script>
 
 <template>
-	<div class="flex flex-col w-full max-w-sm px-4 gap-6">
+	<div class="flex w-full max-w-sm flex-col gap-6 px-4">
 		<img :src="logoArtichaut" alt="Artichaut" class="h-16 object-contain" />
-		<h1 class="text-3xl font-bold mb-2 text-brand-primary">Se connecter</h1>
+		<h1 class="text-brand-primary mb-2 text-3xl font-bold">Se connecter</h1>
 		<p class="text-brand-secondary mb-6">
 			Pas de compte ?
 			<a
 				href="/inscription"
-				class="text-brand-primary font-semibold underline hover:text-brand-hover"
+				class="text-brand-primary hover:text-brand-hover font-semibold underline"
 				>Créer un compte</a
 			>.
 		</p>
 
 		<div class="flex flex-col gap-5">
 			<div class="flex flex-col gap-1">
-				<label class="text-sm font-medium text-brand-primary">Adresse email</label>
+				<label class="text-brand-primary text-sm font-medium">Adresse email</label>
 				<InputGroup>
 					<InputGroupInput v-model="email" type="email" placeholder="" />
 					<InputGroupAddon>
@@ -89,7 +80,7 @@ export default {
 			</div>
 
 			<div class="flex flex-col gap-1">
-				<label class="text-sm font-medium text-brand-primary">Mot de passe</label>
+				<label class="text-brand-primary text-sm font-medium">Mot de passe</label>
 				<InputGroup>
 					<InputGroupInput v-model="password" :type="showPassword ? 'text' : 'password'" />
 					<InputGroupAddon>
@@ -103,20 +94,19 @@ export default {
 
 			<Button
 				type="submit"
-				class="w-full bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 rounded-md"
+				class="bg-brand-primary hover:bg-brand-hover w-full rounded-md py-3 font-semibold text-white"
 				@click="handleLogin"
 			>
 				Se connecter
 			</Button>
 
-			<p class="text-sm text-red-600 text-center">
+			<p class="text-center text-sm text-red-600">
 				{{ loginFailed ? 'Identifiant ou mot de passe incorrect.' : '&nbsp;' }}
 			</p>
 
-			<a href="#" class="text-sm text-brand-secondary underline text-center"
+			<a href="#" class="text-brand-secondary text-center text-sm underline"
 				>Mot de passe oublié ?</a
 			>
 		</div>
 	</div>
 </template>
-<img :src="logoArtichaut" alt="Artichaut" class="h-16 object-contain" />

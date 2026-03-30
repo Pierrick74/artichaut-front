@@ -13,7 +13,7 @@ const apiClient = axios.create({
 })
 
 apiClient.interceptors.request.use((config) => {
-	const token = getStore().token
+	const token = getStore().user.token
 	if (token) {
 		config.headers.Authorization = `Bearer ${token}`
 	}
@@ -26,7 +26,7 @@ apiClient.interceptors.response.use(
 	},
 	async (error) => {
 		if (error.response?.status === 401) {
-			getStore().removeToken
+			getStore().removeToken()
 			router.push({ path: '/' })
 		}
 		return Promise.reject(error)

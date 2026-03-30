@@ -1,5 +1,5 @@
 <script lang="ts">
-import BookingSummaryToolbarre from '@/components/booking/BookingSummaryToolbarre.vue'
+import BookingSummaryToolbarre from '@/components/booking/BookingSummaryToolbar.vue'
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
 import Footer from '@/components/layout/Footer.vue'
 

@@ -5,31 +5,36 @@ import router from '@/router'
 
 export default {
 	components: { Button },
+	setup() {
+		const store = useAuthentificationStore()
+		return {
+			store,
+		}
+	},
 	methods: {
 		handleLogout() {
-			const store = useAuthentificationStore()
-			store.removeToken()
+			this.store.removeToken()
 			router.push('/connexion')
 		},
 	},
 	computed: {
 		name() {
-			return useAuthentificationStore().name
+			return this.store.user.name
 		},
 		surname() {
-			return useAuthentificationStore().surname
+			return this.store.user.surname
 		},
 	},
 }
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center min-h-screen gap-6">
-		<h1 class="text-3xl font-bold text-brand-primary">
+	<div class="flex min-h-screen flex-col items-center justify-center gap-6">
+		<h1 class="text-brand-primary text-3xl font-bold">
 			Bonjour dashboard {{ name }} {{ surname }} !
 		</h1>
 		<Button
-			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
+			class="bg-brand-primary hover:bg-brand-hover rounded-md px-6 py-3 font-semibold text-white"
 			@click="handleLogout"
 		>
 			Se déconnecter

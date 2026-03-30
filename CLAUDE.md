@@ -21,7 +21,7 @@ export default {
 </script>
 ```
 
-Ne jamais utiliser `<script setup>` ni `setup()` dans les composants. La seule exception acceptée est `HomeView.vue` qui existe déjà avec `<script setup>`, mais tout nouveau fichier doit utiliser l'Options API.
+Ne jamais utiliser `<script setup>`. En revanche, `setup()` est autorisé à l'intérieur de `export default { ... }` pour initialiser les stores Pinia et les retourner via `return { store }`, afin qu'ils soient accessibles via `this` dans les méthodes et computed. La seule exception pour `<script setup>` est `HomeView.vue` qui existe déjà, mais tout nouveau fichier doit utiliser l'Options API.
 
 ---
 
