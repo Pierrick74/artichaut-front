@@ -1,19 +1,33 @@
 <script lang="ts">
-import BookingSummaryToolbarre from '@/components/booking/BookingSummaryToolbar.vue'
+import BookingSummaryToolbar from '@/components/booking/BookingSummaryToolbar.vue'
+import BookingRoomPriceToolbar from '@/components/booking/BookingRoomPriceToolbar.vue'
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
 import Footer from '@/components/layout/Footer.vue'
+import { useCartStore } from '@/stores/cartStore'
 
 export default {
 	name: 'BookingLayout',
-	components: { BookingSummaryToolbarre, Footer },
+	components: { BookingSummaryToolbar, Footer, BookingRoomPriceToolbar },
+	setup() {
+		const cartStore = useCartStore()
+		return { cartStore }
+	},
 	data() {
 		return { logoArtichaut }
+	},
+	computed: {
+		showSummaryToolbar() {
+			return (
+				this.$route.path === '/booking/selection-chambre' ||
+				this.$route.path === '/booking/selection-option-chambre'
+			)
+		},
 	},
 }
 </script>
 
 <template>
-	<div class="flex min-h-screen flex-col items-center">
+	<div class="bg-brand-fond flex min-h-screen flex-col items-center">
 		<div class="flex w-full max-w-5xl flex-col items-center gap-6 p-6">
 			<div class="flex items-center gap-3">
 				<img
@@ -23,7 +37,10 @@ export default {
 				/>
 				<h1 class="text-brand-primary text-xl font-bold md:text-5xl">Hotel Artichaut</h1>
 			</div>
-			<BookingSummaryToolbarre />
+			<span class="flex flex-col gap-2 lg:w-full lg:flex-row lg:justify-around">
+				<BookingSummaryToolbar v-if="showSummaryToolbar" />
+				<BookingRoomPriceToolbar v-if="cartStore.hasSelectedRoomType" />
+			</span>
 			<router-view />
 			<Footer />
 		</div>
