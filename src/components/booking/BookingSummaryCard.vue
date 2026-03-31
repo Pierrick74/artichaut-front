@@ -5,6 +5,12 @@ import router from '@/router'
 
 export default {
 	components: { Briefcase, ArrowRight, Users },
+	props: {
+		isValidate: {
+			type: Boolean,
+			default: false,
+		},
+	},
 	setup() {
 		const store = useCartStore()
 		return { store }
@@ -30,7 +36,7 @@ export default {
 	<div class="space-y-6 rounded-xl bg-white p-6">
 		<div class="flex items-center gap-3">
 			<Briefcase class="h-7 w-7" />
-			<h1 class="text-3xl font-bold">Votre séjour</h1>
+			<h1 class="text-3xl font-bold">{{ isValidate ? 'Séjour validé' : 'Votre séjour' }}</h1>
 		</div>
 
 		<p class="text-base text-gray-700">
@@ -60,7 +66,7 @@ export default {
 					<Users class="h-4 w-4" />
 					<span class="text-sm">2 personnes</span>
 				</div>
-				<button class="mt-1 text-sm text-gray-400 hover:text-gray-600" @click="removeRoom">
+				<button v-if="!isValidate" class="mt-1 text-sm text-gray-400 hover:text-gray-600" @click="removeRoom">
 					Supprimer
 				</button>
 			</div>
@@ -73,7 +79,7 @@ export default {
 					<p class="font-semibold">{{ option.quantity }} x {{ option.nameOption }}</p>
 					<p class="font-semibold">{{ option.priceOption * option.quantity }}€</p>
 				</div>
-				<button class="text-sm text-gray-400 hover:text-gray-600" @click="removeOption(option.id)">
+				<button v-if="!isValidate" class="text-sm text-gray-400 hover:text-gray-600" @click="removeOption(option.id)">
 					Supprimer
 				</button>
 			</div>
