@@ -40,9 +40,9 @@ export default {
 				}
 
 				const response = await PaymentService.createCheckoutSession({
-					amount: this.cartStore.getTotal,
+					amount: this.cartStore.getTotal * 100,
 					description: `Réservation ${this.cartStore.selectedRoomType?.roomType.typeName ?? ''} du ${this.cartStore.beginDate} au ${this.cartStore.endDate}`,
-					returnUrl: `${window.location.origin}/booking/confirmation?session_id={CHECKOUT_SESSION_ID}`,
+					returnUrl: `${window.location.origin}/booking/validation?session_id={CHECKOUT_SESSION_ID}`,
 				})
 
 				this.checkout = await stripe.createEmbeddedCheckoutPage({
