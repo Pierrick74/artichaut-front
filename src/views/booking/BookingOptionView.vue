@@ -24,7 +24,7 @@ export default {
 			this.cartStore.toggleOption(option)
 		},
 		continuer() {
-			router.push({ name: '/booking/resume' })
+			router.push({ name: 'resume' })
 		},
 	},
 }

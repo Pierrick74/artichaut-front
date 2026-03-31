@@ -1,36 +1,67 @@
 <script lang="ts">
-import { Button } from '@/components/ui/button'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import router from '@/router'
+import BookingSummaryCard from '@/components/booking/BookingSummaryCard.vue'
+import PersonalInfoForm from '@/components/booking/PersonalInfoForm.vue'
+import { Button } from '@/components/ui/button'
+import { useBookingStore } from '@/stores/bookingStore'
+import { useCartStore } from '@/stores/cartStore'
 
 export default {
-	components: { Button },
+	components: { BookingSummaryCard, PersonalInfoForm, Button },
+	setup() {
+		const bookingStore = useBookingStore()
+		const cartStore = useCartStore()
+		return { bookingStore, cartStore }
+	},
 	methods: {
 		handleLogout() {
 			const store = useAuthentificationStore()
 			store.removeToken()
 			router.push('/')
 		},
-	},
-	computed: {
-		name() {
-			return useAuthentificationStore().name
-		},
-		surname() {
-			return useAuthentificationStore().surname
+		handlePay() {
+			//TODO a faire l'appel api quand back ok
+			console.log('personalInfo', this.bookingStore.personalInfo)
+			console.log('cart', this.cartStore.$state)
+			router.push({ name: 'paiement' })
+			return
 		},
 	},
 }
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center min-h-screen gap-6">
-		<h1 class="text-3xl font-bold text-brand-primary">Bonjour Client {{ name }} {{ surname }} !</h1>
+	<div class="flex min-h-screen flex-col items-center justify-center gap-6 px-4">
+		<div class="w-full max-w-lg">
+			<BookingSummaryCard />
+		</div>
+		<div class="w-full max-w-lg">
+			<PersonalInfoForm />
+		</div>
+		<div class="w-full max-w-lg space-y-4 rounded-xl bg-white p-6">
+			<h2 class="text-2xl font-bold">Conditions générales de vente</h2>
+
+			<p class="text-sm">
+				<span class="font-bold">Dépôt de garantie :</span> 0 € (Votre carte de débit/crédit sera
+				utilisée pour garantir votre réservation. )
+			</p>
+
+			<p class="text-sm">
+				<span class="font-bold">Solde :</span> Le solde de {{ cartStore.getTotal }} € est payable
+				sur place à l'arrivée.
+			</p>
+
+			<p class="text-sm">
+				<span class="font-bold">Conditions d'annulation :</span> Si annulée ou en cas de non
+				présentation à l'hôtel, 100% de la réservation sont facturés et non remboursables.
+			</p>
+		</div>
+
 		<Button
-			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
-			@click="handleLogout"
+			class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+			@click="handlePay"
+			>PAYER</Button
 		>
-			Se déconnecter
-		</Button>
 	</div>
 </template>

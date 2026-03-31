@@ -89,6 +89,7 @@ export default {
 		toggleSelect() {
 			this.isSelected = !this.isSelected
 			if (this.isSelected) {
+				if (this.quantity === 0) this.quantity = 1
 				this.$emit('select', { ...this.optionType, quantity: this.quantity })
 			} else {
 				this.quantity = 0
