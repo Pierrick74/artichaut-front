@@ -2,11 +2,23 @@
 import router from '@/router'
 import BookingSummaryCard from '@/components/booking/BookingSummaryCard.vue'
 import { Button } from '@/components/ui/button'
+import { useCartStore } from '@/stores/cartStore'
+import { useBookingStore } from '@/stores/bookingStore'
+import { useRoomsTypeStore } from '@/stores/roomsTypeStore'
 
 export default {
 	components: { BookingSummaryCard, Button },
+	setup() {
+		const cartStore = useCartStore()
+		const bookingStore = useBookingStore()
+		const roomsTypeStore = useRoomsTypeStore()
+		return { cartStore, bookingStore, roomsTypeStore }
+	},
 	methods: {
 		pushToHome() {
+			this.cartStore.reset()
+			this.bookingStore.reset()
+			this.roomsTypeStore.reset()
 			router.push('/')
 		},
 	},

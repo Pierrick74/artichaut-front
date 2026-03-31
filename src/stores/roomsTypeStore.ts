@@ -39,6 +39,10 @@ export const useRoomsTypeStore = defineStore('roomsType', {
 			const response = await RoomsTypeService.getAll()
 			this.rooms = response.data
 		},
+		reset() {
+			this.rooms = []
+			this.availabilities = []
+		},
 		async getAvailability(beginDate: string, endDate: string) {
 			const response = await RoomsTypeService.getAvailability(beginDate, endDate)
 			this.availabilities = response.data

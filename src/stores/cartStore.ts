@@ -41,6 +41,12 @@ export const useCartStore = defineStore('cart', {
 		setOptions(options: OptionType[]) {
 			this.selectedOptions = options
 		},
+		reset() {
+			this.beginDate = ''
+			this.endDate = ''
+			this.selectedRoomType = null
+			this.selectedOptions = []
+		},
 		toggleOption(option: OptionType) {
 			const index = this.selectedOptions.findIndex((o) => o.id === option.id)
 			if (index === -1) {
