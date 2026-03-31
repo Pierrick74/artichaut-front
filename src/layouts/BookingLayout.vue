@@ -39,7 +39,7 @@ export default {
 			</div>
 			<span class="flex flex-col gap-2 lg:w-full lg:flex-row lg:justify-around">
 				<BookingSummaryToolbar v-if="showSummaryToolbar" />
-				<BookingRoomPriceToolbar v-if="cartStore.hasSelectedRoomType" />
+				<BookingRoomPriceToolbar v-if="$route.path === '/booking/selection-option-chambre'" />
 			</span>
 			<router-view />
 			<Footer />
