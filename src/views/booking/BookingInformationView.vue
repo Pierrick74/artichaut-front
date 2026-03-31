@@ -32,14 +32,14 @@ export default {
 </script>
 
 <template>
-	<div class="flex min-h-screen flex-col items-center justify-center gap-6 px-4">
-		<div class="w-full max-w-lg">
+	<div class="flex min-h-screen max-w-xl flex-col items-center justify-center gap-6 px-4 pt-2 pb-8">
+		<div class="w-full">
 			<BookingSummaryCard />
 		</div>
-		<div class="w-full max-w-lg">
+		<div class="w-full">
 			<PersonalInfoForm />
 		</div>
-		<div class="w-full max-w-lg space-y-4 rounded-xl bg-white p-6">
+		<div class="w-full space-y-4 rounded-xl bg-white p-6">
 			<h2 class="text-2xl font-bold">Conditions générales de vente</h2>
 
 			<p class="text-sm">
@@ -61,7 +61,7 @@ export default {
 		<Button
 			class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
 			@click="handlePay"
-			>PAYER</Button
+			>Continuer</Button
 		>
 	</div>
 </template>

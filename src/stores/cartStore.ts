@@ -8,6 +8,7 @@ export interface RoomTypeAvailability {
 }
 
 export const useCartStore = defineStore('cart', {
+	persist: true,
 	//TODO changer en "" , j'ai modifier ca pour les test en local
 	state: () => ({
 		beginDate: '2026-04-01' as string,
@@ -39,6 +40,12 @@ export const useCartStore = defineStore('cart', {
 		},
 		setOptions(options: OptionType[]) {
 			this.selectedOptions = options
+		},
+		reset() {
+			this.beginDate = ''
+			this.endDate = ''
+			this.selectedRoomType = null
+			this.selectedOptions = []
 		},
 		toggleOption(option: OptionType) {
 			const index = this.selectedOptions.findIndex((o) => o.id === option.id)

@@ -29,6 +29,7 @@ export interface OptionType {
 }
 
 export const useRoomsTypeStore = defineStore('roomsType', {
+	persist: true,
 	state: () => ({
 		rooms: [] as RoomType[],
 		availabilities: [] as RoomTypeAvailability[],
@@ -37,6 +38,10 @@ export const useRoomsTypeStore = defineStore('roomsType', {
 		async getAll() {
 			const response = await RoomsTypeService.getAll()
 			this.rooms = response.data
+		},
+		reset() {
+			this.rooms = []
+			this.availabilities = []
 		},
 		async getAvailability(beginDate: string, endDate: string) {
 			const response = await RoomsTypeService.getAvailability(beginDate, endDate)
