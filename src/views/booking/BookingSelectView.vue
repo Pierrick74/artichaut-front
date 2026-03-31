@@ -1,17 +1,19 @@
 <script lang="ts">
 import { Button } from '@/components/ui/button'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
-import { Calendar } from '@/components/ui/calendar'
+import { RangeCalendar } from '@/components/ui/range-calendar'
 import router from '@/router'
 import ClientCounter from '@/components/ClientCounter.vue'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { bookingInfoStore } from '@/stores/bookingInfoStore'
+import type { DateRange } from 'reka-ui'
+import { getLocalTimeZone } from '@internationalized/date'
 
 export default {
 	components: {
 		Button,
-		Calendar,
+		RangeCalendar,
 		ClientCounter,
 		Label,
 		Input,
@@ -21,20 +23,34 @@ export default {
 			adultes: 1,
 			enfants: 0,
 			bebes: 0,
-    date: null as { start: Date, end: Date } | null,		}
+    date: null as DateRange | null,
+  		}
 	},
 	methods: {
 
-  handleRechercher() {
-  const store = bookingInfoStore()
-    store.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
-    store.setDates(this.date?.start ?? null, this.date?.end ?? null)
+handleRechercher() {
+	const store = bookingInfoStore()
+
+	const dateDebut = this.date?.start
+		? this.date.start.toDate(getLocalTimeZone())
+		: null
+
+	const dateFin = this.date?.end
+		? this.date.end.toDate(getLocalTimeZone())
+		: null
+
+	store.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
+	store.setDates(dateDebut, dateFin)
 
 	console.log('STORE bookingInfo:', {
 		dateDebut: store.dateDebut,
 		dateFin: store.dateFin,
 		nombrePersonnes: store.nombrePersonnes,
-	})  },
+	})
+
+	router.push({ name: 'selection-chambre' })
+
+},
 },
 	
 	computed: {
@@ -51,7 +67,7 @@ export default {
 <template>
 	<div class="bg-brand-fond flex flex-col items-center justify-center gap-6">
 		<div class="my-calendar">
-			<Calendar v-model="date" />
+			<RangeCalendar v-model="date" />
 		</div>
 
 		<div class="flex w-80 flex-col gap-4">
