@@ -22,6 +22,12 @@ export const useCartStore = defineStore('cart', {
 		hasSelectedRoomType(): boolean {
 			return this.selectedRoomType !== null
 		},
+		getTotalOption(): number {
+			return this.selectedOptions.reduce((sum, opt) => sum + opt.priceOption * opt.quantity, 0)
+		},
+		getTotal(): number {
+			return (this.selectedRoomType?.roomType.priceRoom ?? 0) + this.getTotalOption
+		},
 	},
 	actions: {
 		setDates(beginDate: string, endDate: string) {
