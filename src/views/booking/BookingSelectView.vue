@@ -2,29 +2,16 @@
 import { Button } from '@/components/ui/button'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import { Calendar } from '@/components/ui/calendar'
-import {
-	NumberField,
-	NumberFieldContent,
-	NumberFieldDecrement,
-	NumberFieldIncrement,
-	NumberFieldInput,
-} from '@/components/ui/number-field'
 import router from '@/router'
 import ClientCounter from '@/components/ClientCounter.vue'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { bookingInfoStore } from '@/stores/bookingInfoStore'
-import { defineStore } from '@/stores/bookingInfoStore'
 
 export default {
 	components: {
 		Button,
 		Calendar,
-		NumberField,
-		NumberFieldContent,
-		NumberFieldDecrement,
-		NumberFieldIncrement,
-		NumberFieldInput,
 		ClientCounter,
 		Label,
 		Input,
@@ -39,19 +26,23 @@ export default {
 	methods: {
 
   handleRechercher() {
-    const store = defineStore()
+  const store = bookingInfoStore()
     store.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
     store.setDates(this.date?.start ?? null, this.date?.end ?? null)
 
-  },
+	console.log('STORE bookingInfo:', {
+		dateDebut: store.dateDebut,
+		dateFin: store.dateFin,
+		nombrePersonnes: store.nombrePersonnes,
+	})  },
 },
-	},
+	
 	computed: {
 		name() {
-			return useAuthentificationStore().name
+			return useAuthentificationStore().user.name
 		},
 		surname() {
-			return useAuthentificationStore().surname
+			return useAuthentificationStore().user.surname
 		},
 	},
 }
@@ -76,7 +67,7 @@ export default {
 
 		<Button
 			class="bg-brand-secondary hover:bg-brand-hover w-80 rounded-md px-6 py-3 text-black"
-			@click=""
+			@click="handleRechercher"
 		>
 			Rechercher
 		</Button>
