@@ -33,6 +33,7 @@ const defaultPersonalInfo = (): PersonalInfo => ({
 })
 
 export const useBookingStore = defineStore('booking', {
+	persist: true,
 	state: () => ({
 		personalInfo: defaultPersonalInfo(),
 	}),

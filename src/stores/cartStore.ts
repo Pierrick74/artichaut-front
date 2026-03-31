@@ -8,6 +8,7 @@ export interface RoomTypeAvailability {
 }
 
 export const useCartStore = defineStore('cart', {
+	persist: true,
 	//TODO changer en "" , j'ai modifier ca pour les test en local
 	state: () => ({
 		beginDate: '2026-04-01' as string,

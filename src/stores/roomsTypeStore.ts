@@ -29,6 +29,7 @@ export interface OptionType {
 }
 
 export const useRoomsTypeStore = defineStore('roomsType', {
+	persist: true,
 	state: () => ({
 		rooms: [] as RoomType[],
 		availabilities: [] as RoomTypeAvailability[],

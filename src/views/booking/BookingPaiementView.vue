@@ -67,7 +67,7 @@ export default {
 </script>
 
 <template>
-	<div class="flex min-h-screen flex-col items-center justify-center gap-6 px-4">
+	<div class="flex flex-col items-center justify-center gap-6 px-4 pt-2 pb-8">
 		<template v-if="!showCheckout">
 			<div class="w-full max-w-lg">
 				<BookingSummaryCard />

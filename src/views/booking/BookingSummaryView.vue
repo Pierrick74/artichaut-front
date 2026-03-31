@@ -1,5 +1,4 @@
 <script lang="ts">
-import { useAuthentificationStore } from '@/stores/authentificationStore'
 import router from '@/router'
 import BookingSummaryCard from '@/components/booking/BookingSummaryCard.vue'
 import { Button } from '@/components/ui/button'
@@ -15,7 +14,7 @@ export default {
 </script>
 
 <template>
-	<div class="flex w-full max-w-lg flex-col items-center gap-6">
+	<div class="flex w-full max-w-lg flex-col items-center gap-6 px-4 pt-2 pb-8">
 		<div class="w-full">
 			<BookingSummaryCard :is-validate="true" />
 		</div>
