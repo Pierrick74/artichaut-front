@@ -21,8 +21,11 @@ export default {
 			router.push('/')
 		},
 		handlePay() {
+			//TODO a faire l'appel api quand back ok
 			console.log('personalInfo', this.bookingStore.personalInfo)
 			console.log('cart', this.cartStore.$state)
+			router.push({ name: 'paiement' })
+			return
 		},
 	},
 }
