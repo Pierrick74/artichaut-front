@@ -1,36 +1,86 @@
 <script lang="ts">
-import { Button } from '@/components/ui/button'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import router from '@/router'
+import BookingSummaryCard from '@/components/booking/BookingSummaryCard.vue'
+import PersonalInfoForm from '@/components/booking/PersonalInfoForm.vue'
+import { Button } from '@/components/ui/button'
+import { useBookingStore } from '@/stores/bookingStore'
+import { useCartStore } from '@/stores/cartStore'
+import { PaymentService } from '@/service/PaymentService'
+import { loadStripe } from '@stripe/stripe-js'
+import type { StripeEmbeddedCheckout } from '@stripe/stripe-js'
 
 export default {
-	components: { Button },
+	components: { BookingSummaryCard, PersonalInfoForm, Button },
+	data() {
+		return {
+			isLoading: false,
+			showCheckout: false,
+			checkout: null as StripeEmbeddedCheckout | null,
+		}
+	},
+	setup() {
+		const bookingStore = useBookingStore()
+		const cartStore = useCartStore()
+		return { bookingStore, cartStore }
+	},
 	methods: {
 		handleLogout() {
 			const store = useAuthentificationStore()
 			store.removeToken()
 			router.push('/')
 		},
+		async handlePay() {
+			this.isLoading = true
+			try {
+				const stripe = await loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY)
+				if (!stripe) {
+					console.error('Stripe failed to load')
+					return
+				}
+
+				const response = await PaymentService.createCheckoutSession({
+					amount: this.cartStore.getTotal,
+					description: `Réservation ${this.cartStore.selectedRoomType?.roomType.typeName ?? ''} du ${this.cartStore.beginDate} au ${this.cartStore.endDate}`,
+					returnUrl: `${window.location.origin}/booking/confirmation?session_id={CHECKOUT_SESSION_ID}`,
+				})
+
+				this.checkout = await stripe.createEmbeddedCheckoutPage({
+					clientSecret: response.data.clientSecret,
+				})
+
+				this.showCheckout = true
+				this.$nextTick(() => {
+					this.checkout?.mount('#checkout')
+				})
+			} catch (error) {
+				console.error('Erreur lors de la création de la session de paiement', error)
+			} finally {
+				this.isLoading = false
+			}
+		},
 	},
-	computed: {
-		name() {
-			return useAuthentificationStore().name
-		},
-		surname() {
-			return useAuthentificationStore().surname
-		},
+	beforeUnmount() {
+		this.checkout?.destroy()
 	},
 }
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center min-h-screen gap-6">
-		<h1 class="text-3xl font-bold text-brand-primary">Bonjour Client {{ name }} {{ surname }} !</h1>
-		<Button
-			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
-			@click="handleLogout"
-		>
-			Se déconnecter
-		</Button>
+	<div class="flex min-h-screen flex-col items-center justify-center gap-6 px-4">
+		<template v-if="!showCheckout">
+			<div class="w-full max-w-lg">
+				<BookingSummaryCard />
+			</div>
+
+			<Button
+				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+				:disabled="isLoading"
+				@click="handlePay"
+				>{{ isLoading ? 'CHARGEMENT...' : 'PAYER' }}</Button
+			>
+		</template>
+
+		<div v-show="showCheckout" id="checkout" class="w-full max-w-lg" />
 	</div>
 </template>
