@@ -129,7 +129,7 @@ export default {
 					v-if="availableCount !== null && availableCount <= 2 && availableCount > 0"
 					class="text-sm font-semibold text-red-500"
 				>
-					Plus que {{ availableCount }} dispo{{ availableCount > 1 ? 's' : '' }}
+					Dernières disponibilités : {{ availableCount }} chambre{{ availableCount > 1 ? 's' : '' }}
 				</p>
 			</div>
 			<Button
