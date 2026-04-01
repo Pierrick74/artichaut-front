@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia'
 import type { RoomType, OptionType } from '@/stores/roomsTypeStore'
+import { calculateNights } from '@/plugins/dateUtils'
+import { calculateOptionTotal } from '@/plugins/priceUtils'
 
 export interface RoomTypeAvailability {
 	roomType: RoomType
@@ -9,10 +11,9 @@ export interface RoomTypeAvailability {
 
 export const useCartStore = defineStore('cart', {
 	persist: true,
-	//TODO changer en "" , j'ai modifier ca pour les test en local
 	state: () => ({
-		beginDate: '2026-04-01' as string,
-		endDate: '2026-04-05' as string,
+		beginDate: '' as string,
+		endDate: '' as string,
 		nombrePersonnes: 1,
 		selectedRoomType: null as RoomTypeAvailability | null,
 		selectedOptions: [] as OptionType[],
@@ -25,7 +26,8 @@ export const useCartStore = defineStore('cart', {
 			return this.selectedRoomType !== null
 		},
 		getTotalOption(): number {
-			return this.selectedOptions.reduce((sum, opt) => sum + opt.priceOption * opt.quantity, 0)
+			const nights = calculateNights(this.beginDate, this.endDate)
+			return this.selectedOptions.reduce((sum, opt) => sum + calculateOptionTotal(opt, nights), 0)
 		},
 		getTotal(): number {
 			return (this.selectedRoomType?.roomType.priceRoom ?? 0) + this.getTotalOption
