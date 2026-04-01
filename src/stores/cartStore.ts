@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import type { RoomType, OptionType } from '@/stores/roomsTypeStore'
 import { calculateNights } from '@/plugins/dateUtils'
 import { calculateOptionTotal } from '@/plugins/priceUtils'
+import { calculateNights } from '@/plugins/dateUtils'
+import { calculateOptionTotal } from '@/plugins/priceUtils'
 
 export interface RoomTypeAvailability {
 	roomType: RoomType
@@ -20,6 +22,8 @@ export interface Promocode {
 export const useCartStore = defineStore('cart', {
 	persist: true,
 	state: () => ({
+		beginDate: '' as string,
+		endDate: '' as string,
 		beginDate: '' as string,
 		endDate: '' as string,
 		nombrePersonnes: 1,

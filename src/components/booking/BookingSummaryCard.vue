@@ -82,7 +82,7 @@ export default {
 				<div class="flex items-center justify-between">
 					<p class="font-semibold">{{ option.quantity }} x {{ option.nameOption }}</p>
 					<p class="font-semibold">
-						{{ $calculateOptionTotal(option, nombreDeNuits) }}€
+						{{ (this as any).$calculateOptionTotal(option, nombreDeNuits) }}€
 					</p>
 				</div>
 				<button
