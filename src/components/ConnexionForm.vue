@@ -40,7 +40,7 @@ export default {
 				await this.store.login(this.email, this.password)
 				const role = this.store.user.role
 				if (role == 'CLIENT') {
-					router.push('/profil')
+					router.push('/booking/selection-date')
 				} else {
 					router.push('/admin/resume')
 				}

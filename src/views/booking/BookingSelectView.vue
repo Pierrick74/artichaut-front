@@ -7,6 +7,7 @@ import ClientCounter from '@/components/ClientCounter.vue'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { useCartStore } from '@/stores/cartStore'
+import { PromocodeService } from '@/service/PromocodeService'
 import { toISODate } from '@/plugins/dateUtils'
 import type { DateRange } from 'reka-ui'
 import { getLocalTimeZone } from '@internationalized/date'
@@ -19,16 +20,41 @@ export default {
 		Label,
 		Input,
 	},
+	setup() {
+		const cartStore = useCartStore()
+		return { cartStore }
+	},
 	data() {
 		return {
 			adultes: 1,
 			enfants: 0,
 			bebes: 0,
 			date: null as DateRange | null,
-			hasTriedSubmit: false,
+			promocode: '',
+			promocodeStatut: null as 'valide' | 'invalide' | null,
+			promocodeChargement: false,
 		}
 	},
 	methods: {
+		async verifierPromocode() {
+			const code = this.promocode.trim()
+			if (!code) {
+				this.promocodeStatut = null
+				this.cartStore.clearPromocode()
+				return
+			}
+			this.promocodeChargement = true
+			try {
+				const response = await PromocodeService.getByName(code)
+				this.cartStore.setPromocode(response.data)
+				this.promocodeStatut = 'valide'
+			} catch {
+				this.cartStore.clearPromocode()
+				this.promocodeStatut = 'invalide'
+			} finally {
+				this.promocodeChargement = false
+			}
+		},
 		handleRechercher() {
 			this.hasTriedSubmit = true
 			const store = bookingInfoStore()
@@ -91,6 +117,13 @@ export default {
 			<p v-if="hasTriedSubmit && !isDateValid" class="w-full text-sm text-red-500">
 				Veuillez sélectionner une période
 			</p>
+			<div class="flex w-full max-w-md flex-col gap-1">
+				<Label for="mon-champ">Promocode</Label>
+				<Input id="mon-champ" v-model="promocode" placeholder="" @blur="verifierPromocode" />
+				<p v-if="promocodeChargement" class="text-sm text-gray-500">Vérification...</p>
+				<p v-else-if="promocodeStatut === 'valide'" class="text-sm text-green-600">Code valide</p>
+				<p v-else-if="promocodeStatut === 'invalide'" class="text-sm text-red-500">Code invalide</p>
+			</div>
 
 			<Button
 				class="bg-brand-secondary hover:bg-brand-hover w-full rounded-md px-6 py-3 text-black disabled:cursor-not-allowed disabled:opacity-50"

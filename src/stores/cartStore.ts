@@ -9,6 +9,14 @@ export interface RoomTypeAvailability {
 	availableRooms: number
 }
 
+export interface Promocode {
+	id: number
+	name: string
+	reduction: number
+	startDate: string
+	endDate: string
+}
+
 export const useCartStore = defineStore('cart', {
 	persist: true,
 	state: () => ({
@@ -17,6 +25,7 @@ export const useCartStore = defineStore('cart', {
 		nombrePersonnes: 1,
 		selectedRoomType: null as RoomTypeAvailability | null,
 		selectedOptions: [] as OptionType[],
+		promocode: null as Promocode | null,
 	}),
 	getters: {
 		hasDates(): boolean {
@@ -29,8 +38,15 @@ export const useCartStore = defineStore('cart', {
 			const nights = calculateNights(this.beginDate, this.endDate)
 			return this.selectedOptions.reduce((sum, opt) => sum + calculateOptionTotal(opt, nights), 0)
 		},
-		getTotal(): number {
+		getTotalBeforePromo(): number {
 			return (this.selectedRoomType?.roomType.priceRoom ?? 0) + this.getTotalOption
+		},
+		getDiscount(): number {
+			if (!this.promocode) return 0
+			return Math.round(this.getTotalBeforePromo * this.promocode.reduction) / 100
+		},
+		getTotal(): number {
+			return this.getTotalBeforePromo - this.getDiscount
 		},
 	},
 	actions: {
@@ -47,6 +63,12 @@ export const useCartStore = defineStore('cart', {
 		setOptions(options: OptionType[]) {
 			this.selectedOptions = options
 		},
+		setPromocode(promocode: Promocode) {
+			this.promocode = promocode
+		},
+		clearPromocode() {
+			this.promocode = null
+		},
 		reset() {
 			//TODO changer en '' quand selection-date sera implémentée
 			this.beginDate = '2026-04-01'
@@ -54,6 +76,7 @@ export const useCartStore = defineStore('cart', {
 			this.nombrePersonnes = 1
 			this.selectedRoomType = null
 			this.selectedOptions = []
+			this.promocode = null
 		},
 		toggleOption(option: OptionType) {
 			const index = this.selectedOptions.findIndex((o) => o.id === option.id)
