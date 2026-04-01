@@ -10,6 +10,7 @@ import ServicesView from '@/views/showcase/ServicesView.vue'
 import NewsletterView from '@/views/showcase/NewsletterView.vue'
 import ConnexionView from '../views/profile/ConnexionView.vue'
 import BookingLayout from '@/layouts/BookingLayout.vue'
+import BookingLayout from '@/layouts/BookingLayout.vue'
 import BookingSelectView from '@/views/booking/BookingSelectView.vue'
 import BookingRoomsView from '@/views/booking/BookingRoomsView.vue'
 import BookingOptionView from '@/views/booking/BookingOptionView.vue'
@@ -79,41 +80,40 @@ const router = createRouter({
 			component: CreateAcountView,
 		},
 		{
-			path: '/booking',
-			component: BookingLayout,
+			path: '/booking/selection-date',
+			name: 'selection-date',
+			component: BookingSelectView,
 			//meta: { requiresAuth: true },
-			children: [
-				{
-					path: 'selection-date',
-					name: 'selection-date',
-					component: BookingSelectView,
-				},
-				{
-					path: 'selection-chambre',
-					name: 'selection-chambre',
-					component: BookingRoomsView,
-				},
-				{
-					path: 'selection-option-chambre',
-					name: 'selection-option-chambre',
-					component: BookingOptionView,
-				},
-				{
-					path: 'resume',
-					name: 'resume',
-					component: BookingInformationView,
-				},
-				{
-					path: 'paiement',
-					name: 'paiement',
-					component: BookingPaiementView,
-				},
-				{
-					path: 'validation',
-					name: 'validation',
-					component: BookingSummaryView,
-				},
-			],
+		},
+		{
+			path: '/booking/selection-chambre',
+			name: 'selection-chambre',
+			component: BookingRoomsView,
+			//meta: { requiresAuth: true },
+		},
+		{
+			path: '/booking/selection-option-chambre',
+			name: 'selection-option-chambre',
+			component: BookingOptionView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: '/booking/resume',
+			name: 'resume',
+			component: BookingInformationView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: '/booking/paiement',
+			name: 'paiement',
+			component: BookingPaiementView,
+			meta: { requiresAuth: true },
+		},
+		{
+			path: '/booking/validation',
+			name: 'validation',
+			component: BookingSummaryView,
+			meta: { requiresAuth: true },
 		},
 		{
 			path: '/admin/resume',
