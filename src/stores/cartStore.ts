@@ -13,6 +13,7 @@ export const useCartStore = defineStore('cart', {
 	state: () => ({
 		beginDate: '2026-04-01' as string,
 		endDate: '2026-04-05' as string,
+		nombrePersonnes: 1,
 		selectedRoomType: null as RoomTypeAvailability | null,
 		selectedOptions: [] as OptionType[],
 	}),
@@ -35,6 +36,9 @@ export const useCartStore = defineStore('cart', {
 			this.beginDate = beginDate
 			this.endDate = endDate
 		},
+		setNombrePersonnes(nombre: number) {
+			this.nombrePersonnes = nombre
+		},
 		selectRoom(room: RoomTypeAvailability) {
 			this.selectedRoomType = room
 		},
@@ -45,6 +49,7 @@ export const useCartStore = defineStore('cart', {
 			//TODO changer en '' quand selection-date sera implémentée
 			this.beginDate = '2026-04-01'
 			this.endDate = '2026-04-05'
+			this.nombrePersonnes = 1
 			this.selectedRoomType = null
 			this.selectedOptions = []
 		},

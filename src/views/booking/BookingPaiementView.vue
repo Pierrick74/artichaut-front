@@ -4,7 +4,7 @@ import router from '@/router'
 import BookingSummaryCard from '@/components/booking/BookingSummaryCard.vue'
 import PersonalInfoForm from '@/components/booking/PersonalInfoForm.vue'
 import { Button } from '@/components/ui/button'
-import { useBookingStore } from '@/stores/bookingStore'
+import { useCheckoutStore } from '@/stores/bookingStore'
 import { useCartStore } from '@/stores/cartStore'
 import { PaymentService } from '@/service/PaymentService'
 import { loadStripe } from '@stripe/stripe-js'
@@ -20,7 +20,7 @@ export default {
 		}
 	},
 	setup() {
-		const bookingStore = useBookingStore()
+		const bookingStore = useCheckoutStore()
 		const cartStore = useCartStore()
 		return { bookingStore, cartStore }
 	},

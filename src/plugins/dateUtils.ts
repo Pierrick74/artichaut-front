@@ -13,11 +13,16 @@ function formatDate(dateStr: string): string {
 	return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
+function toISODate(date: Date): string {
+	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
 export const dateUtilsPlugin = {
 	install(app: App) {
 		app.config.globalProperties.$calculateNights = calculateNights
 		app.config.globalProperties.$formatDate = formatDate
+		app.config.globalProperties.$toISODate = toISODate
 	},
 }
 
-export { calculateNights }
+export { calculateNights, toISODate }

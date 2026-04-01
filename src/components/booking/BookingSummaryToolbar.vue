@@ -1,29 +1,34 @@
 <script lang="ts">
 import { Calendar, Users, House } from 'lucide-vue-next'
-import { bookingInfoStore } from '@/stores/bookingInfoStore'
+import { useCartStore } from '@/stores/cartStore'
 
 export default {
 	components: { Calendar, Users, House },
 	setup() {
-		const store = bookingInfoStore()
+		const store = useCartStore()
 		return { store }
 	},
 	computed: {
 		firstDate(): string {
-			if (!this.store.dateDebut) return '—'
-			return this.store.dateDebut.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+			if (!this.store.beginDate) return '—'
+			return new Date(this.store.beginDate + 'T00:00:00').toLocaleDateString('fr-FR', {
+				day: 'numeric',
+				month: 'long',
+			})
 		},
 		lastDate(): string {
-			if (!this.store.dateFin) return '—'
-			return this.store.dateFin.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+			if (!this.store.endDate) return '—'
+			return new Date(this.store.endDate + 'T00:00:00').toLocaleDateString('fr-FR', {
+				day: 'numeric',
+				month: 'long',
+			})
 		},
 		numberClient(): number {
 			return this.store.nombrePersonnes
 		},
 		numberNight(): number {
-			if (!this.store.dateDebut || !this.store.dateFin) return 0
-			const diff = this.store.dateFin.getTime() - this.store.dateDebut.getTime()
-			return Math.round(diff / (1000 * 60 * 60 * 24))
+			if (!this.store.beginDate || !this.store.endDate) return 0
+			return this.$calculateNights(this.store.beginDate, this.store.endDate)
 		},
 	},
 }

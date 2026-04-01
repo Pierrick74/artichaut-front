@@ -6,7 +6,8 @@ import router from '@/router'
 import ClientCounter from '@/components/ClientCounter.vue'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
-import { bookingInfoStore } from '@/stores/bookingInfoStore'
+import { useCartStore } from '@/stores/cartStore'
+import { toISODate } from '@/plugins/dateUtils'
 import type { DateRange } from 'reka-ui'
 import { getLocalTimeZone } from '@internationalized/date'
 
@@ -37,8 +38,10 @@ export default {
 				return
 			}
 
-			const dateDebut = this.date?.start ? this.date.start.toDate(getLocalTimeZone()) : null
-			const dateFin = this.date?.end ? this.date.end.toDate(getLocalTimeZone()) : null
+			const dateDebut = this.date?.start
+				? toISODate(this.date.start.toDate(getLocalTimeZone()))
+				: ''
+			const dateFin = this.date?.end ? toISODate(this.date.end.toDate(getLocalTimeZone())) : ''
 
 			store.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
 			store.setDates(dateDebut, dateFin)
