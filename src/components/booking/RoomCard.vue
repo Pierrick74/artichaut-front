@@ -55,24 +55,26 @@ export default {
 			:alt="roomType.typeName"
 			class="h-48 w-full shrink-0 rounded-t-lg object-cover lg:h-auto lg:w-1/2 lg:rounded-t-none lg:rounded-l-lg lg:rounded-tl-lg"
 		/>
-		<span class="mb-2 flex flex-1 flex-col justify-between px-2 lg:px-4 lg:py-4">
-			<h2 class="text-brand-primary text-lg font-bold">{{ roomType.typeName }}</h2>
-			<div class="flex flex-wrap place-content-around gap-2">
-				<span class="flex items-end gap-2">
-					<Users />
-					<p>{{ roomType.capacityRoom }}</p>
-				</span>
-				<span class="flex items-end gap-2">
-					<Expand />
-					<p>{{ roomType.sizeRoom }}</p>
-				</span>
-				<span class="flex items-end gap-2">
-					<BedSingle />
-					<p>{{ bedCount }} x Lit(s) queen-size</p>
-				</span>
+		<span class="mb-2 flex flex-1 flex-col px-2 lg:px-4 lg:py-4">
+			<div class="flex flex-col gap-1">
+				<h2 class="text-brand-primary text-lg font-bold">{{ roomType.typeName }}</h2>
+				<div class="flex flex-wrap place-content-around gap-2">
+					<span class="flex items-end gap-2">
+						<Users />
+						<p>{{ roomType.capacityRoom }}</p>
+					</span>
+					<span class="flex items-end gap-2">
+						<Expand />
+						<p>{{ roomType.sizeRoom }}</p>
+					</span>
+					<span class="flex items-end gap-2">
+						<BedSingle />
+						<p>{{ bedCount }} x Lit(s) queen-size</p>
+					</span>
+				</div>
 			</div>
 			<button
-				class="text-brand-primary ml-auto flex cursor-pointer items-center gap-1 text-sm font-medium hover:underline"
+				class="text-brand-primary mt-3 ml-auto flex cursor-pointer items-center gap-1 text-sm font-medium hover:underline"
 				@click="toggleDetails"
 			>
 				Plus de détails
@@ -92,7 +94,7 @@ export default {
 					</span>
 				</div>
 			</div>
-			<div class="my-4">
+			<div class="my-4 mt-auto">
 				<div>
 					A partir de
 					<span class="text-brand-primary text-lg font-bold">{{ roomType.priceRoom }} €</span>
