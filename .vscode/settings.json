@@ -10,6 +10,6 @@
 	},
 	"editor.formatOnSave": true,
 	"editor.defaultFormatter": "esbenp.prettier-vscode",
-	"workbench.colorTheme": "Dark Modern",
-	"workbench.preferredLightColorTheme": "Dark 2026"
+	"workbench.colorTheme": "Light+",
+	"workbench.preferredLightColorTheme": "VS Code Dark"
 }
