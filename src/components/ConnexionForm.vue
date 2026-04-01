@@ -61,7 +61,10 @@ export default {
 		<p class="text-brand-secondary mb-6">
 			Pas de compte ?
 			<router-link
-				:to="{ path: '/inscription', query: $route.query.redirect ? { redirect: $route.query.redirect } : {} }"
+				:to="{
+					path: '/inscription',
+					query: $route.query.redirect ? { redirect: $route.query.redirect } : {},
+				}"
 				class="text-brand-primary hover:text-brand-hover font-semibold underline"
 				>Créer un compte</router-link
 			>.
