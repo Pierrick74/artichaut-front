@@ -25,6 +25,10 @@ export default {
 		},
 		unselectOption(option: OptionType) {
 			this.cartStore.removeOption(option)
+			this.cartStore.setOption(option)
+		},
+		unselectOption(option: OptionType) {
+			this.cartStore.removeOption(option)
 		},
 		continuer() {
 			router.push({ name: 'resume' })
