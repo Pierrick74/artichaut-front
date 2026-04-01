@@ -10,7 +10,7 @@ import {
 	NumberFieldIncrement,
 	NumberFieldInput,
 } from '@/components/ui/number-field'
-import { bookingInfoStore } from '@/stores/bookingInfoStore'
+import { useCartStore } from '@/stores/cartStore'
 
 //TODO mettre une description
 export default {
@@ -33,7 +33,7 @@ export default {
 		},
 	},
 	setup() {
-		const infoStore = bookingInfoStore()
+		const infoStore = useCartStore()
 		return { infoStore }
 	},
 	data() {

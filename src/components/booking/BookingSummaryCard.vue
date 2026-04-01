@@ -66,7 +66,11 @@ export default {
 					<Users class="h-4 w-4" />
 					<span class="text-sm">2 personnes</span>
 				</div>
-				<button v-if="!isValidate" class="mt-1 text-sm text-gray-400 hover:text-gray-600" @click="removeRoom">
+				<button
+					v-if="!isValidate"
+					class="mt-1 text-sm text-gray-400 hover:text-gray-600"
+					@click="removeRoom"
+				>
 					Supprimer
 				</button>
 			</div>
@@ -77,9 +81,15 @@ export default {
 			<div v-for="option in store.selectedOptions" :key="option.id" class="space-y-1">
 				<div class="flex items-center justify-between">
 					<p class="font-semibold">{{ option.quantity }} x {{ option.nameOption }}</p>
-					<p class="font-semibold">{{ option.priceOption * option.quantity }}€</p>
+					<p class="font-semibold">
+						{{ (this as any).$calculateOptionTotal(option, nombreDeNuits) }}€
+					</p>
 				</div>
-				<button v-if="!isValidate" class="text-sm text-gray-400 hover:text-gray-600" @click="removeOption(option.id)">
+				<button
+					v-if="!isValidate"
+					class="text-sm text-gray-400 hover:text-gray-600"
+					@click="removeOption(option.id)"
+				>
 					Supprimer
 				</button>
 			</div>
@@ -87,6 +97,18 @@ export default {
 
 		<div class="space-y-2 border-t pt-4">
 			<h2 class="text-xl font-bold">Total</h2>
+			<div v-if="store.promocode" class="space-y-1">
+				<div class="flex items-center justify-between text-gray-600">
+					<p class="text-sm">Sous-total</p>
+					<p class="text-sm">{{ store.getTotalBeforePromo }}€</p>
+				</div>
+				<div class="flex items-center justify-between text-green-600">
+					<p class="text-sm">
+						Code promo "{{ store.promocode.name }}" ({{ store.promocode.reduction }}%)
+					</p>
+					<p class="text-sm">-{{ store.getDiscount }}€</p>
+				</div>
+			</div>
 			<div class="flex justify-end">
 				<p class="text-xl font-bold">{{ store.getTotal }}€</p>
 			</div>

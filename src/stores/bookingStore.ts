@@ -32,7 +32,7 @@ const defaultPersonalInfo = (): PersonalInfo => ({
 	societe: '',
 })
 
-export const useBookingStore = defineStore('booking', {
+export const useCheckoutStore = defineStore('booking', {
 	persist: true,
 	state: () => ({
 		personalInfo: defaultPersonalInfo(),

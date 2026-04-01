@@ -6,7 +6,9 @@ import router from '@/router'
 import ClientCounter from '@/components/ClientCounter.vue'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
-import { bookingInfoStore } from '@/stores/bookingInfoStore'
+import { useCartStore } from '@/stores/cartStore'
+import { PromocodeService } from '@/service/PromocodeService'
+import { toISODate } from '@/plugins/dateUtils'
 import type { DateRange } from 'reka-ui'
 import { getLocalTimeZone } from '@internationalized/date'
 
@@ -18,23 +20,51 @@ export default {
 		Label,
 		Input,
 	},
+	setup() {
+		const cartStore = useCartStore()
+		return { cartStore }
+	},
 	data() {
 		return {
 			adultes: 1,
 			enfants: 0,
 			bebes: 0,
 			date: null as DateRange | null,
+			promocode: '',
+			promocodeStatut: null as 'valide' | 'invalide' | null,
+			promocodeChargement: false,
 		}
 	},
 	methods: {
+		async verifierPromocode() {
+			const code = this.promocode.trim()
+			if (!code) {
+				this.promocodeStatut = null
+				this.cartStore.clearPromocode()
+				return
+			}
+			this.promocodeChargement = true
+			try {
+				const response = await PromocodeService.getByName(code)
+				this.cartStore.setPromocode(response.data)
+				this.promocodeStatut = 'valide'
+			} catch {
+				this.cartStore.clearPromocode()
+				this.promocodeStatut = 'invalide'
+			} finally {
+				this.promocodeChargement = false
+			}
+		},
 		handleRechercher() {
-			const store = bookingInfoStore()
+			const dateDebut = this.date?.start
+				? toISODate(this.date.start.toDate(getLocalTimeZone()))
+				: ''
+			const dateFin = this.date?.end
+				? toISODate(this.date.end.toDate(getLocalTimeZone()))
+				: ''
 
-			const dateDebut = this.date?.start ? this.date.start.toDate(getLocalTimeZone()) : null
-			const dateFin = this.date?.end ? this.date.end.toDate(getLocalTimeZone()) : null
-
-			store.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
-			store.setDates(dateDebut, dateFin)
+			this.cartStore.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
+			this.cartStore.setDates(dateDebut, dateFin)
 
 			router.push({ name: 'selection-chambre' })
 		},
@@ -65,7 +95,15 @@ export default {
 
 		<div class="flex w-full max-w-md flex-col gap-1">
 			<Label for="mon-champ">Promocode</Label>
-			<Input id="mon-champ" placeholder="" />
+			<Input
+				id="mon-champ"
+				v-model="promocode"
+				placeholder=""
+				@blur="verifierPromocode"
+			/>
+			<p v-if="promocodeChargement" class="text-sm text-gray-500">Vérification...</p>
+			<p v-else-if="promocodeStatut === 'valide'" class="text-sm text-green-600">Code valide</p>
+			<p v-else-if="promocodeStatut === 'invalide'" class="text-sm text-red-500">Code invalide</p>
 		</div>
 
 		<Button
