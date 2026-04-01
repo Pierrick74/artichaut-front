@@ -8,7 +8,22 @@ import logoArtichaut from '@/assets/photo/logo_artichaut.png'
 import router from '@/router'
 
 export default {
-	components: { InputGroupAddon, InputGroupInput, InputGroup, MailIcon, EyeIcon, EyeOffIcon, Input, Button },
+	components: {
+		InputGroupAddon,
+		InputGroupInput,
+		InputGroup,
+		MailIcon,
+		EyeIcon,
+		EyeOffIcon,
+		Input,
+		Button,
+	},
+	setup() {
+		const store = useAuthentificationStore()
+		return {
+			store,
+		}
+	},
 	data() {
 		return {
 			name: '',
@@ -57,9 +72,8 @@ export default {
 				return
 			}
 			try {
-				const store = useAuthentificationStore()
-				await store.create(this.name, this.surname, this.email, this.password)
-				const role = store.role
+				await this.store.create(this.name, this.surname, this.email, this.password)
+				const role = this.store.user.role
 				if (role == 'CLIENT') {
 					router.push('/profil')
 				} else {
@@ -73,8 +87,7 @@ export default {
 			}
 		},
 		removeLogin() {
-			const store = useAuthentificationStore()
-			store.removeToken()
+			this.store.removeToken()
 		},
 	},
 	computed: {},

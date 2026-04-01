@@ -1,15 +1,35 @@
 <script lang="ts">
 import { Calendar, Users, House } from 'lucide-vue-next'
+import { useCartStore } from '@/stores/cartStore'
 
 export default {
 	components: { Calendar, Users, House },
-	data() {
-		return {
-			firstDate: '17 février',
-			lastDate: '19 février',
-			numberClient: 0,
-			numberNight: 2,
-		}
+	setup() {
+		const store = useCartStore()
+		return { store }
+	},
+	computed: {
+		firstDate(): string {
+			if (!this.store.beginDate) return '—'
+			return new Date(this.store.beginDate + 'T00:00:00').toLocaleDateString('fr-FR', {
+				day: 'numeric',
+				month: 'long',
+			})
+		},
+		lastDate(): string {
+			if (!this.store.endDate) return '—'
+			return new Date(this.store.endDate + 'T00:00:00').toLocaleDateString('fr-FR', {
+				day: 'numeric',
+				month: 'long',
+			})
+		},
+		numberClient(): number {
+			return this.store.nombrePersonnes
+		},
+		numberNight(): number {
+			if (!this.store.beginDate || !this.store.endDate) return 0
+			return this.$calculateNights(this.store.beginDate, this.store.endDate)
+		},
 	},
 }
 </script>

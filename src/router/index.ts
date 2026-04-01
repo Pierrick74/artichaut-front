@@ -36,6 +36,9 @@ const ADMIN_ROLES = ['ADMIN', 'SUPER_ADMIN']
 
 const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
+	scrollBehavior() {
+		return { top: 0 }
+	},
 	routes: [
 		{
 			path: '/',
@@ -81,7 +84,7 @@ const router = createRouter({
 		{
 			path: '/booking',
 			component: BookingLayout,
-			//meta: { requiresAuth: true },
+			meta: { requiresAuth: true },
 			children: [
 				{
 					path: 'selection-date',
@@ -167,7 +170,7 @@ router.beforeEach((to) => {
 		if (!store.isAuthenticate) {
 			return { name: 'home' }
 		}
-		if (to.meta.requiresAdmin && !ADMIN_ROLES.includes(store.role)) {
+		if (to.meta.requiresAdmin && !ADMIN_ROLES.includes(store.user.role)) {
 			return { name: 'erreurProfile' }
 		}
 	}

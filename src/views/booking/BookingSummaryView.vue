@@ -1,36 +1,40 @@
 <script lang="ts">
-import { Button } from '@/components/ui/button'
-import { useAuthentificationStore } from '@/stores/authentificationStore'
 import router from '@/router'
+import BookingSummaryCard from '@/components/booking/BookingSummaryCard.vue'
+import { Button } from '@/components/ui/button'
+import { useCartStore } from '@/stores/cartStore'
+import { useCheckoutStore } from '@/stores/bookingStore'
+import { useRoomsTypeStore } from '@/stores/roomsTypeStore'
 
 export default {
-	components: { Button },
-	methods: {
-		handleLogout() {
-			const store = useAuthentificationStore()
-			store.removeToken()
-			router.push('/')
-		},
+	components: { BookingSummaryCard, Button },
+	setup() {
+		const cartStore = useCartStore()
+		const bookingStore = useCheckoutStore()
+		const roomsTypeStore = useRoomsTypeStore()
+		return { cartStore, bookingStore, roomsTypeStore }
 	},
-	computed: {
-		name() {
-			return useAuthentificationStore().name
-		},
-		surname() {
-			return useAuthentificationStore().surname
+	methods: {
+		pushToHome() {
+			this.cartStore.reset()
+			this.bookingStore.reset()
+			this.roomsTypeStore.reset()
+			router.push('/')
 		},
 	},
 }
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center min-h-screen gap-6">
-		<h1 class="text-3xl font-bold text-brand-primary">Bonjour Client {{ name }} {{ surname }} !</h1>
+	<div class="flex w-full max-w-lg flex-col items-center gap-6 px-4 pt-2 pb-8">
+		<div class="w-full">
+			<BookingSummaryCard :is-validate="true" />
+		</div>
+
 		<Button
-			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
-			@click="handleLogout"
+			class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+			@click="pushToHome"
+			>Retour</Button
 		>
-			Se déconnecter
-		</Button>
 	</div>
 </template>
