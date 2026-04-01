@@ -12,11 +12,6 @@ import {
 } from '@/components/ui/number-field'
 import { bookingInfoStore } from '@/stores/bookingInfoStore'
 
-const optionImages = import.meta.glob('@/assets/option/*', {
-	eager: true,
-	import: 'default',
-}) as Record<string, string>
-
 //TODO mettre une description
 export default {
 	components: {
@@ -44,30 +39,11 @@ export default {
 	data() {
 		return {
 			isDetailsOpen: false,
-			isLg: false,
-			mediaQuery: null as MediaQueryList | null,
 			isSelected: false,
 			quantity: 0,
 		}
 	},
-	mounted() {
-		this.mediaQuery = window.matchMedia('(min-width: 1024px)')
-		this.isLg = this.mediaQuery.matches
-		this.mediaQuery.addEventListener('change', this.onMediaChange)
-	},
-	beforeUnmount() {
-		this.mediaQuery?.removeEventListener('change', this.onMediaChange)
-	},
 	computed: {
-		optionImage(): string {
-			const match = Object.entries(optionImages).find(([path]) =>
-				path.toLowerCase().includes(this.optionType.nameOption.toLowerCase()),
-			)
-			const fallback = Object.entries(optionImages).find(([path]) =>
-				path.toLowerCase().includes('default'),
-			)
-			return match ? match[1] : fallback ? fallback[1] : ''
-		},
 		isPerPerson(): boolean {
 			return this.optionType.priceMode === 'PER_PERSON_PER_NIGHT'
 		},
@@ -85,12 +61,6 @@ export default {
 		},
 	},
 	methods: {
-		onMediaChange(e: MediaQueryListEvent) {
-			this.isLg = e.matches
-		},
-		toggleDetails() {
-			this.isDetailsOpen = !this.isDetailsOpen
-		},
 		toggleSelect() {
 			this.isSelected = !this.isSelected
 			if (this.isSelected) {
@@ -117,8 +87,8 @@ export default {
 <template>
 	<div class="border-brand-secondary bg-brand-fond flex w-full flex-col gap-3 rounded-lg border">
 		<img
-			v-if="optionImage"
-			:src="optionImage"
+			v-if="optionType.imageUrl"
+			:src="$imageUrl(optionType.imageUrl)"
 			:alt="optionType.nameOption"
 			class="h-48 w-full shrink-0 rounded-t-lg object-cover"
 		/>
@@ -133,18 +103,7 @@ export default {
 						Sélectionné
 					</span>
 				</div>
-				<button
-					v-if="!isLg"
-					class="text-brand-primary ml-auto flex cursor-pointer items-center gap-1 text-sm font-medium hover:underline"
-					@click="toggleDetails"
-				>
-					Plus de détails
-					<ChevronDown
-						class="h-4 w-4 transition-transform duration-200"
-						:class="{ 'rotate-180': isDetailsOpen }"
-					/>
-				</button>
-				<div v-if="isDetailsOpen || isLg" class="pt-3 text-sm text-gray-600">
+				<div class="pt-3 text-sm text-gray-600">
 					<p>{{ optionType.description }}</p>
 				</div>
 			</div>
