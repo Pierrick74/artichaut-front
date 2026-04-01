@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 
 export const bookingInfoStore = defineStore('search', {
+	persist: true,
 	state: () => ({
 		dateDebut: null as Date | null,
 		dateFin: null as Date | null,
