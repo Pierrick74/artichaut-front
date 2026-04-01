@@ -42,8 +42,9 @@ export const useCartStore = defineStore('cart', {
 			this.selectedOptions = options
 		},
 		reset() {
-			this.beginDate = ''
-			this.endDate = ''
+			//TODO changer en '' quand selection-date sera implémentée
+			this.beginDate = '2026-04-01'
+			this.endDate = '2026-04-05'
 			this.selectedRoomType = null
 			this.selectedOptions = []
 		},
@@ -54,6 +55,20 @@ export const useCartStore = defineStore('cart', {
 			} else {
 				this.selectedOptions.splice(index, 1)
 			}
+		},
+		setOption(option: OptionType) {
+			const index = this.selectedOptions.findIndex((o) => o.id === option.id)
+			if (option.quantity <= 0) {
+				if (index !== -1) this.selectedOptions.splice(index, 1)
+			} else if (index === -1) {
+				this.selectedOptions.push(option)
+			} else {
+				this.selectedOptions[index] = option
+			}
+		},
+		removeOption(option: OptionType) {
+			const index = this.selectedOptions.findIndex((o) => o.id === option.id)
+			if (index !== -1) this.selectedOptions.splice(index, 1)
 		},
 	},
 })

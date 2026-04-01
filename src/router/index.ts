@@ -37,6 +37,9 @@ const ADMIN_ROLES = ['ADMIN', 'SUPER_ADMIN']
 
 const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
+	scrollBehavior() {
+		return { top: 0 }
+	},
 	routes: [
 		{
 			path: '/',
