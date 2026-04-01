@@ -77,7 +77,7 @@ export default {
 			<div v-for="option in store.selectedOptions" :key="option.id" class="space-y-1">
 				<div class="flex items-center justify-between">
 					<p class="font-semibold">{{ option.quantity }} x {{ option.nameOption }}</p>
-					<p class="font-semibold">{{ option.priceOption * option.quantity }}€</p>
+					<p class="font-semibold">{{ (this as any).$calculateOptionTotal(option, nombreDeNuits) }}€</p>
 				</div>
 				<button v-if="!isValidate" class="text-sm text-gray-400 hover:text-gray-600" @click="removeOption(option.id)">
 					Supprimer
