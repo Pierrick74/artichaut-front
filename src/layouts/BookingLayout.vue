@@ -4,10 +4,11 @@ import BookingRoomPriceToolbar from '@/components/booking/BookingRoomPriceToolba
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
 import Footer from '@/components/layout/Footer.vue'
 import { useCartStore } from '@/stores/cartStore'
+import Navbar from '@/components/layout/navbar.vue'
 
 export default {
 	name: 'BookingLayout',
-	components: { BookingSummaryToolbar, Footer, BookingRoomPriceToolbar },
+	components: { BookingSummaryToolbar, Footer, BookingRoomPriceToolbar, Navbar },
 	setup() {
 		const cartStore = useCartStore()
 		return { cartStore }
@@ -27,22 +28,15 @@ export default {
 </script>
 
 <template>
-	<div class="bg-brand-fond flex min-h-screen flex-col items-center">
+	<div class="bg-brand-fond flex flex-col items-center">
+		<Navbar />
 		<div class="flex w-full max-w-5xl flex-col items-center gap-6 p-6">
-			<div class="flex items-center gap-3">
-				<img
-					:src="logoArtichaut"
-					alt="Logo Hotel Artichaut"
-					class="h-5 w-5 rounded-full object-cover md:h-10 md:w-10"
-				/>
-				<h1 class="text-brand-primary text-xl font-bold md:text-5xl">Hotel Artichaut</h1>
-			</div>
 			<span class="flex flex-col gap-2 lg:w-full lg:flex-row lg:justify-around">
 				<BookingSummaryToolbar v-if="showSummaryToolbar" />
 				<BookingRoomPriceToolbar v-if="$route.path === '/booking/selection-option-chambre'" />
 			</span>
 			<router-view />
-			<Footer />
 		</div>
+		<Footer />
 	</div>
 </template>
