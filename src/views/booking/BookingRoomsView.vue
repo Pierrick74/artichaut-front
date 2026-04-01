@@ -21,9 +21,9 @@ export default {
 	},
 	computed: {
 		sortedAvailabilities() {
-			return [...this.roomsTypeStore.availabilities].sort(
-				(a, b) => b.availableRooms - a.availableRooms,
-			)
+			return [...this.roomsTypeStore.availabilities]
+				.filter((a) => a.roomType != null)
+				.sort((a, b) => b.availableRooms - a.availableRooms)
 		},
 	},
 	methods: {

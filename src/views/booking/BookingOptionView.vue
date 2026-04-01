@@ -21,7 +21,10 @@ export default {
 	},
 	methods: {
 		selectOption(option: OptionType) {
-			this.cartStore.toggleOption(option)
+			this.cartStore.setOption(option)
+		},
+		unselectOption(option: OptionType) {
+			this.cartStore.removeOption(option)
 		},
 		continuer() {
 			router.push({ name: 'resume' })
@@ -39,6 +42,7 @@ export default {
 				:key="option.id"
 				:optionType="option"
 				@select="selectOption"
+			@unselect="unselectOption"
 			/>
 			<div class="flex w-full justify-center">
 				<Button
