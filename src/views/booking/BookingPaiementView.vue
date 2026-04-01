@@ -67,20 +67,20 @@ export default {
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center gap-6 px-4 pt-2 pb-8">
+	<div class="pb-8w-max-2xl flex w-full flex-col items-center justify-center gap-6 px-4 pt-2">
 		<template v-if="!showCheckout">
-			<div class="w-full max-w-lg">
+			<div class="w-full max-w-xl">
 				<BookingSummaryCard />
 			</div>
 
 			<Button
-				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full max-w-md rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
 				:disabled="isLoading"
 				@click="handlePay"
 				>{{ isLoading ? 'CHARGEMENT...' : 'PAYER' }}</Button
 			>
 		</template>
 
-		<div v-show="showCheckout" id="checkout" class="w-full max-w-lg" />
+		<div v-show="showCheckout" id="checkout" class="w-full max-w-xl" />
 	</div>
 </template>
