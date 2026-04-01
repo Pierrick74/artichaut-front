@@ -9,6 +9,7 @@ import RoomsView from '@/views/showcase/RoomsView.vue'
 import ServicesView from '@/views/showcase/ServicesView.vue'
 import NewsletterView from '@/views/showcase/NewsletterView.vue'
 import ConnexionView from '../views/profile/ConnexionView.vue'
+import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import BookingLayout from '@/layouts/BookingLayout.vue'
 import BookingSelectView from '@/views/booking/BookingSelectView.vue'
 import BookingRoomsView from '@/views/booking/BookingRoomsView.vue'
@@ -42,44 +43,50 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/',
-			name: 'home',
-			component: LandingView,
-		},
-		{
-			path: '/chambres',
-			name: 'rooms',
-			component: RoomsView,
-		},
-		{
-			path: '/services',
-			name: 'services',
-			component: ServicesView,
-		},
-		{
-			path: '/actualités',
-			name: 'actualités',
-			component: NewsletterView,
-		},
-		{
-			path: '/connexion',
-			name: 'connexion',
-			component: ConnexionView,
-		},
-		{
-			path: '/profil',
-			name: 'profil',
-			component: ProfileView,
-			meta: { requiresAuth: true },
-		},
-		{
-			path: '/profil/role-erreur',
-			name: 'erreurProfile',
-			component: ProfileNotAllowed,
-		},
-		{
-			path: '/inscription',
-			name: 'createAcount',
-			component: CreateAcountView,
+			component: DefaultLayout,
+			children: [
+				{
+					path: '',
+					name: 'home',
+					component: LandingView,
+				},
+				{
+					path: 'chambres',
+					name: 'rooms',
+					component: RoomsView,
+				},
+				{
+					path: 'services',
+					name: 'services',
+					component: ServicesView,
+				},
+				{
+					path: 'actualités',
+					name: 'actualités',
+					component: NewsletterView,
+				},
+				{
+					path: 'connexion',
+					name: 'connexion',
+					component: ConnexionView,
+				},
+				{
+					path: 'profil',
+					name: 'profil',
+					component: ProfileView,
+					meta: { requiresAuth: true },
+				},
+				{
+					path: 'profil/role-erreur',
+					name: 'erreurProfile',
+					component: ProfileNotAllowed,
+				},
+				{
+					path: 'inscription',
+					name: 'createAcount',
+					component: CreateAcountView,
+				},
+			],
 		},
 		{
 			path: '/booking',
