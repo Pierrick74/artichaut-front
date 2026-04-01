@@ -37,13 +37,15 @@ export default {
 	<div class="flex justify-center">
 		<div class="flex w-full flex-col gap-6">
 			<h1 class="text-brand-primary text-4xl">Sélectionner vos options</h1>
-			<OptionCard
-				v-for="option in cartStore.selectedRoomType?.roomType.options"
-				:key="option.id"
-				:optionType="option"
-				@select="selectOption"
-			@unselect="unselectOption"
-			/>
+			<div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+				<OptionCard
+					v-for="option in cartStore.selectedRoomType?.roomType.options"
+					:key="option.id"
+					:optionType="option"
+					@select="selectOption"
+					@unselect="unselectOption"
+				/>
+			</div>
 			<div class="flex w-full justify-center">
 				<Button
 					class="hover:bg-brand-primary bg-brand-hover text-brand-primary mx-auto w-full max-w-sm rounded-md py-3 font-semibold uppercase hover:text-white"
