@@ -24,7 +24,7 @@ export default {
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center min-h-screen gap-6">
+	<div class="flex flex-col items-center justify-center gap-6">
 		<h1 class="text-3xl font-bold text-brand-primary">Bonjour Client {{ name }} {{ surname }} !</h1>
 		<Button
 			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
