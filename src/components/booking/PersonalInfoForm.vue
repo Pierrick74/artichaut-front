@@ -1,13 +1,13 @@
 <script lang="ts">
 import { Info } from 'lucide-vue-next'
 import { Input } from '@/components/ui/input'
-import { useBookingStore } from '@/stores/bookingStore'
+import { useCheckoutStore } from '@/stores/bookingStore'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 
 export default {
 	components: { Info, Input },
 	setup() {
-		const bookingStore = useBookingStore()
+		const bookingStore = useCheckoutStore()
 		const authStore = useAuthentificationStore()
 		return { bookingStore, authStore }
 	},
