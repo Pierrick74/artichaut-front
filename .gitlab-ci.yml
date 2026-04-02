@@ -14,7 +14,6 @@ test:
       - playwright-report/
     expire_in: 7 days
   rules:
-    - if: $CI_COMMIT_BRANCH == "staging"
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "staging"
 
 build:
