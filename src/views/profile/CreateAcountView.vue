@@ -11,10 +11,10 @@ export default {
 </script>
 
 <template>
-	<div class="w-full min-h-screen bg-gray-50">
-		<img :src="artichaut" alt="Artichaut" class="block w-full h-100 object-cover" />
-		<div class="relative z-10 -mt-40 flex justify-center md:px-8 pb-16">
-			<div class="w-full max-w-3xl bg-white rounded-3xl shadow-2xl px-12 py-10">
+	<div class="min-h-screen w-full bg-gray-50">
+		<img :src="artichaut" alt="Artichaut" class="block h-100 w-full object-cover" />
+		<div class="relative z-10 -mt-40 flex justify-center pb-16 md:px-8">
+			<div class="w-full max-w-3xl rounded-3xl bg-white px-4 py-10 shadow-2xl md:px-12">
 				<CreateAccountForm />
 			</div>
 		</div>
