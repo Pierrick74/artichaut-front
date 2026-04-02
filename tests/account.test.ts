@@ -4,6 +4,7 @@ const LOGIN_URL = '**/auth/login'
 
 test('has inscription view', async ({ page }) => {
 	await page.goto('http://localhost:5173/inscription')
+	await page.waitForLoadState('networkidle')
 
 	await expect(page.locator('h1')).toHaveText('Créer votre compte')
 	await expect(page.getByRole('link', { name: 'Se connecter', exact: true })).toBeVisible()
