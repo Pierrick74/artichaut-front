@@ -25,7 +25,7 @@ apiClient.interceptors.response.use(
 		return response
 	},
 	async (error) => {
-		if (error.response?.status === 401) {
+		if (error.response?.status === 401 && !error.config?.url?.includes('/auth/login')) {
 			getStore().removeToken()
 			router.push({ path: '/' })
 		}
