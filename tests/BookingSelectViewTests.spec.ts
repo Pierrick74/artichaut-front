@@ -26,3 +26,71 @@ test('clique sur Rechercher et redirige vers selection-chambre', async ({ page }
 	await page.getByRole('button', { name: 'Rechercher' }).click()
 	await expect(page).toHaveURL(/selection-chambre/)
 })
+
+test('incrémente et décrémente les compteurs', async ({ page }) => {
+	const adultesSection = page.locator('text=Adultes').locator('../..')
+	const adultesPlus = adultesSection.getByRole('button', { name: 'Increase' })
+	const adultesMoins = adultesSection.getByRole('button', { name: 'Decrease' })
+	const adultesCounter = adultesSection.getByRole('spinbutton')
+
+	await expect(adultesCounter).toHaveValue('1')
+
+	await adultesPlus.click()
+	await expect(adultesCounter).toHaveValue('2')
+
+	await adultesMoins.click()
+	await expect(adultesCounter).toHaveValue('1')
+})
+
+test('ne descend pas en dessous du minimum pour adultes', async ({ page }) => {
+	const adultesSection = page.locator('text=Adultes').locator('../..')
+	const adultesMoins = adultesSection.getByRole('button', { name: 'Decrease' })
+	const adultesCounter = adultesSection.getByRole('spinbutton')
+
+	await expect(adultesMoins).toBeDisabled()
+	await expect(adultesCounter).toHaveValue('1')
+})
+
+test('sélectionne une plage de dates', async ({ page }) => {
+	await page.getByRole('button', { name: 'Friday, April 3, 2026' }).click()
+	await page.getByRole('button', { name: 'Wednesday, April 8, 2026' }).click()
+
+	await expect(page.locator('[data-selected]')).toHaveCount(6)
+	await expect(page.getByRole('button', { name: 'Friday, April 3, 2026' })).toHaveAttribute(
+		'aria-pressed',
+		'true',
+	)
+	await expect(page.getByRole('button', { name: 'Wednesday, April 8, 2026' })).toHaveAttribute(
+		'aria-pressed',
+		'true',
+	)
+})
+
+test('sélectionne une seule date', async ({ page }) => {
+	const jours = page.locator('[data-value]')
+
+	await jours.first().click()
+
+	await expect(page.locator('[data-selected]')).toHaveCount(1)
+})
+
+test('remplit le champ promocode', async ({ page }) => {
+	const input = page.getByLabel('Promocode')
+
+	await input.fill('PROMO2026')
+
+	await expect(input).toHaveValue('PROMO2026')
+})
+
+test('remplit les données puis clique sur rechercher', async ({ page }) => {
+	const adultesSection = page.locator('text=Adultes').locator('../..')
+	const adultesPlus = adultesSection.getByRole('button', { name: 'Increase' })
+	await adultesPlus.click()
+
+	await page.getByRole('button', { name: 'Friday, April 3, 2026' }).click()
+	await page.getByRole('button', { name: 'Tuesday, April 7, 2026' }).click()
+
+	await page.getByRole('button', { name: 'Rechercher' }).click()
+
+	await expect(page).toHaveURL(/selection-chambre/)
+})
