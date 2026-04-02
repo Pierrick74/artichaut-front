@@ -34,7 +34,7 @@ export default {
 </script>
 
 <template>
-	<div class="flex justify-center">
+	<div class="flex justify-center py-5">
 		<div class="flex w-full flex-col gap-6">
 			<h1 class="text-brand-primary text-4xl">Sélectionner vos options</h1>
 			<div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
