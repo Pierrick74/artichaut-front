@@ -3,7 +3,7 @@ stages:
   - build
 
 test:
-  image: mcr.microsoft.com/playwright:v1.59.1-noble
+  image: mcr.microsoft.com/playwright:v1.50.0-noble
   stage: test
   script:
     - npm install -g pnpm && pnpm install
@@ -30,4 +30,3 @@ build:
     - docker push $IMAGE_TAG
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
-  
