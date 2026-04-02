@@ -23,42 +23,36 @@ export default {
 			adultes: 1,
 			enfants: 0,
 			bebes: 0,
-    date: null as DateRange | null,
-  		}
+			date: null as DateRange | null,
+		}
 	},
 	methods: {
+		handleRechercher() {
+			const store = bookingInfoStore()
 
-handleRechercher() {
-	const store = bookingInfoStore()
+			const dateDebut = this.date?.start ? this.date.start.toDate(getLocalTimeZone()) : null
 
-	const dateDebut = this.date?.start
-		? this.date.start.toDate(getLocalTimeZone())
-		: null
+			const dateFin = this.date?.end ? this.date.end.toDate(getLocalTimeZone()) : null
 
-	const dateFin = this.date?.end
-		? this.date.end.toDate(getLocalTimeZone())
-		: null
+			store.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
+			store.setDates(dateDebut, dateFin)
 
-	store.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
-	store.setDates(dateDebut, dateFin)
+			console.log('STORE bookingInfo:', {
+				dateDebut: store.dateDebut,
+				dateFin: store.dateFin,
+				nombrePersonnes: store.nombrePersonnes,
+			})
 
-	console.log('STORE bookingInfo:', {
-		dateDebut: store.dateDebut,
-		dateFin: store.dateFin,
-		nombrePersonnes: store.nombrePersonnes,
-	})
+			router.push({ name: 'selection-chambre' })
+		},
+	},
 
-	router.push({ name: 'selection-chambre' })
-
-},
-},
-	
 	computed: {
 		name() {
-			return useAuthentificationStore().user.name
+			return useAuthentificationStore().user?.name ?? ''
 		},
 		surname() {
-			return useAuthentificationStore().user.surname
+			return useAuthentificationStore().user?.surname ?? ''
 		},
 	},
 }
