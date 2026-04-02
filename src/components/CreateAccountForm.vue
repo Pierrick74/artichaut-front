@@ -106,7 +106,10 @@ export default {
 		<div class="flex flex-col gap-3 md:flex-row">
 			<p class="text-brand-secondary text-sm">Vous êtes déjà membre ?</p>
 			<router-link
-				:to="{ path: '/connexion', query: $route.query.redirect ? { redirect: $route.query.redirect } : {} }"
+				:to="{
+					path: '/connexion',
+					query: $route.query.redirect ? { redirect: $route.query.redirect } : {},
+				}"
 				class="text-brand-primary hover:text-brand-hover font-semibold underline"
 				>Se connecter</router-link
 			>
