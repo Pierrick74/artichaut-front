@@ -39,6 +39,9 @@ export const useAuthentificationStore = defineStore('authentification', {
 	actions: {
 		async login(email: string, password: string) {
 			const response = await AuthentificationService.login(email, password)
+			if (!response.data?.token) {
+				throw new Error('Authentication failed')
+			}
 			this.user = response.data
 			saveUserToCookie(this.user)
 		},
