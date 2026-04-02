@@ -44,6 +44,14 @@ docker build -t artichaut-front .
 docker run -p 80:80 artichaut-front
 ```
 
+## Test
+
+Lancer les test de playwright :
+
+```bash
+pnpm testUi
+```
+
 ## Stack technique
 
 - **Vue 3** - Framework JavaScript
