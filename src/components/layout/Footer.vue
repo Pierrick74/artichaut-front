@@ -14,41 +14,41 @@ export default {
 </script>
 
 <template>
-	<div class="border-brand-primary/20 flex w-full justify-center border-t bg-white pb-10">
-		<div class="grid grid-cols-2 items-start justify-start gap-2 py-5">
-			<div class="flex flex-col justify-start gap-6">
-				<p class="text-brand-primary text-xl uppercase">Contactez-nous</p>
-				<span class="flex gap-2">
-					<Phone />
-					<p class="text-brand-primary">+33 (0)4 50 57 12 14</p>
-				</span>
-				<span class="flex gap-2">
-					<AtSign />
-					<p class="text-brand-primary">hotel@artichaut.com</p>
-				</span>
+	<div class="border-brand-primary/20 flex w-full flex-col items-center border-t bg-white pb-10">
+		<div class="grid w-full grid-cols-1 gap-6 px-10 py-5 md:grid-cols-3 lg:grid-cols-4">
+			<span class="hidden md:col-span-1 md:block lg:col-span-2"></span>
+			<div class="flex flex-col justify-start gap-3">
+				<p class="text-brand-primary text-xl uppercase">Hotel Artichaut</p>
 				<span>
 					<p class="text-brand-primary">Esplanade Augustin</p>
 					<p class="text-brand-primary">1 Rue Eugène Aussedat</p>
 					<p class="text-brand-primary">74960 Annecy, France</p>
 				</span>
+				<span class="flex gap-2">
+					<Phone size="18" />
+					<p class="text-brand-primary">+33 (0)4 50 57 12 14</p>
+				</span>
+				<span class="flex gap-2">
+					<AtSign size="18" />
+					<p class="text-brand-primary">hotel@artichaut.com</p>
+				</span>
 			</div>
-			<div class="flex flex-col justify-start gap-6">
-				<p class="text-brand-primary text-xl uppercase">POUR EN SAVOIR PLUS</p>
-				<span class="flex flex-col gap-2">
+			<div class="flex flex-col gap-4">
+				<p class="text-brand-primary text-lg uppercase">Retrouvez-nous sur:</p>
+				<div class="flex gap-4">
+					<img :src="twitter" alt="twitter" class="aspect-auto h-6 object-cover" />
+					<img :src="linkedin" alt="linkedin" class="aspect-auto h-6 object-cover" />
+					<img :src="youtube" alt="youtube" class="aspect-auto h-6 object-cover" />
+					<img :src="facebook" alt="facebook" class="aspect-auto h-6 object-cover" />
+				</div>
+			</div>
+			<div class="flex flex-col gap-4 md:col-span-4 lg:col-span-4">
+				<div class="flex flex-col justify-center gap-2 md:flex-row md:gap-8">
 					<p class="text-brand-primary">Accès & contact</p>
 					<p class="text-brand-primary">Mobilité réduite</p>
 					<p class="text-brand-primary">Presse</p>
 					<p class="text-brand-primary">Recrutement</p>
 					<p class="text-brand-primary">Gallerie Photos</p>
-				</span>
-			</div>
-			<div class="col-span-2 flex w-full flex-col gap-4">
-				<p class="text-brand-primary text-xl uppercase">SUIVEZ-nous</p>
-				<div class="flex w-full justify-around gap-4">
-					<img :src="twitter" alt="twitter" class="aspect-auto h-8 object-cover" />
-					<img :src="linkedin" alt="linkedin" class="aspect-auto h-8 object-cover" />
-					<img :src="youtube" alt="youtube" class="aspect-auto h-8 object-cover" />
-					<img :src="facebook" alt="facebook" class="aspect-auto h-8 object-cover" />
 				</div>
 			</div>
 		</div>
