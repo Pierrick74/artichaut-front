@@ -2,9 +2,10 @@
 import { Users, Expand, BedSingle, ChevronDown } from 'lucide-vue-next'
 import type { PropType } from 'vue'
 import type { RoomType } from '@/stores/roomsTypeStore'
+import Button from '@/components/ui/button/Button.vue'
 
 export default {
-	components: { Users, Expand, BedSingle, ChevronDown },
+	components: { Users, Expand, BedSingle, ChevronDown, Button },
 	props: {
 		roomType: {
 			type: Object as PropType<RoomType>,
