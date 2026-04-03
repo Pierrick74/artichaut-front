@@ -84,7 +84,8 @@ export default {
 <template>
 	<div class="bg-brand-fond flex w-full flex-col items-center justify-center gap-6">
 		<div class="my-calendar">
-			<RangeCalendar v-model="date" />
+			<!-- @vue-ignore -->
+		<RangeCalendar v-model="date" />
 		</div>
 
 		<div class="flex w-full max-w-md flex-col gap-4">

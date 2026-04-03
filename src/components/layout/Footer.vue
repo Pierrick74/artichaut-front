@@ -25,11 +25,11 @@ export default {
 					<p class="text-brand-primary">74960 Annecy, France</p>
 				</span>
 				<span class="flex gap-2">
-					<Phone size="18" />
+					<Phone :size="18" />
 					<p class="text-brand-primary">+33 (0)4 50 57 12 14</p>
 				</span>
 				<span class="flex gap-2">
-					<AtSign size="18" />
+					<AtSign :size="18" />
 					<p class="text-brand-primary">hotel@artichaut.com</p>
 				</span>
 			</div>
