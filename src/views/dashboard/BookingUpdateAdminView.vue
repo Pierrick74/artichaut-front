@@ -1,5 +1,26 @@
 <script lang="ts">
-export default {}
+import { Button } from '@/components/ui/button'
+import { useAuthentificationStore } from '@/stores/authentificationStore'
+import router from '@/router'
+
+export default {
+	components: { Button },
+	methods: {
+		handleLogout() {
+			const store = useAuthentificationStore()
+			store.removeToken()
+			router.push('/')
+		},
+	},
+	computed: {
+		name() {
+			return useAuthentificationStore().user.name
+		},
+		surname() {
+			return useAuthentificationStore().user.surname
+		},
+	},
+}
 </script>
 
 <template>
@@ -9,7 +30,9 @@ export default {}
 		</header>
 
 		<div class="rounded-lg border border-neutral-200 bg-white p-8 text-center shadow-sm">
-			<p class="text-sm italic text-neutral-400">Le formulaire de modification sera disponible ici.</p>
+			<p class="text-sm text-neutral-400 italic">
+				Le formulaire de modification sera disponible ici.
+			</p>
 		</div>
 	</div>
 </template>

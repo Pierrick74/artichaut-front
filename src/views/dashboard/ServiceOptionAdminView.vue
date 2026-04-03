@@ -5,7 +5,12 @@ import AdminImageUpload from '@/components/ui/AdminImageUpload.vue'
 import AdminListItem from '@/components/ui/AdminListItem.vue'
 import { Input as UiInput } from '@/components/ui/input'
 import { Label as UiLabel } from '@/components/ui/label'
-import { OptionService, PRICE_MODES, type OptionDto, type OptionPayload } from '@/service/OptionService'
+import {
+	OptionService,
+	PRICE_MODES,
+	type OptionDto,
+	type OptionPayload,
+} from '@/service/OptionService'
 
 const emptyForm = (): OptionPayload => ({
 	nameOption: '',
@@ -126,10 +131,7 @@ export default {
 			<AdminButton @click="startCreate">+ Nouvelle option</AdminButton>
 		</AdminPageHeader>
 
-		<section
-			v-if="showForm"
-			class="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
-		>
+		<section v-if="showForm" class="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
 			<h2 class="mb-4 text-lg font-semibold text-neutral-800">
 				{{ editingId !== null ? 'Modifier une option' : 'Nouvelle option' }}
 			</h2>
@@ -143,7 +145,7 @@ export default {
 					<textarea
 						v-model="form.description"
 						rows="3"
-						class="w-full rounded-md border border-neutral-300 p-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
+						class="w-full rounded-md border border-neutral-300 p-2 text-sm focus:ring-2 focus:ring-neutral-400 focus:outline-none"
 						placeholder="Description de l'option"
 					/>
 				</div>
@@ -156,7 +158,7 @@ export default {
 						<UiLabel>Mode de tarification</UiLabel>
 						<select
 							v-model="form.priceMode"
-							class="w-full rounded-md border border-neutral-300 p-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
+							class="w-full rounded-md border border-neutral-300 p-2 text-sm focus:ring-2 focus:ring-neutral-400 focus:outline-none"
 						>
 							<option v-for="m in priceModes" :key="m.value" :value="m.value">
 								{{ m.label }}
@@ -200,7 +202,7 @@ export default {
 				</div>
 				<p class="line-clamp-2 text-sm text-neutral-500">{{ o.description }}</p>
 			</AdminListItem>
-			<p v-if="options.length === 0" class="text-center italic text-neutral-400">Aucune option.</p>
+			<p v-if="options.length === 0" class="text-center text-neutral-400 italic">Aucune option.</p>
 		</div>
 	</div>
 </template>

@@ -5,7 +5,11 @@ import AdminImageUpload from '@/components/ui/AdminImageUpload.vue'
 import AdminListItem from '@/components/ui/AdminListItem.vue'
 import { Input as UiInput } from '@/components/ui/input'
 import { Label as UiLabel } from '@/components/ui/label'
-import { RoomsTypeService, type RoomTypeDto, type RoomTypePayload } from '@/service/RoomsTypeService'
+import {
+	RoomsTypeService,
+	type RoomTypeDto,
+	type RoomTypePayload,
+} from '@/service/RoomsTypeService'
 
 const emptyForm = (): RoomTypePayload => ({
 	typeName: '',
@@ -122,10 +126,7 @@ export default {
 			<AdminButton @click="startCreate">+ Nouveau type</AdminButton>
 		</AdminPageHeader>
 
-		<section
-			v-if="showForm"
-			class="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
-		>
+		<section v-if="showForm" class="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
 			<h2 class="mb-4 text-lg font-semibold text-neutral-800">
 				{{ editingId !== null ? 'Modifier un type de chambre' : 'Nouveau type de chambre' }}
 			</h2>
@@ -185,7 +186,9 @@ export default {
 					<span>{{ r.sizeRoom }} m²</span>
 				</div>
 			</AdminListItem>
-			<p v-if="roomTypes.length === 0" class="text-center italic text-neutral-400">Aucun type de chambre.</p>
+			<p v-if="roomTypes.length === 0" class="text-center text-neutral-400 italic">
+				Aucun type de chambre.
+			</p>
 		</div>
 	</div>
 </template>

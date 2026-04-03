@@ -9,7 +9,7 @@ export default {}
 		</header>
 
 		<div class="rounded-lg border border-neutral-200 bg-white p-8 text-center shadow-sm">
-			<p class="text-sm italic text-neutral-400">La liste des utilisateurs sera disponible ici.</p>
+			<p class="text-sm text-neutral-400 italic">La liste des utilisateurs sera disponible ici.</p>
 		</div>
 	</div>
 </template>
