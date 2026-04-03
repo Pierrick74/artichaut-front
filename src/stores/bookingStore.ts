@@ -36,13 +36,18 @@ export const useCheckoutStore = defineStore('booking', {
 	persist: true,
 	state: () => ({
 		personalInfo: defaultPersonalInfo(),
+		bookingId: null as number | null,
 	}),
 	actions: {
 		setPersonalInfo(info: Partial<PersonalInfo>) {
 			this.personalInfo = { ...this.personalInfo, ...info }
 		},
+		setBookingId(id: number) {
+			this.bookingId = id
+		},
 		reset() {
 			this.personalInfo = defaultPersonalInfo()
+			this.bookingId = null
 		},
 	},
 })
