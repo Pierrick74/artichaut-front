@@ -175,7 +175,7 @@ router.beforeEach((to) => {
 	if (to.meta.requiresAuth || to.meta.requiresAdmin || to.meta.requiresClient) {
 		const store = useAuthentificationStore()
 		if (!store.isAuthenticate) {
-			return { name: 'home' }
+			return { name: 'connexion', query: { redirect: to.fullPath } }
 		}
 		if (to.meta.requiresAdmin && !ADMIN_ROLES.includes(store.user.role)) {
 			return { name: 'erreurProfile' }

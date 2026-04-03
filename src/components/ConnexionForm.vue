@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button'
 import { MailIcon, EyeIcon, EyeOffIcon } from 'lucide-vue-next'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
-import router from '@/router'
 
 export default {
 	components: {
@@ -20,9 +19,7 @@ export default {
 	},
 	setup() {
 		const store = useAuthentificationStore()
-		return {
-			store,
-		}
+		return { store }
 	},
 	data() {
 		return {
@@ -38,11 +35,13 @@ export default {
 			this.loginFailed = false
 			try {
 				await this.store.login(this.email, this.password)
-				const role = this.store.user.role
-				if (role == 'CLIENT') {
-					router.push('/booking/selection-date')
+				const redirect = this.$route.query.redirect as string | undefined
+				if (redirect) {
+					this.$router.push(redirect)
+				} else if (this.store.user.role === 'CLIENT') {
+					this.$router.push('/profil')
 				} else {
-					router.push('/admin/resume')
+					this.$router.push('/admin/resume')
 				}
 			} catch {
 				this.loginFailed = true
@@ -61,10 +60,10 @@ export default {
 		<h1 class="text-brand-primary mb-2 text-3xl font-bold">Se connecter</h1>
 		<p class="text-brand-secondary mb-6">
 			Pas de compte ?
-			<a
-				href="/inscription"
+			<router-link
+				:to="{ path: '/inscription', query: $route.query.redirect ? { redirect: $route.query.redirect } : {} }"
 				class="text-brand-primary hover:text-brand-hover font-semibold underline"
-				>Créer un compte</a
+				>Créer un compte</router-link
 			>.
 		</p>
 
