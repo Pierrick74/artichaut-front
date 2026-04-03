@@ -14,10 +14,10 @@ export default {
 	},
 	computed: {
 		name() {
-			return useAuthentificationStore().name
+			return useAuthentificationStore().user.name
 		},
 		surname() {
-			return useAuthentificationStore().surname
+			return useAuthentificationStore().user.surname
 		},
 	},
 }
