@@ -15,4 +15,5 @@ export const bookingInfoStore = defineStore('search', {
 			this.nombrePersonnes = nombre
 		},
 	},
+	persist: true, // ajoute ça
 })

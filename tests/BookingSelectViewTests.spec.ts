@@ -94,3 +94,21 @@ test('remplit les données puis clique sur rechercher', async ({ page }) => {
 
 	await expect(page).toHaveURL(/selection-chambre/)
 })
+
+test('enregistre les bonnes données dans le store après recherche', async ({ page }) => {
+	const adultesSection = page.locator('text=Adultes').locator('../..')
+	await adultesSection.getByRole('button', { name: 'Increase' }).click()
+
+	await page.getByRole('button', { name: 'Friday, April 3, 2026' }).click()
+	await page.getByRole('button', { name: 'Wednesday, April 8, 2026' }).click()
+
+	await page.getByRole('button', { name: 'Rechercher' }).click()
+	await expect(page).toHaveURL(/selection-chambre/)
+
+	const raw = await page.evaluate(() => localStorage.getItem('search')) // clé = id du store
+	const data = JSON.parse(raw!)
+
+	expect(data.nombrePersonnes).toBe(2)
+	expect(data.dateDebut).toBeTruthy()
+	expect(data.dateFin).toBeTruthy()
+})
