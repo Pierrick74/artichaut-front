@@ -3,6 +3,8 @@ import type { HTMLAttributes } from 'vue'
 import { cn } from '@/lib/utils'
 import { Input } from '@/components/ui/input'
 
+defineOptions({ inheritAttrs: false })
+
 const props = defineProps<{
 	class?: HTMLAttributes['class']
 }>()
@@ -10,6 +12,7 @@ const props = defineProps<{
 
 <template>
 	<Input
+		v-bind="$attrs"
 		data-slot="input-group-control"
 		:class="
 			cn(

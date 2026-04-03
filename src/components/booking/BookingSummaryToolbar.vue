@@ -36,22 +36,27 @@ export default {
 
 <template>
 	<div
-		class="border-brand-secondary mx-3 flex w-full max-w-md flex-col gap-3 rounded-lg border p-2 md:mx-0 md:flex-row md:px-5"
+		class="border-brand-secondary mx-3 flex w-full max-w-md flex-col items-center rounded-lg border px-4 py-2 md:mx-0 md:flex-row"
 	>
-		<div class="flex flex-row justify-center gap-3">
-			<Calendar />
-			<p class="text-brand-primary">{{ firstDate }}</p>
-			<Calendar />
-			<p class="text-brand-primary">{{ lastDate }}</p>
+		<div class="flex flex-1 flex-row items-center justify-center gap-2">
+			<Calendar class="text-brand-secondary h-4 w-4 shrink-0" />
+			<p class="text-brand-primary text-sm">{{ firstDate }}</p>
+			<span class="text-brand-light mx-1">|</span>
+			<Calendar class="text-brand-secondary h-4 w-4 shrink-0" />
+			<p class="text-brand-primary text-sm">{{ lastDate }}</p>
 		</div>
-		<div class="flex flex-row place-content-around gap-3 md:flex-1 md:justify-center md:gap-12">
-			<span class="flex gap-2">
-				<Users />
-				<p class="text-brand-primary">{{ numberClient }}</p>
+		<span class="text-brand-light mx-3 hidden h-5 w-px bg-current md:block"></span>
+		<div class="flex flex-row items-center justify-center gap-4 md:gap-6">
+			<span class="flex items-center gap-1.5">
+				<Users class="text-brand-secondary h-4 w-4" />
+				<p class="text-brand-primary text-sm">{{ numberClient }}</p>
 			</span>
-			<span class="flex gap-2">
-				<House />
-				<p class="text-brand-primary">{{ numberNight }}</p>
+			<span class="text-brand-light">|</span>
+			<span class="flex items-center gap-1.5">
+				<House class="text-brand-secondary h-4 w-4" />
+				<p class="text-brand-primary text-sm">
+					{{ numberNight }} nuit{{ numberNight > 1 ? 's' : '' }}
+				</p>
 			</span>
 		</div>
 	</div>

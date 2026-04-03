@@ -104,36 +104,36 @@ export default {
 			</p>
 		</div>
 
-		<p class="text-brand-secondary text-sm">
-			Vous êtes déjà membre ?
-			<a href="/" class="text-brand-primary hover:text-brand-hover font-semibold underline"
+		<div class="flex flex-col gap-3 md:flex-row">
+			<p class="text-brand-secondary text-sm">Vous êtes déjà membre ?</p>
+			<a href="/connexion" class="text-brand-primary hover:text-brand-hover font-semibold underline"
 				>Se connecter</a
 			>
-		</p>
+		</div>
 
 		<hr class="border-gray-200" />
 
 		<div class="flex flex-col gap-5">
 			<div class="flex flex-col gap-1">
-				<label class="text-brand-primary text-sm font-medium"
+				<label for="name" class="text-brand-primary text-sm font-medium"
 					>Nom<span class="text-red-600">*</span></label
 				>
-				<Input v-model="name" type="text" placeholder="" />
+				<Input id="name" v-model="name" type="text" placeholder="" />
 			</div>
 
 			<div class="flex flex-col gap-1">
-				<label class="text-brand-primary text-sm font-medium"
+				<label for="surname" class="text-brand-primary text-sm font-medium"
 					>Prénom<span class="text-red-600">*</span></label
 				>
-				<Input v-model="surname" type="text" placeholder="" />
+				<Input id="surname" v-model="surname" type="text" placeholder="" />
 			</div>
 
 			<div class="flex flex-col gap-1">
-				<label class="text-brand-primary text-sm font-medium"
+				<label for="email" class="text-brand-primary text-sm font-medium"
 					>Email<span class="text-red-600">*</span></label
 				>
 				<InputGroup>
-					<InputGroupInput v-model="email" type="email" placeholder="" />
+					<InputGroupInput id="email" v-model="email" type="email" placeholder="" />
 					<InputGroupAddon>
 						<MailIcon class="text-brand-light" />
 					</InputGroupAddon>
@@ -145,7 +145,11 @@ export default {
 					>Mot de passe<span class="text-red-600">*</span></label
 				>
 				<InputGroup>
-					<InputGroupInput v-model="password" :type="showPassword ? 'text' : 'password'" />
+					<InputGroupInput
+						id="password"
+						v-model="password"
+						:type="showPassword ? 'text' : 'password'"
+					/>
 					<InputGroupAddon>
 						<button type="button" @click="showPassword = !showPassword">
 							<EyeOffIcon v-if="showPassword" class="text-brand-light" />
@@ -160,7 +164,11 @@ export default {
 					>Confirmer le mot de passe<span class="text-red-600">*</span></label
 				>
 				<InputGroup>
-					<InputGroupInput v-model="password2" :type="showPassword2 ? 'text' : 'password'" />
+					<InputGroupInput
+						id="password2"
+						v-model="password2"
+						:type="showPassword2 ? 'text' : 'password'"
+					/>
 					<InputGroupAddon>
 						<button type="button" @click="showPassword2 = !showPassword2">
 							<EyeOffIcon v-if="showPassword2" class="text-brand-light" />

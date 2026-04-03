@@ -2,9 +2,10 @@
 import { Users, Expand, BedSingle, ChevronDown } from 'lucide-vue-next'
 import type { PropType } from 'vue'
 import type { RoomType } from '@/stores/roomsTypeStore'
+import Button from '@/components/ui/button/Button.vue'
 
 export default {
-	components: { Users, Expand, BedSingle, ChevronDown },
+	components: { Users, Expand, BedSingle, ChevronDown, Button },
 	props: {
 		roomType: {
 			type: Object as PropType<RoomType>,
@@ -56,8 +57,8 @@ export default {
 			class="h-48 w-full shrink-0 rounded-t-lg object-cover lg:h-auto lg:w-1/2 lg:rounded-t-none lg:rounded-l-lg lg:rounded-tl-lg"
 		/>
 		<span class="mb-2 flex flex-1 flex-col px-2 lg:px-4 lg:py-4">
-			<div class="flex flex-col gap-1">
-				<h2 class="text-brand-primary text-lg font-bold">{{ roomType.typeName }}</h2>
+			<div class="flex flex-col gap-2">
+				<h2 class="text-brand-primary text-xl font-semibold tracking-tight">{{ roomType.typeName }}</h2>
 				<div class="flex flex-wrap place-content-around gap-2">
 					<span class="flex items-end gap-2">
 						<Users />
@@ -108,10 +109,10 @@ export default {
 			</div>
 			<Button
 				:disabled="!active"
-				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-xl py-3 text-sm font-semibold tracking-widest hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
 				@click="$emit('select', roomType)"
 			>
-				{{ active ? 'Reserver' : 'Indisponible' }}
+				{{ active ? 'Réserver' : 'Indisponible' }}
 			</Button>
 		</span>
 	</div>
