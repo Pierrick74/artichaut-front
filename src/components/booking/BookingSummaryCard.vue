@@ -17,7 +17,7 @@ export default {
 	},
 	computed: {
 		nombreDeNuits(): number {
-			return (this as any).$calculateNights(this.store.beginDate, this.store.endDate)
+			return this.$calculateNights(this.store.beginDate, this.store.endDate)
 		},
 	},
 	methods: {
@@ -45,12 +45,12 @@ export default {
 
 		<div class="flex items-start justify-between gap-4">
 			<div>
-				<p class="text-xl font-bold">{{ (this as any).$formatDate(this.store.beginDate) }}</p>
+				<p class="text-xl font-bold">{{ $formatDate(store.beginDate) }}</p>
 				<p class="text-sm text-gray-600">Date d'arrivée 16:00</p>
 			</div>
 			<ArrowRight class="mt-1 h-5 w-5 shrink-0 text-gray-600" />
 			<div>
-				<p class="text-xl font-bold">{{ (this as any).$formatDate(this.store.endDate) }}</p>
+				<p class="text-xl font-bold">{{ $formatDate(store.endDate) }}</p>
 				<p class="text-sm text-gray-600">Date de départ 12:00</p>
 			</div>
 		</div>
@@ -82,7 +82,7 @@ export default {
 				<div class="flex items-center justify-between">
 					<p class="font-semibold">{{ option.quantity }} x {{ option.nameOption }}</p>
 					<p class="font-semibold">
-						{{ (this as any).$calculateOptionTotal(option, nombreDeNuits) }}€
+						{{ $calculateOptionTotal(option, nombreDeNuits) }}€
 					</p>
 				</div>
 				<button

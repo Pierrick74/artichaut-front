@@ -1,5 +1,13 @@
 import type { App } from 'vue'
 
+declare module 'vue' {
+	interface ComponentCustomProperties {
+		$calculateNights: (checkIn: Date | string, checkOut: Date | string) => number
+		$formatDate: (dateStr: string) => string
+		$toISODate: (date: Date) => string
+	}
+}
+
 function calculateNights(checkIn: Date | string, checkOut: Date | string): number {
 	const start = new Date(checkIn)
 	const end = new Date(checkOut)
