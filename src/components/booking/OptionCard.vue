@@ -1,7 +1,7 @@
 <script lang="ts">
 import { Users, Expand, BedSingle, ChevronDown } from 'lucide-vue-next'
 import type { PropType } from 'vue'
-import type { OptionType } from '@/stores/roomsTypeStore'
+import type { OptionType, RoomOption } from '@/stores/roomsTypeStore'
 import Button from '@/components/ui/button/Button.vue'
 import {
 	NumberField,
@@ -28,7 +28,7 @@ export default {
 	},
 	props: {
 		optionType: {
-			type: Object as PropType<OptionType>,
+			type: Object as PropType<RoomOption | OptionType>,
 			required: true,
 		},
 	},
