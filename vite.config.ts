@@ -7,10 +7,10 @@ import tailwindcss from '@tailwindcss/vite'
 import Inspector from 'vite-plugin-vue-inspector'
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), vueJsx(), tailwindcss(), Inspector()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
-  },
+	plugins: [vue(), vueJsx(), tailwindcss(), Inspector()],
+	resolve: {
+		alias: {
+			'@': fileURLToPath(new URL('./src', import.meta.url)),
+		},
+	},
 })
