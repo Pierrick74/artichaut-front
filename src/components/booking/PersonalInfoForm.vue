@@ -64,7 +64,14 @@ export default {
 		<div class="space-y-4">
 			<div class="space-y-1">
 				<label class="text-sm font-medium">Titre*</label>
-				<Input v-model="form.titre" placeholder="M." />
+				<select
+					v-model="form.titre"
+					class="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] md:text-sm"
+				>
+					<option value="" disabled>Sélectionner un titre</option>
+					<option value="M">M.</option>
+					<option value="MME">Mme</option>
+				</select>
 			</div>
 
 			<div class="space-y-1">
