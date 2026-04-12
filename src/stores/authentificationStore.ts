@@ -17,7 +17,14 @@ const COOKIE_KEY = 'artichaut_user'
 function getUserFromCookie(): User {
 	const data = cookies.get(COOKIE_KEY)
 	if (data && typeof data === 'object') {
-		return data as User
+		const d = data as Record<string, string>
+		return {
+			token: d.token ?? '',
+			role: d.role ?? 'CLIENT',
+			name: d.name ?? d.nameUser ?? '',
+			surname: d.surname ?? d.surnameUser ?? '',
+			email: d.email ?? '',
+		}
 	}
 	return { token: '', role: 'CLIENT', name: '', surname: '', email: '' }
 }
@@ -42,12 +49,26 @@ export const useAuthentificationStore = defineStore('authentification', {
 			if (!response.data?.token) {
 				throw new Error('Authentication failed')
 			}
-			this.user = response.data
+			const data = response.data
+			this.user = {
+				token: data.token,
+				role: data.role,
+				name: data.nameUser ?? data.name ?? '',
+				surname: data.surnameUser ?? data.surname ?? '',
+				email: data.email ?? email,
+			}
 			saveUserToCookie(this.user)
 		},
 		async create(name: string, surname: string, email: string, password: string) {
 			const response = await AuthentificationService.create(name, surname, email, password)
-			this.user = response.data
+			const data = response.data
+			this.user = {
+				token: data.token,
+				role: data.role,
+				name: data.nameUser ?? data.name ?? name,
+				surname: data.surnameUser ?? data.surname ?? surname,
+				email: data.email ?? email,
+			}
 			saveUserToCookie(this.user)
 		},
 		removeToken() {
