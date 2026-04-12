@@ -41,7 +41,9 @@ export default {
 				<h2 class="font-serif text-4xl font-light text-neutral-900 md:text-5xl">{{ title }}</h2>
 			</div>
 
-			<div class="flex w-full flex-col flex-wrap justify-center md:flex-row md:divide-x md:divide-neutral-200">
+			<div
+				class="flex w-full flex-col flex-wrap justify-center md:flex-row md:divide-x md:divide-neutral-200"
+			>
 				<div
 					v-for="(a, i) in advantages"
 					:key="i"
