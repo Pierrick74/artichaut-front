@@ -70,7 +70,8 @@ export default {
 				>
 					<option value="" disabled>Sélectionner un titre</option>
 					<option value="M">M.</option>
-					<option value="MME">Mme</option>
+					<option value="F">Mme</option>
+					<option value="OTHER">Autre</option>
 				</select>
 			</div>
 
