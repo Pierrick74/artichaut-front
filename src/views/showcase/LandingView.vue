@@ -1,36 +1,34 @@
 <script lang="ts">
-import { Button } from '@/components/ui/button'
-import { useAuthentificationStore } from '@/stores/authentificationStore'
-import router from '@/router'
+import PromoBanner from '@/components/landing/PromoBanner.vue'
+import HeroSection from '@/components/landing/HeroSection.vue'
+import ManifestoSection from '@/components/landing/ManifestoSection.vue'
+import AdvantagesSection from '@/components/landing/AdvantagesSection.vue'
+import ReviewsSection from '@/components/landing/ReviewsSection.vue'
+import NewsSection from '@/components/landing/NewsSection.vue'
+import hotelVideo from '@/assets/hotel.mp4'
 
 export default {
-	components: { Button },
-	methods: {
-		handleLogout() {
-			const store = useAuthentificationStore()
-			store.removeToken()
-			router.push('/')
-		},
+	components: {
+		PromoBanner,
+		HeroSection,
+		ManifestoSection,
+		AdvantagesSection,
+		ReviewsSection,
+		NewsSection,
 	},
-	computed: {
-		name() {
-			return useAuthentificationStore().user.name
-		},
-		surname() {
-			return useAuthentificationStore().user.surname
-		},
+	data() {
+		return { hotelVideo }
 	},
 }
 </script>
 
 <template>
-	<div class="flex flex-col items-center justify-center gap-6">
-		<h1 class="text-3xl font-bold text-brand-primary">Bonjour Client {{ name }} {{ surname }} !</h1>
-		<Button
-			class="bg-brand-primary hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-md"
-			@click="handleLogout"
-		>
-			Se déconnecter
-		</Button>
+	<div class="flex w-full flex-col">
+		<PromoBanner />
+		<HeroSection :video-src="hotelVideo" />
+		<ManifestoSection />
+		<AdvantagesSection />
+		<ReviewsSection />
+		<NewsSection />
 	</div>
 </template>
