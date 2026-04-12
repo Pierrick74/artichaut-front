@@ -5,6 +5,7 @@ import { useAuthentificationStore } from '@/stores/authentificationStore'
 import CreateAcountView from '@/views/profile/CreateAcountView.vue'
 import ProfileView from '@/views/profile/ProfileView.vue'
 import LandingView from '@/views/showcase/LandingView.vue'
+import LandingLayout from '@/layouts/LandingLayout.vue'
 import RoomsView from '@/views/showcase/RoomsView.vue'
 import ServicesView from '@/views/showcase/ServicesView.vue'
 import NewsletterView from '@/views/showcase/NewsletterView.vue'
@@ -43,13 +44,19 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/',
-			component: DefaultLayout,
+			component: LandingLayout,
 			children: [
 				{
 					path: '',
 					name: 'home',
 					component: LandingView,
 				},
+			],
+		},
+		{
+			path: '/',
+			component: DefaultLayout,
+			children: [
 				{
 					path: 'chambres',
 					name: 'rooms',
