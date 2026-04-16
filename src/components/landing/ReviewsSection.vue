@@ -12,50 +12,27 @@ interface Review {
 export default {
 	components: { ChevronLeft, ChevronRight },
 	props: {
-		kicker: { type: String, default: 'Ils nous ont confié leur séjour' },
+		kicker: { type: String, required: true },
 		reviews: {
 			type: Array as () => Review[],
-			default: () => [
-				{
-					title: 'Un séjour hors du temps',
-					description:
-						'Chaque détail respire l’élégance. L’accueil, la table, la quiétude des lieux… Nous sommes repartis avec le sentiment rare d’avoir été réellement attendus.',
-					rating: 5,
-					name: 'Daniel Pierre',
-					avatar: '',
-				},
-				{
-					title: 'Une adresse précieuse',
-					description:
-						'Le raffinement sans ostentation. Une cuisine juste, une chambre baignée de lumière, et cette douceur qu’on ne trouve que dans les belles maisons.',
-					rating: 5,
-					name: 'Marie Dupont',
-					avatar: '',
-				},
-				{
-					title: 'Nous reviendrons',
-					description:
-						'Tout est pensé, tout est vrai. Une parenthèse que l’on garde longtemps en mémoire.',
-					rating: 4,
-					name: 'Claire Laurent',
-					avatar: '',
-				},
-			],
+			required: true,
 		},
 	},
 	data() {
 		return { current: 0 }
 	},
 	computed: {
-		active(): Review {
-			return this.reviews[this.current] as Review
+		active(): Review | null {
+			return this.reviews[this.current] ?? null
 		},
 	},
 	methods: {
 		prev() {
+			if (!this.reviews.length) return
 			this.current = (this.current - 1 + this.reviews.length) % this.reviews.length
 		},
 		next() {
+			if (!this.reviews.length) return
 			this.current = (this.current + 1) % this.reviews.length
 		},
 	},
@@ -63,7 +40,7 @@ export default {
 </script>
 
 <template>
-	<section class="bg-brand-neutral/40 w-full px-6 py-32">
+	<section v-if="active" class="bg-brand-neutral/40 w-full px-6 py-32 md:py-48">
 		<div class="mx-auto flex max-w-4xl flex-col items-center gap-12 text-center">
 			<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">{{ kicker }}</span>
 
@@ -82,7 +59,7 @@ export default {
 				</div>
 			</blockquote>
 
-			<div class="flex items-center gap-8">
+			<div v-if="reviews.length > 1" class="flex items-center gap-8">
 				<button aria-label="Précédent" class="text-neutral-400 transition hover:text-neutral-800" @click="prev">
 					<ChevronLeft :size="22" :stroke-width="1.2" />
 				</button>

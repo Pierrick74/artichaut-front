@@ -18,24 +18,11 @@ const iconMap: Record<string, unknown> = {
 
 export default {
 	props: {
-		kicker: { type: String, default: 'Nos attentions' },
-		title: { type: String, default: 'Une hospitalité sur mesure' },
+		kicker: { type: String, required: true },
+		title: { type: String, required: true },
 		advantages: {
 			type: Array as () => Advantage[],
-			default: () => [
-				{
-					icon: 'bed',
-					title: 'Chambres raffinées',
-					description: '32 chambres pensées pour votre confort',
-				},
-				{
-					icon: 'food',
-					title: 'Table gourmande',
-					description: 'Petit-déjeuner, demi & pension complète',
-				},
-				{ icon: 'parking', title: 'Parking privé', description: 'Un accès discret et sécurisé' },
-				{ icon: 'spa', title: 'Services dédiés', description: 'Pressing, conciergerie, bagagerie' },
-			],
+			required: true,
 		},
 	},
 	computed: {
@@ -47,18 +34,18 @@ export default {
 </script>
 
 <template>
-	<section class="w-full px-6 py-24 md:py-32">
-		<div class="mx-auto flex h-screen max-w-6xl flex-col items-center gap-16">
+	<section class="w-full px-6 py-32 md:py-48">
+		<div class="mx-auto flex max-w-6xl flex-col items-center gap-16">
 			<div class="flex flex-col items-center gap-4 text-center">
 				<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">{{ kicker }}</span>
 				<h2 class="font-serif text-4xl font-light text-neutral-900 md:text-5xl">{{ title }}</h2>
 			</div>
 
-			<div class="grid w-full grid-cols-1 md:grid-cols-4 md:divide-x md:divide-neutral-200">
+			<div class="flex w-full flex-col flex-wrap justify-center md:flex-row md:divide-x md:divide-neutral-200">
 				<div
 					v-for="(a, i) in advantages"
 					:key="i"
-					class="flex flex-col items-center gap-4 px-6 py-8 text-center"
+					class="flex flex-1 flex-col items-center gap-4 px-6 py-8 text-center md:max-w-xs"
 				>
 					<component
 						:is="resolvedIcons[i]"

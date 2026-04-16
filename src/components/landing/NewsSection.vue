@@ -3,42 +3,25 @@ import { ArrowUpRight } from 'lucide-vue-next'
 
 interface NewsItem {
 	title: string
-	image: string
+	imageUrl: string
 	description: string
 }
 
 export default {
 	components: { ArrowUpRight },
 	props: {
-		kicker: { type: String, default: 'Journal de la maison' },
-		title: { type: String, default: 'Actualités & rendez-vous' },
+		kicker: { type: String, required: true },
+		title: { type: String, required: true },
 		news: {
 			type: Array as () => NewsItem[],
-			default: () => [
-				{
-					title: 'Soirée Chandelles & Piano',
-					image: '',
-					description:
-						'Une soirée musicale intimiste au cœur du salon, autour d’un menu signature.',
-				},
-				{
-					title: 'Nouvelle carte d’automne',
-					image: '',
-					description: 'Les produits de saison sublimés par notre chef, du mardi au samedi.',
-				},
-				{
-					title: 'Escapade spa & détente',
-					image: '',
-					description: 'Deux nuits, un massage, et la promesse d’un véritable ressourcement.',
-				},
-			],
+			required: true,
 		},
 	},
 }
 </script>
 
 <template>
-	<section class="w-full px-6 py-32">
+	<section class="w-full px-6 py-32 md:py-48">
 		<div class="mx-auto flex max-w-6xl flex-col gap-16">
 			<div class="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
 				<div class="flex flex-col gap-3">
@@ -59,8 +42,8 @@ export default {
 				<article v-if="news[0]" class="group relative row-span-2 overflow-hidden bg-neutral-200">
 					<div class="aspect-3/4 w-full overflow-hidden">
 						<img
-							v-if="news[0].image"
-							:src="news[0].image"
+							v-if="news[0].imageUrl"
+							:src="$imageUrl(news[0].imageUrl)"
 							:alt="news[0].title"
 							loading="lazy"
 							decoding="async"
@@ -84,8 +67,8 @@ export default {
 				>
 					<div class="aspect-4/3 w-full overflow-hidden">
 						<img
-							v-if="n.image"
-							:src="n.image"
+							v-if="n.imageUrl"
+							:src="$imageUrl(n.imageUrl)"
 							:alt="n.title"
 							loading="lazy"
 							decoding="async"

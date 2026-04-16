@@ -1,7 +1,7 @@
 <script lang="ts">
 export default {
 	props: {
-		message: { type: String, default: 'Offre spéciale : -20% sur votre prochaine nuit' },
+		message: { type: String, required: true },
 	},
 }
 </script>
