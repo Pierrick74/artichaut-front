@@ -66,10 +66,7 @@ export default {
 			<div class="flex items-center gap-4">
 				<span v-if="successMessage" class="text-sm text-green-600">{{ successMessage }}</span>
 				<span v-if="error" class="text-sm text-red-600">{{ error }}</span>
-				<AdminButton
-					:disabled="saving || loading"
-					@click="handleSave"
-				>
+				<AdminButton :disabled="saving || loading" @click="handleSave">
 					{{ saving ? 'Enregistrement…' : 'Enregistrer' }}
 				</AdminButton>
 			</div>
