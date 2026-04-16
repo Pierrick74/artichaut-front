@@ -1,13 +1,10 @@
 <script lang="ts">
 export default {
 	props: {
-		title: { type: String, default: "L'Artichaut" },
-		subtitle: {
-			type: String,
-			default: 'Une parenthèse raffinée au cœur des saveurs',
-		},
-		primaryCta: { type: String, default: 'Réserver' },
-		secondaryCta: { type: String, default: 'Découvrir' },
+		title: { type: String, required: true },
+		subtitle: { type: String, required: true },
+		primaryCta: { type: String, required: true },
+		secondaryCta: { type: String, required: true },
 		videoSrc: { type: String, default: '' },
 		poster: { type: String, default: '' },
 	},

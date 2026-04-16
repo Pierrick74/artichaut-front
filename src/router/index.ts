@@ -25,6 +25,7 @@ import ServiceOptionAdminView from '@/views/dashboard/ServiceOptionAdminView.vue
 import BookingListAdminView from '@/views/dashboard/BookingListAdminView.vue'
 import BookingUpdateAdminView from '@/views/dashboard/BookingUpdateAdminView.vue'
 import ProfileNotAllowed from '@/views/profile/ProfileNotAllowed.vue'
+import LandingAdminView from '@/views/dashboard/LandingAdminView.vue'
 
 declare module 'vue-router' {
 	interface RouteMeta {
@@ -166,6 +167,12 @@ const router = createRouter({
 			path: '/admin/reservation',
 			name: 'adminreservation',
 			component: BookingListAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
+		},
+		{
+			path: '/admin/landing',
+			name: 'adminLanding',
+			component: LandingAdminView,
 			meta: { requiresAuth: true, requiresAdmin: true },
 		},
 		//TODO a modifier

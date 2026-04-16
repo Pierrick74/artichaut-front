@@ -6,6 +6,7 @@ import AdvantagesSection from '@/components/landing/AdvantagesSection.vue'
 import ReviewsSection from '@/components/landing/ReviewsSection.vue'
 import NewsSection from '@/components/landing/NewsSection.vue'
 import hotelVideo from '@/assets/hotel.mp4'
+import { useLandingContentStore } from '@/stores/landingContentStore'
 
 export default {
 	components: {
@@ -16,19 +17,47 @@ export default {
 		ReviewsSection,
 		NewsSection,
 	},
+	setup() {
+		const landingStore = useLandingContentStore()
+		return { landingStore }
+	},
 	data() {
 		return { hotelVideo }
+	},
+	computed: {
+		content() {
+			return this.landingStore.content
+		},
+	},
+	async mounted() {
+		if (!this.landingStore.loaded) {
+			await this.landingStore.fetch()
+		}
 	},
 }
 </script>
 
 <template>
 	<div class="flex w-full flex-col">
-		<PromoBanner />
-		<HeroSection :video-src="hotelVideo" />
-		<ManifestoSection />
-		<AdvantagesSection />
-		<ReviewsSection />
-		<NewsSection />
+		<PromoBanner v-if="content.promoBanner.enabled" :message="content.promoBanner.message" />
+		<HeroSection
+			:video-src="hotelVideo"
+			:title="content.hero.title"
+			:subtitle="content.hero.subtitle"
+			:primary-cta="content.hero.primaryCta"
+			:secondary-cta="content.hero.secondaryCta"
+		/>
+		<ManifestoSection :kicker="content.manifesto.kicker" :text="content.manifesto.text" />
+		<AdvantagesSection
+			:kicker="content.advantages.kicker"
+			:title="content.advantages.title"
+			:advantages="content.advantages.items"
+		/>
+		<ReviewsSection :kicker="content.reviews.kicker" :reviews="content.reviews.items" />
+		<NewsSection
+			:kicker="content.news.kicker"
+			:title="content.news.title"
+			:news="content.news.items"
+		/>
 	</div>
 </template>
