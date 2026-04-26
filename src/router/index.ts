@@ -12,6 +12,7 @@ import NewsletterView from '@/views/showcase/NewsletterView.vue'
 import ConnexionView from '../views/profile/ConnexionView.vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import BookingLayout from '@/layouts/BookingLayout.vue'
+import AdminLayout from '@/layouts/AdminLayout.vue'
 import BookingSelectView from '@/views/booking/BookingSelectView.vue'
 import BookingRoomsView from '@/views/booking/BookingRoomsView.vue'
 import BookingOptionView from '@/views/booking/BookingOptionView.vue'
@@ -135,59 +136,56 @@ const router = createRouter({
 			],
 		},
 		{
-			path: '/admin/resume',
-			name: 'dashboard',
-			component: DashboardView,
+			path: '/admin',
+			component: AdminLayout,
 			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/user',
-			name: 'adminUser',
-			component: UserAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/rooms',
-			name: 'adminRooms',
-			component: RoomsAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/rooms/option',
-			name: 'adminRoomsOption',
-			component: OptionRoomsAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/services',
-			name: 'adminService',
-			component: ServiceOptionAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/reservation',
-			name: 'adminreservation',
-			component: BookingListAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/landing',
-			name: 'adminLanding',
-			component: LandingAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/news',
-			name: 'adminNews',
-			component: NewsAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		//TODO a modifier
-		{
-			path: '/admin/reservation/:BookingId?',
-			name: 'adminreservation',
-			component: BookingUpdateAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
+			children: [
+				{
+					path: 'resume',
+					name: 'dashboard',
+					component: DashboardView,
+				},
+				{
+					path: 'user',
+					name: 'adminUser',
+					component: UserAdminView,
+				},
+				{
+					path: 'rooms',
+					name: 'adminRooms',
+					component: RoomsAdminView,
+				},
+				{
+					path: 'rooms/option',
+					name: 'adminRoomsOption',
+					component: OptionRoomsAdminView,
+				},
+				{
+					path: 'services',
+					name: 'adminService',
+					component: ServiceOptionAdminView,
+				},
+				{
+					path: 'reservation',
+					name: 'adminreservation',
+					component: BookingListAdminView,
+				},
+				{
+					path: 'reservation/:BookingId?',
+					name: 'adminreservationUpdate',
+					component: BookingUpdateAdminView,
+				},
+				{
+					path: 'landing',
+					name: 'adminLanding',
+					component: LandingAdminView,
+				},
+				{
+					path: 'news',
+					name: 'adminNews',
+					component: NewsAdminView,
+				},
+			],
 		},
 	],
 })
