@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Button as UiButton } from '@/components/ui/button'
+import AdminButton from '@/components/ui/AdminButton.vue'
 import { Input as UiInput } from '@/components/ui/input'
 import { Label as UiLabel } from '@/components/ui/label'
 import { RoomsTypeService, type RoomTypeDto, type RoomTypePayload } from '@/service/RoomsTypeService'
@@ -13,7 +13,7 @@ const emptyForm = (): RoomTypePayload => ({
 })
 
 export default {
-	components: { UiButton, UiInput, UiLabel },
+	components: { AdminButton, UiInput, UiLabel },
 	data() {
 		return {
 			roomTypes: [] as RoomTypeDto[],
@@ -114,18 +114,17 @@ export default {
 </script>
 
 <template>
-	<div class="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-8 p-6">
+	<div class="flex w-full flex-col gap-8">
 		<header class="flex items-center justify-between">
 			<h1 class="text-brand-primary text-3xl font-bold">Gestion des types de chambre</h1>
 			<div class="flex items-center gap-4">
 				<span v-if="success" class="text-sm text-green-600">{{ success }}</span>
 				<span v-if="error" class="text-sm text-red-600">{{ error }}</span>
-				<UiButton
-					class="bg-brand-primary hover:bg-brand-hover rounded-md px-6 py-2 font-semibold text-white"
+				<AdminButton
 					@click="startCreate"
 				>
 					+ Nouveau type
-				</UiButton>
+				</AdminButton>
 			</div>
 		</header>
 
@@ -169,19 +168,16 @@ export default {
 					<span v-if="uploading" class="text-xs text-neutral-500">Upload en cours…</span>
 				</div>
 				<div class="flex gap-3">
-					<UiButton
-						class="bg-brand-primary hover:bg-brand-hover rounded-md px-6 py-2 font-semibold text-white disabled:opacity-50"
+					<AdminButton
 						:disabled="saving || uploading"
 						@click="handleSave"
 					>
 						{{ saving ? 'Enregistrement…' : 'Enregistrer' }}
-					</UiButton>
-					<UiButton
-						class="rounded-md border border-neutral-300 px-6 py-2 font-semibold text-neutral-700 hover:bg-neutral-100"
-						@click="cancelEdit"
+					</AdminButton>
+					<AdminButton variant="outline" @click="cancelEdit"
 					>
 						Annuler
-					</UiButton>
+					</AdminButton>
 				</div>
 			</div>
 		</section>
@@ -218,18 +214,16 @@ export default {
 					</div>
 				</div>
 				<div class="flex shrink-0 flex-col gap-2">
-					<UiButton
-						class="rounded-md border border-neutral-300 px-4 py-1 text-sm font-medium text-neutral-700 hover:bg-neutral-100"
+					<AdminButton
 						@click="startEdit(r)"
 					>
 						Modifier
-					</UiButton>
-					<UiButton
-						class="rounded-md border border-red-200 px-4 py-1 text-sm font-medium text-red-600 hover:bg-red-50"
+					</AdminButton>
+					<AdminButton
 						@click="handleDelete(r.idType)"
 					>
 						Supprimer
-					</UiButton>
+					</AdminButton>
 				</div>
 			</div>
 			<p v-if="roomTypes.length === 0" class="text-center italic text-neutral-400">
