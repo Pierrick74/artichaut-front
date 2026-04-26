@@ -1,5 +1,8 @@
 <script lang="ts">
 import AdminButton from '@/components/ui/AdminButton.vue'
+import AdminPageHeader from '@/components/ui/AdminPageHeader.vue'
+import AdminImageUpload from '@/components/ui/AdminImageUpload.vue'
+import AdminListItem from '@/components/ui/AdminListItem.vue'
 import { Input as UiInput } from '@/components/ui/input'
 import { Label as UiLabel } from '@/components/ui/label'
 import { OptionService, PRICE_MODES, type OptionDto, type OptionPayload } from '@/service/OptionService'
@@ -13,7 +16,7 @@ const emptyForm = (): OptionPayload => ({
 })
 
 export default {
-	components: { AdminButton, UiInput, UiLabel },
+	components: { AdminButton, AdminPageHeader, AdminImageUpload, AdminListItem, UiInput, UiLabel },
 	data() {
 		return {
 			options: [] as OptionDto[],
@@ -119,20 +122,10 @@ export default {
 
 <template>
 	<div class="flex w-full flex-col gap-8">
-		<header class="flex items-center justify-between">
-			<h1 class="text-brand-primary text-3xl font-bold">Gestion des options</h1>
-			<div class="flex items-center gap-4">
-				<span v-if="success" class="text-sm text-green-600">{{ success }}</span>
-				<span v-if="error" class="text-sm text-red-600">{{ error }}</span>
-				<AdminButton
-					@click="startCreate"
-				>
-					+ Nouvelle option
-				</AdminButton>
-			</div>
-		</header>
+		<AdminPageHeader title="Gestion des options" :success="success" :error="error">
+			<AdminButton @click="startCreate">+ Nouvelle option</AdminButton>
+		</AdminPageHeader>
 
-		<!-- Formulaire création / édition -->
 		<section
 			v-if="showForm"
 			class="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
@@ -173,77 +166,41 @@ export default {
 				</div>
 				<div class="flex flex-col gap-2">
 					<UiLabel>Photo</UiLabel>
-					<div v-if="form.imageUrl" class="mb-2">
-						<img
-							:src="$imageUrl(form.imageUrl)"
-							alt="Aperçu"
-							class="h-40 w-full rounded-md object-cover"
-						/>
-					</div>
-					<input type="file" accept="image/*" @change="handleImageUpload" class="text-sm" />
-					<span v-if="uploading" class="text-xs text-neutral-500">Upload en cours…</span>
+					<AdminImageUpload
+						:image-url="form.imageUrl"
+						:uploading="uploading"
+						@change="handleImageUpload"
+					/>
 				</div>
 				<div class="flex gap-3">
-					<AdminButton
-						:disabled="saving || uploading"
-						@click="handleSave"
-					>
+					<AdminButton :disabled="saving || uploading" @click="handleSave">
 						{{ saving ? 'Enregistrement…' : 'Enregistrer' }}
 					</AdminButton>
-					<AdminButton variant="outline" @click="cancelEdit"
-					>
-						Annuler
-					</AdminButton>
+					<AdminButton variant="outline" @click="cancelEdit">Annuler</AdminButton>
 				</div>
 			</div>
 		</section>
 
-		<!-- Liste -->
 		<div v-if="loading" class="text-center text-neutral-500">Chargement…</div>
 
 		<div v-else class="flex flex-col gap-4">
-			<div
+			<AdminListItem
 				v-for="o in options"
 				:key="o.id"
-				class="flex items-start gap-4 rounded-lg border border-neutral-200 bg-white p-4 shadow-sm"
+				:image-url="o.imageUrl"
+				:image-alt="o.nameOption"
+				@edit="startEdit(o)"
+				@delete="handleDelete(o.id)"
 			>
-				<img
-					v-if="o.imageUrl"
-					:src="$imageUrl(o.imageUrl)"
-					:alt="o.nameOption"
-					class="h-24 w-32 shrink-0 rounded-md object-cover"
-				/>
-				<div
-					v-else
-					class="flex h-24 w-32 shrink-0 items-center justify-center rounded-md bg-neutral-100 text-xs text-neutral-400"
-				>
-					Pas de photo
+				<span class="font-semibold text-neutral-800">{{ o.nameOption }}</span>
+				<div class="flex flex-wrap gap-3 text-sm text-neutral-600">
+					<span>{{ o.priceOption }} €</span>
+					<span>·</span>
+					<span>{{ priceModeLabel(o.priceMode) }}</span>
 				</div>
-				<div class="flex flex-1 flex-col gap-1">
-					<span class="font-semibold text-neutral-800">{{ o.nameOption }}</span>
-					<div class="flex flex-wrap gap-3 text-sm text-neutral-600">
-						<span>{{ o.priceOption }} €</span>
-						<span>·</span>
-						<span>{{ priceModeLabel(o.priceMode) }}</span>
-					</div>
-					<p class="line-clamp-2 text-sm text-neutral-500">{{ o.description }}</p>
-				</div>
-				<div class="flex shrink-0 flex-col gap-2">
-					<AdminButton
-						@click="startEdit(o)"
-					>
-						Modifier
-					</AdminButton>
-					<AdminButton
-						@click="handleDelete(o.id)"
-					>
-						Supprimer
-					</AdminButton>
-				</div>
-			</div>
-			<p v-if="options.length === 0" class="text-center italic text-neutral-400">
-				Aucune option.
-			</p>
+				<p class="line-clamp-2 text-sm text-neutral-500">{{ o.description }}</p>
+			</AdminListItem>
+			<p v-if="options.length === 0" class="text-center italic text-neutral-400">Aucune option.</p>
 		</div>
 	</div>
 </template>

@@ -1,5 +1,8 @@
 <script lang="ts">
 import AdminButton from '@/components/ui/AdminButton.vue'
+import AdminPageHeader from '@/components/ui/AdminPageHeader.vue'
+import AdminImageUpload from '@/components/ui/AdminImageUpload.vue'
+import AdminListItem from '@/components/ui/AdminListItem.vue'
 import { Input as UiInput } from '@/components/ui/input'
 import { Label as UiLabel } from '@/components/ui/label'
 import { NewsService, type NewsDto, type NewsPayload } from '@/service/NewsService'
@@ -13,7 +16,7 @@ const emptyForm = (): NewsPayload => ({
 })
 
 export default {
-	components: { AdminButton, UiInput, UiLabel },
+	components: { AdminButton, AdminPageHeader, AdminImageUpload, AdminListItem, UiInput, UiLabel },
 	data() {
 		return {
 			news: [] as NewsDto[],
@@ -115,20 +118,10 @@ export default {
 
 <template>
 	<div class="flex w-full flex-col gap-8">
-		<header class="flex items-center justify-between">
-			<h1 class="text-brand-primary text-3xl font-bold">Gestion des actualités</h1>
-			<div class="flex items-center gap-4">
-				<span v-if="success" class="text-sm text-green-600">{{ success }}</span>
-				<span v-if="error" class="text-sm text-red-600">{{ error }}</span>
-				<AdminButton
-					@click="startCreate"
-				>
-					+ Nouvelle actualité
-				</AdminButton>
-			</div>
-		</header>
+		<AdminPageHeader title="Gestion des actualités" :success="success" :error="error">
+			<AdminButton @click="startCreate">+ Nouvelle actualité</AdminButton>
+		</AdminPageHeader>
 
-		<!-- Formulaire création / édition -->
 		<section
 			v-if="showForm"
 			class="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
@@ -152,7 +145,7 @@ export default {
 				</div>
 				<div class="flex flex-col gap-2">
 					<UiLabel>Date de publication</UiLabel>
-					<UiInput type="date" :model-value="form.publicationDate ?? ''" @update:model-value="form.publicationDate = $event || null" />
+					<UiInput type="date" :model-value="form.publicationDate ?? ''" @update:model-value="form.publicationDate = ($event as string) || null" />
 				</div>
 				<div class="flex items-center gap-2">
 					<input id="isPublished" type="checkbox" v-model="form.isPublished" class="h-4 w-4" />
@@ -160,87 +153,45 @@ export default {
 				</div>
 				<div class="flex flex-col gap-2">
 					<UiLabel>Photo</UiLabel>
-					<div v-if="form.imageUrl" class="mb-2">
-						<img
-							:src="$imageUrl(form.imageUrl)"
-							alt="Aperçu"
-							class="h-40 w-full rounded-md object-cover"
-						/>
-					</div>
-					<input type="file" accept="image/*" @change="handleImageUpload" class="text-sm" />
-					<span v-if="uploading" class="text-xs text-neutral-500">Upload en cours…</span>
+					<AdminImageUpload
+						:image-url="form.imageUrl"
+						:uploading="uploading"
+						@change="handleImageUpload"
+					/>
 				</div>
 				<div class="flex gap-3">
-					<AdminButton
-						:disabled="saving || uploading"
-						@click="handleSave"
-					>
+					<AdminButton :disabled="saving || uploading" @click="handleSave">
 						{{ saving ? 'Enregistrement…' : 'Enregistrer' }}
 					</AdminButton>
-					<AdminButton variant="outline" @click="cancelEdit"
-					>
-						Annuler
-					</AdminButton>
+					<AdminButton variant="outline" @click="cancelEdit">Annuler</AdminButton>
 				</div>
 			</div>
 		</section>
 
-		<!-- Liste -->
 		<div v-if="loading" class="text-center text-neutral-500">Chargement…</div>
 
 		<div v-else class="flex flex-col gap-4">
-			<div
+			<AdminListItem
 				v-for="n in news"
 				:key="n.id"
-				class="flex items-start gap-4 rounded-lg border border-neutral-200 bg-white p-4 shadow-sm"
+				:image-url="n.imageUrl"
+				:image-alt="n.newsTitle"
+				@edit="startEdit(n)"
+				@delete="handleDelete(n.id)"
 			>
-				<img
-					v-if="n.imageUrl"
-					:src="$imageUrl(n.imageUrl)"
-					:alt="n.newsTitle"
-					class="h-24 w-32 shrink-0 rounded-md object-cover"
-				/>
-				<div
-					v-else
-					class="flex h-24 w-32 shrink-0 items-center justify-center rounded-md bg-neutral-100 text-xs text-neutral-400"
-				>
-					Pas de photo
-				</div>
-				<div class="flex flex-1 flex-col gap-1">
-					<div class="flex items-center gap-2">
-						<span class="font-semibold text-neutral-800">{{ n.newsTitle }}</span>
-						<span
-							:class="
-								n.isPublished
-									? 'bg-green-100 text-green-700'
-									: 'bg-neutral-100 text-neutral-500'
-							"
-							class="rounded-full px-2 py-0.5 text-xs font-medium"
-						>
-							{{ n.isPublished ? 'Publié' : 'Brouillon' }}
-						</span>
-					</div>
-					<p class="line-clamp-2 text-sm text-neutral-600">{{ n.newsText }}</p>
-					<span v-if="n.publicationDate" class="text-xs text-neutral-400">{{
-						n.publicationDate
-					}}</span>
-				</div>
-				<div class="flex shrink-0 flex-col gap-2">
-					<AdminButton
-						@click="startEdit(n)"
+				<div class="flex items-center gap-2">
+					<span class="font-semibold text-neutral-800">{{ n.newsTitle }}</span>
+					<span
+						:class="n.isPublished ? 'bg-green-100 text-green-700' : 'bg-neutral-100 text-neutral-500'"
+						class="rounded-full px-2 py-0.5 text-xs font-medium"
 					>
-						Modifier
-					</AdminButton>
-					<AdminButton
-						@click="handleDelete(n.id)"
-					>
-						Supprimer
-					</AdminButton>
+						{{ n.isPublished ? 'Publié' : 'Brouillon' }}
+					</span>
 				</div>
-			</div>
-			<p v-if="news.length === 0" class="text-center italic text-neutral-400">
-				Aucune actualité.
-			</p>
+				<p class="line-clamp-2 text-sm text-neutral-600">{{ n.newsText }}</p>
+				<span v-if="n.publicationDate" class="text-xs text-neutral-400">{{ n.publicationDate }}</span>
+			</AdminListItem>
+			<p v-if="news.length === 0" class="text-center italic text-neutral-400">Aucune actualité.</p>
 		</div>
 	</div>
 </template>
