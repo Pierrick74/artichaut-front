@@ -1,26 +1,5 @@
 <script lang="ts">
-import { Button } from '@/components/ui/button'
-import { useAuthentificationStore } from '@/stores/authentificationStore'
-import router from '@/router'
-
-export default {
-	components: { Button },
-	methods: {
-		handleLogout() {
-			const store = useAuthentificationStore()
-			store.removeToken()
-			router.push('/')
-		},
-	},
-	computed: {
-		name() {
-			return useAuthentificationStore().user.name
-		},
-		surname() {
-			return useAuthentificationStore().user.surname
-		},
-	},
-}
+export default {}
 </script>
 
 <template>
