@@ -125,7 +125,7 @@ export const useLandingContentStore = defineStore('landingContent', {
 					.map((n) => ({
 						title: n.newsTitle ?? '',
 						description: n.newsText ?? '',
-						imageUrl: '',
+						imageUrl: n.imageUrl ?? '',
 					}))
 				this.loaded = true
 			} catch (e) {

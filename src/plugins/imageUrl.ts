@@ -6,7 +6,7 @@ declare module 'vue' {
 	}
 }
 
-const base = import.meta.env.VITE_API_BASE_URL.replace(/\/api$/, '/')
+const base = import.meta.env.VITE_API_BASE_URL.replace(/\/api$/, '')
 
 function imageUrl(path: string): string {
 	return path ? `${base}${path}` : ''
