@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { useCheckoutStore } from '@/stores/bookingStore'
 import { useCartStore } from '@/stores/cartStore'
 import { PaymentService } from '@/service/PaymentService'
+import { BookingService } from '@/service/BookingService'
 import { loadStripe } from '@stripe/stripe-js'
 import type { StripeEmbeddedCheckout } from '@stripe/stripe-js'
 
@@ -33,6 +34,32 @@ export default {
 		async handlePay() {
 			this.isLoading = true
 			try {
+				const bookingResponse = await BookingService.createBooking({
+					genderClient: this.bookingStore.personalInfo.titre,
+					prenom: this.bookingStore.personalInfo.prenom,
+					nom: this.bookingStore.personalInfo.nom,
+					indicatif: this.bookingStore.personalInfo.indicatif,
+					telephone: this.bookingStore.personalInfo.telephone,
+					email: this.bookingStore.personalInfo.email,
+					pays: this.bookingStore.personalInfo.pays,
+					adressePro: this.bookingStore.personalInfo.adressePro,
+					adresse: this.bookingStore.personalInfo.adresse,
+					adresseComplementaire: this.bookingStore.personalInfo.adresseComplementaire,
+					codePostal: this.bookingStore.personalInfo.codePostal,
+					ville: this.bookingStore.personalInfo.ville,
+					societe: this.bookingStore.personalInfo.societe,
+					beginDate: this.cartStore.beginDate,
+					endDate: this.cartStore.endDate,
+					nombrePersonnes: this.cartStore.nombrePersonnes,
+					roomType: this.cartStore.selectedRoomType?.roomType.typeName ?? '',
+					options: this.cartStore.selectedOptions.map((opt) => ({
+						optionName: opt.nameOption,
+						optionQuantity: opt.quantity,
+					})),
+					promocode: this.cartStore.promocode?.name ?? '',
+				})
+				this.bookingStore.setBookingId(bookingResponse.data.id)
+
 				const stripe = await loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY)
 				if (!stripe) {
 					console.error('Stripe failed to load')
