@@ -64,10 +64,18 @@ export default {
 		<!-- Sidebar -->
 		<aside class="bg-brand-secondary flex w-64 flex-col">
 			<!-- Logo -->
-			<div class="flex items-center gap-3 px-6 py-6">
-				<img :src="logo" alt="L'artichaut" class="h-10 w-10 object-contain" />
-				<span class="text-brand-primary text-lg font-semibold">L'artichaut</span>
-			</div>
+			<router-link
+				:to="{ name: 'home' }"
+				class="bg-brand-fond m-6 flex items-center gap-3 rounded-xl px-1 py-3"
+			>
+				<img
+					src="@/assets/photo/logo_artichaut.png"
+					alt="L'artichaut"
+					class="h-10 w-10 object-contain"
+				/>
+
+				<span class="text-brand-primary text-lg font-semibold">Hotel Artichaut</span>
+			</router-link>
 
 			<!-- Navigation -->
 			<nav class="flex flex-1 flex-col gap-1 px-3 pt-4">
