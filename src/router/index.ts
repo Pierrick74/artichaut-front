@@ -5,6 +5,7 @@ import { useAuthentificationStore } from '@/stores/authentificationStore'
 import CreateAcountView from '@/views/profile/CreateAcountView.vue'
 import ProfileView from '@/views/profile/ProfileView.vue'
 import LandingView from '@/views/showcase/LandingView.vue'
+import LandingLayout from '@/layouts/LandingLayout.vue'
 import RoomsView from '@/views/showcase/RoomsView.vue'
 import ServicesView from '@/views/showcase/ServicesView.vue'
 import NewsletterView from '@/views/showcase/NewsletterView.vue'
@@ -24,6 +25,8 @@ import ServiceOptionAdminView from '@/views/dashboard/ServiceOptionAdminView.vue
 import BookingListAdminView from '@/views/dashboard/BookingListAdminView.vue'
 import BookingUpdateAdminView from '@/views/dashboard/BookingUpdateAdminView.vue'
 import ProfileNotAllowed from '@/views/profile/ProfileNotAllowed.vue'
+import LandingAdminView from '@/views/dashboard/LandingAdminView.vue'
+import NewsAdminView from '@/views/dashboard/NewsAdminView.vue'
 
 declare module 'vue-router' {
 	interface RouteMeta {
@@ -43,13 +46,19 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/',
-			component: DefaultLayout,
+			component: LandingLayout,
 			children: [
 				{
 					path: '',
 					name: 'home',
 					component: LandingView,
 				},
+			],
+		},
+		{
+			path: '/',
+			component: DefaultLayout,
+			children: [
 				{
 					path: 'chambres',
 					name: 'rooms',
@@ -159,6 +168,18 @@ const router = createRouter({
 			path: '/admin/reservation',
 			name: 'adminreservation',
 			component: BookingListAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
+		},
+		{
+			path: '/admin/landing',
+			name: 'adminLanding',
+			component: LandingAdminView,
+			meta: { requiresAuth: true, requiresAdmin: true },
+		},
+		{
+			path: '/admin/news',
+			name: 'adminNews',
+			component: NewsAdminView,
 			meta: { requiresAuth: true, requiresAdmin: true },
 		},
 		//TODO a modifier
