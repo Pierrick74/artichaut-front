@@ -31,7 +31,7 @@ export default {
 	>
 		<div
 			class="flex flex-1 flex-col justify-center gap-5 md:max-w-md"
-			:class="reverse ? 'items-start' : 'items-end'"
+			:class="reverse ? 'items-start' : 'md:items-end'"
 		>
 			<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">
 				À partir de {{ roomType.priceRoom }} € / nuit
@@ -42,7 +42,7 @@ export default {
 			<div class="bg-brand-primary/40 h-px w-12"></div>
 			<ul
 				class="flex flex-col gap-3 text-base text-neutral-600"
-				:class="reverse ? 'items-start' : 'items-end'"
+				:class="reverse ? 'items-start' : 'md:items-end'"
 			>
 				<li class="flex items-center gap-3">
 					<Users class="text-brand-primary h-5 w-5" :stroke-width="1.4" />
@@ -58,7 +58,7 @@ export default {
 				</li>
 			</ul>
 			<Button
-				class="bg-brand-primary hover:bg-brand-hover mt-4 rounded-md px-8 py-3 text-sm font-medium tracking-[0.2em] text-white uppercase"
+				class="bg-brand-primary hover:bg-brand-hover mt-4 w-full rounded-md px-8 py-3 text-sm font-medium tracking-[0.2em] text-white uppercase sm:w-auto"
 				@click="$emit('select', roomType)"
 			>
 				Réserver
@@ -71,7 +71,7 @@ export default {
 			<img
 				:src="imageSrc"
 				:alt="roomType.typeName"
-				class="aspect-4/5 w-full max-w-sm object-cover md:max-w-md"
+				class="aspect-4/5 w-full max-w-lg object-cover md:max-w-md"
 			/>
 		</div>
 	</div>

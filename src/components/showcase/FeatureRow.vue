@@ -23,7 +23,7 @@ export default {
 	>
 		<div
 			class="flex flex-1 flex-col justify-center gap-5 md:max-w-md"
-			:class="reverse ? 'items-start' : 'items-end'"
+			:class="reverse ? 'items-start' : 'md:items-end'"
 		>
 			<component :is="icon" class="text-brand-primary h-9 w-9" :stroke-width="1.2" />
 			<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">
@@ -32,7 +32,7 @@ export default {
 			<h2 class="font-serif text-3xl font-light text-neutral-900 md:text-4xl">
 				{{ title }}
 			</h2>
-			<p class="text-base leading-relaxed text-neutral-600" :class="reverse ? '' : 'text-right'">
+			<p class="text-base leading-relaxed text-neutral-600" :class="reverse ? '' : 'md:text-right'">
 				{{ description }}
 			</p>
 			<p v-if="hours" class="text-sm tracking-wide text-neutral-500 italic">
@@ -47,7 +47,7 @@ export default {
 				v-if="image"
 				:src="image"
 				:alt="imageAlt || title"
-				class="aspect-4/5 w-full max-w-sm object-cover md:max-w-md"
+				class="aspect-4/5 w-full max-w-md object-cover md:max-w-md"
 			/>
 		</div>
 	</div>
