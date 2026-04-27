@@ -11,5 +11,5 @@
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "workbench.colorTheme": "Dark Modern",
-  "workbench.preferredLightColorTheme": "VS Code Dark"
+  "workbench.preferredLightColorTheme": "Dark 2026"
 }
