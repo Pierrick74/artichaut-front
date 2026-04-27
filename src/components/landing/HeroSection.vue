@@ -26,7 +26,7 @@ export default {
 			muted
 			loop
 			playsinline
-			preload="metadata"
+			preload="auto"
 			:poster="poster"
 			class="absolute inset-0 h-full w-full object-cover"
 		>
