@@ -1,5 +1,14 @@
 import apiClient from './ApiService'
 
+export interface RoomOptionDto {
+	id: number
+	priceOption: number
+	nameOption: string
+	priceMode: string
+	description: string
+	imageUrl: string
+}
+
 export interface RoomTypeDto {
 	idType: number
 	typeName: string
@@ -7,6 +16,7 @@ export interface RoomTypeDto {
 	capacityRoom: number
 	sizeRoom: number
 	imageUrl: string
+	options: RoomOptionDto[]
 }
 
 export interface RoomTypePayload {
