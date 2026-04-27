@@ -161,10 +161,10 @@ export default {
 				<div
 					v-for="(service, i) in highlights"
 					:key="service.title"
-					class="flex flex-col items-center gap-10 md:items-start md:gap-16"
+					class="flex flex-col items-center gap-10 md:gap-20"
 					:class="i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'"
 				>
-					<div class="flex flex-1 flex-col items-start gap-5">
+					<div class="flex flex-1 flex-col items-start justify-center gap-5 md:max-w-md">
 						<component :is="service.icon" class="text-brand-primary h-9 w-9" :stroke-width="1.2" />
 						<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">
 							{{ service.subtitle }}
@@ -179,12 +179,15 @@ export default {
 							{{ service.hours }}
 						</p>
 					</div>
-					<div class="flex flex-1 items-center justify-center">
+					<div
+						class="flex flex-1 items-center justify-center"
+						:class="i % 2 === 0 ? 'md:justify-end' : 'md:justify-start'"
+					>
 						<img
 							v-if="service.image"
 							:src="service.image"
 							:alt="service.title"
-							class="aspect-4/5 w-full max-w-md object-cover"
+							class="aspect-4/5 w-full max-w-sm object-cover md:max-w-md"
 						/>
 					</div>
 				</div>
