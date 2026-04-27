@@ -5,12 +5,14 @@ import { useAuthentificationStore } from '@/stores/authentificationStore'
 import CreateAcountView from '@/views/profile/CreateAcountView.vue'
 import ProfileView from '@/views/profile/ProfileView.vue'
 import LandingView from '@/views/showcase/LandingView.vue'
+import LandingLayout from '@/layouts/LandingLayout.vue'
 import RoomsView from '@/views/showcase/RoomsView.vue'
 import ServicesView from '@/views/showcase/ServicesView.vue'
 import NewsletterView from '@/views/showcase/NewsletterView.vue'
 import ConnexionView from '../views/profile/ConnexionView.vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import BookingLayout from '@/layouts/BookingLayout.vue'
+import AdminLayout from '@/layouts/AdminLayout.vue'
 import BookingSelectView from '@/views/booking/BookingSelectView.vue'
 import BookingRoomsView from '@/views/booking/BookingRoomsView.vue'
 import BookingOptionView from '@/views/booking/BookingOptionView.vue'
@@ -24,6 +26,8 @@ import ServiceOptionAdminView from '@/views/dashboard/ServiceOptionAdminView.vue
 import BookingListAdminView from '@/views/dashboard/BookingListAdminView.vue'
 import BookingUpdateAdminView from '@/views/dashboard/BookingUpdateAdminView.vue'
 import ProfileNotAllowed from '@/views/profile/ProfileNotAllowed.vue'
+import LandingAdminView from '@/views/dashboard/LandingAdminView.vue'
+import NewsAdminView from '@/views/dashboard/NewsAdminView.vue'
 
 declare module 'vue-router' {
 	interface RouteMeta {
@@ -43,13 +47,19 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/',
-			component: DefaultLayout,
+			component: LandingLayout,
 			children: [
 				{
 					path: '',
 					name: 'home',
 					component: LandingView,
 				},
+			],
+		},
+		{
+			path: '/',
+			component: DefaultLayout,
+			children: [
 				{
 					path: 'chambres',
 					name: 'rooms',
@@ -126,47 +136,56 @@ const router = createRouter({
 			],
 		},
 		{
-			path: '/admin/resume',
-			name: 'dashboard',
-			component: DashboardView,
+			path: '/admin',
+			component: AdminLayout,
 			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/user',
-			name: 'adminUser',
-			component: UserAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/rooms',
-			name: 'adminRooms',
-			component: RoomsAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/rooms/option',
-			name: 'adminRoomsOption',
-			component: OptionRoomsAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/services',
-			name: 'adminService',
-			component: ServiceOptionAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		{
-			path: '/admin/reservation',
-			name: 'adminreservation',
-			component: BookingListAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
-		},
-		//TODO a modifier
-		{
-			path: '/admin/reservation/:BookingId?',
-			name: 'adminreservation',
-			component: BookingUpdateAdminView,
-			meta: { requiresAuth: true, requiresAdmin: true },
+			children: [
+				{
+					path: 'resume',
+					name: 'dashboard',
+					component: DashboardView,
+				},
+				{
+					path: 'user',
+					name: 'adminUser',
+					component: UserAdminView,
+				},
+				{
+					path: 'rooms',
+					name: 'adminRooms',
+					component: RoomsAdminView,
+				},
+				{
+					path: 'rooms/option',
+					name: 'adminRoomsOption',
+					component: OptionRoomsAdminView,
+				},
+				{
+					path: 'services',
+					name: 'adminService',
+					component: ServiceOptionAdminView,
+				},
+				{
+					path: 'reservation',
+					name: 'adminreservation',
+					component: BookingListAdminView,
+				},
+				{
+					path: 'reservation/:BookingId?',
+					name: 'adminreservationUpdate',
+					component: BookingUpdateAdminView,
+				},
+				{
+					path: 'landing',
+					name: 'adminLanding',
+					component: LandingAdminView,
+				},
+				{
+					path: 'news',
+					name: 'adminNews',
+					component: NewsAdminView,
+				},
+			],
 		},
 	],
 })
@@ -175,7 +194,7 @@ router.beforeEach((to) => {
 	if (to.meta.requiresAuth || to.meta.requiresAdmin || to.meta.requiresClient) {
 		const store = useAuthentificationStore()
 		if (!store.isAuthenticate) {
-			return { name: 'home' }
+			return { name: 'connexion', query: { redirect: to.fullPath } }
 		}
 		if (to.meta.requiresAdmin && !ADMIN_ROLES.includes(store.user.role)) {
 			return { name: 'erreurProfile' }

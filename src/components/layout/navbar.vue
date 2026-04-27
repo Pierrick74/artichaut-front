@@ -58,6 +58,15 @@ export default {
 			]
 		},
 	},
+	methods: {
+		goToBooking() {
+			if (this.authStore.isAuthenticate) {
+				this.$router.push('/booking/selection-date')
+			} else {
+				this.$router.push({ path: '/connexion', query: { redirect: '/booking/selection-date' } })
+			}
+		},
+	},
 }
 </script>
 
@@ -83,12 +92,13 @@ export default {
 						</router-link>
 					</DropdownMenuItem>
 					<DropdownMenuSeparator />
-					<DropdownMenuItem as-child>
-						<router-link to="/booking/selection-date" class="w-full">
-							<Button class="bg-brand-primary hover:bg-brand-hover w-full text-white">
-								Réserver
-							</Button>
-						</router-link>
+					<DropdownMenuItem>
+						<Button
+							class="bg-brand-primary hover:bg-brand-hover w-full text-white"
+							@click="goToBooking"
+						>
+							Réserver
+						</Button>
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
@@ -103,14 +113,14 @@ export default {
 						alt="Logo Hotel Artichaut"
 						class="hidden h-10 w-10 rounded-full object-cover md:block"
 					/>
-					<p class="ml-5 md:m-0">Hotel Artichaud</p>
+					<p class="ml-5 md:m-0">Hotel Artichaut</p>
 				</div>
 			</router-link>
 
 			<div class="hidden w-40 justify-end lg:flex">
-				<router-link to="/booking/selection-date">
-					<Button class="bg-brand-primary hover:bg-brand-hover text-white"> Réserver </Button>
-				</router-link>
+				<Button class="bg-brand-primary hover:bg-brand-hover text-white" @click="goToBooking">
+					Réserver
+				</Button>
 			</div>
 
 			<div class="w-6 lg:hidden" />

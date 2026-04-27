@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button'
 import { MailIcon, EyeIcon, EyeOffIcon } from 'lucide-vue-next'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
-import router from '@/router'
 
 export default {
 	components: {
@@ -20,9 +19,7 @@ export default {
 	},
 	setup() {
 		const store = useAuthentificationStore()
-		return {
-			store,
-		}
+		return { store }
 	},
 	data() {
 		return {
@@ -73,11 +70,13 @@ export default {
 			}
 			try {
 				await this.store.create(this.name, this.surname, this.email, this.password)
-				const role = this.store.user.role
-				if (role == 'CLIENT') {
-					router.push('/profil')
+				const redirect = this.$route.query.redirect as string | undefined
+				if (redirect) {
+					this.$router.push(redirect)
+				} else if (this.store.user.role === 'CLIENT') {
+					this.$router.push('/profil')
 				} else {
-					router.push('/admin/resume')
+					this.$router.push('/admin/resume')
 				}
 			} catch (error: any) {
 				this.errorMessage =
@@ -106,8 +105,10 @@ export default {
 
 		<div class="flex flex-col gap-3 md:flex-row">
 			<p class="text-brand-secondary text-sm">Vous êtes déjà membre ?</p>
-			<a href="/connexion" class="text-brand-primary hover:text-brand-hover font-semibold underline"
-				>Se connecter</a
+			<router-link
+				:to="{ path: '/connexion', query: $route.query.redirect ? { redirect: $route.query.redirect } : {} }"
+				class="text-brand-primary hover:text-brand-hover font-semibold underline"
+				>Se connecter</router-link
 			>
 		</div>
 
