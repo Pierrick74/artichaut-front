@@ -49,6 +49,9 @@ export default {
 		}
 	},
 	computed: {
+		isAdmin() {
+			return ['ADMIN', 'SUPER_ADMIN'].includes(this.authStore.user.role)
+		},
 		links() {
 			return [
 				...this.baseLinks,
@@ -92,6 +95,15 @@ export default {
 						</router-link>
 					</DropdownMenuItem>
 					<DropdownMenuSeparator />
+					<DropdownMenuItem v-if="isAdmin" as-child>
+						<router-link
+							to="/dashboard"
+							class="text-brand-primary w-full text-sm font-semibold tracking-wider uppercase"
+						>
+							Dashboard
+						</router-link>
+					</DropdownMenuItem>
+					<DropdownMenuSeparator v-if="isAdmin" />
 					<DropdownMenuItem>
 						<Button
 							class="bg-brand-primary hover:bg-brand-hover w-full text-white"
@@ -138,6 +150,17 @@ export default {
 								class="text-brand-primary text-sm tracking-wider uppercase"
 							>
 								{{ link.name }}
+							</router-link>
+						</NavigationMenuLink>
+					</NavigationMenuItem>
+					<NavigationMenuItem v-if="isAdmin">
+						<NavigationMenuLink as-child>
+							<router-link
+								to="/admin/resume"
+								:class="navigationMenuTriggerStyle()"
+								class="text-brand-primary text-sm font-semibold tracking-wider uppercase"
+							>
+								Dashboard
 							</router-link>
 						</NavigationMenuLink>
 					</NavigationMenuItem>
