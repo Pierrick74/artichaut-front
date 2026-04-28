@@ -18,6 +18,13 @@ import {
 } from '@/components/ui/navigation-menu'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 
+const BASE_LINKS = [
+	{ name: 'Accueil', to: '/' },
+	{ name: 'Hôtel', to: '/services' },
+	{ name: 'Nos Chambres', to: '/chambres' },
+	{ name: 'Newsletter', to: '/actualités' },
+]
+
 export default {
 	components: {
 		Menu,
@@ -34,28 +41,21 @@ export default {
 	},
 	setup() {
 		const authStore = useAuthentificationStore()
-		return { authStore }
-	},
-	data() {
-		return {
-			navigationMenuTriggerStyle,
-			baseLinks: [
-				{ name: 'Accueil', to: '/' },
-				{ name: 'Hôtel', to: '/services' },
-				{ name: 'Nos Chambres', to: '/chambres' },
-				{ name: 'Newsletter', to: '/actualités' },
-			],
-			logoArtichaut,
-		}
+		return { authStore, logoArtichaut, navigationMenuTriggerStyle }
 	},
 	computed: {
+		isAdmin(): boolean {
+			const role = this.authStore.user.role
+			return role === 'ADMIN' || role === 'SUPER_ADMIN'
+		},
 		links() {
-			return [
-				...this.baseLinks,
-				this.authStore.isAuthenticate
-					? { name: 'Mon Profil', to: '/profil' }
-					: { name: 'Se Connecter', to: '/connexion' },
-			]
+			const profileLink = this.authStore.isAuthenticate
+				? { name: 'Mon Profil', to: '/profil' }
+				: { name: 'Se Connecter', to: '/connexion' }
+
+			const adminLinks = this.isAdmin ? [{ name: 'Dashboard', to: '/admin/resume' }] : []
+
+			return [...BASE_LINKS, profileLink, ...adminLinks]
 		},
 	},
 	methods: {
