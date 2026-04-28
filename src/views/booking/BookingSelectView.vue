@@ -6,7 +6,7 @@ import router from '@/router'
 import ClientCounter from '@/components/ClientCounter.vue'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
-import { bookingInfoStore } from '@/stores/bookingInfoStore'
+import { useCartStore } from '@/stores/cartStore'
 import type { DateRange } from 'reka-ui'
 import { getLocalTimeZone } from '@internationalized/date'
 
@@ -17,6 +17,10 @@ export default {
 		ClientCounter,
 		Label,
 		Input,
+	},
+	setup() {
+		const cartStore = useCartStore()
+		return { cartStore }
 	},
 	data() {
 		return {
@@ -30,24 +34,19 @@ export default {
 	methods: {
 		handleRechercher() {
 			this.hasTriedSubmit = true
-			const store = bookingInfoStore()
 
 			if (!this.date || !this.date.start || !this.date.end) {
-				alert('Veuillez sélectionner une période avant de continuer')
 				return
 			}
 
-			const dateDebut = this.date?.start ? this.date.start.toDate(getLocalTimeZone()) : null
-			const dateFin = this.date?.end ? this.date.end.toDate(getLocalTimeZone()) : null
+			const dateDebut = this.date.start.toDate(getLocalTimeZone())
+			const dateFin = this.date.end.toDate(getLocalTimeZone())
 
-			store.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
-			store.setDates(dateDebut, dateFin)
-
-			console.log('STORE bookingInfo:', {
-				dateDebut: store.dateDebut,
-				dateFin: store.dateFin,
-				nombrePersonnes: store.nombrePersonnes,
-			})
+			this.cartStore.setDates(
+				dateDebut.toISOString().split('T')[0],
+				dateFin.toISOString().split('T')[0],
+			)
+			this.cartStore.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
 
 			router.push({ name: 'selection-chambre' })
 		},
