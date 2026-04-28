@@ -62,7 +62,7 @@ export default {
 <template>
 	<div class="bg-brand-fond flex min-h-screen">
 		<!-- Sidebar -->
-		<aside class="bg-brand-secondary flex w-64 flex-col">
+		<aside class="bg-brand-secondary sticky top-0 flex h-screen w-64 flex-col">
 			<!-- Logo -->
 			<router-link
 				:to="{ name: 'home' }"
@@ -98,7 +98,7 @@ export default {
 			<!-- Déconnexion -->
 			<div class="p-3 pb-6">
 				<button
-					class="text-brand-primary/70 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-150"
+					class="text-brand-primary/70 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-150 hover:bg-white/20"
 					@click="handleLogout"
 				>
 					<LogOut class="h-5 w-5 shrink-0" />
