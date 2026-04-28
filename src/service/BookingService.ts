@@ -39,6 +39,7 @@ export interface BookingOptionResponse {
 export interface CreateBookingResponse {
 	id: number
 	clientId: number
+	clientName: string
 	roomId: number
 	beginDate: string
 	endDate: string
