@@ -85,7 +85,7 @@ export default {
 					:to="{ name: item.route }"
 					class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-150"
 					:class="
-						currentRoute === item.route
+						currentRoute?.startsWith(item.route)
 							? 'text-brand-primary bg-white/20 font-semibold'
 							: 'text-brand-primary'
 					"
