@@ -53,4 +53,7 @@ export const BookingService = {
 	async createBooking(data: CreateBookingRequest) {
 		return await apiClient.post<CreateBookingResponse>('/bookings/full', data)
 	},
+	async getByDate(date: string) {
+		return await apiClient.get<CreateBookingResponse[]>('/bookings/by-date', { params: { date } })
+	},
 }
