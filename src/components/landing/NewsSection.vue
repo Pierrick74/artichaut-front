@@ -40,7 +40,7 @@ export default {
 
 			<div class="grid gap-6 md:grid-cols-2 md:grid-rows-2">
 				<article v-if="news[0]" class="group relative row-span-2 overflow-hidden bg-neutral-200">
-					<div class="aspect-3/4 w-full overflow-hidden">
+					<div class="absolute inset-0">
 						<img
 							v-if="news[0].imageUrl"
 							:src="$imageUrl(news[0].imageUrl)"
@@ -51,11 +51,11 @@ export default {
 						/>
 					</div>
 					<div
-						class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/30 to-transparent p-8 text-white"
+						class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/60 to-transparent px-8 pt-24 pb-8 text-white"
 					>
 						<div class="translate-y-4 transition duration-500 group-hover:translate-y-0">
-							<h3 class="font-serif text-3xl font-light">{{ news[0].title }}</h3>
-							<p class="mt-2 max-w-md text-sm opacity-90">{{ news[0].description }}</p>
+							<h3 class="font-serif text-3xl font-light drop-shadow-md">{{ news[0].title }}</h3>
+							<p class="mt-2 max-w-md text-sm text-white/85 drop-shadow">{{ news[0].description }}</p>
 						</div>
 					</div>
 				</article>
@@ -76,12 +76,12 @@ export default {
 						/>
 					</div>
 					<div
-						class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/20 to-transparent p-6 text-white"
+						class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/90 to-transparent px-6 pt-16 pb-6 text-white"
 					>
 						<div class="flex items-end justify-between gap-4">
 							<div class="translate-y-3 transition duration-500 group-hover:translate-y-0">
-								<h3 class="font-serif text-2xl font-light">{{ n.title }}</h3>
-								<p class="mt-1 text-sm opacity-90">{{ n.description }}</p>
+								<h3 class="font-serif text-2xl font-light drop-shadow-md">{{ n.title }}</h3>
+								<p class="mt-1 text-sm text-white/85 drop-shadow">{{ n.description }}</p>
 							</div>
 							<ArrowUpRight
 								class="shrink-0 opacity-70 transition group-hover:opacity-100"
