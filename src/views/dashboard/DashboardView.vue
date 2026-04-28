@@ -3,9 +3,10 @@ import { useAuthentificationStore } from '@/stores/authentificationStore'
 import { useDashboardStore } from '@/stores/dashboardStore'
 import { useBookingsByDateStore } from '@/stores/bookingsByDateStore'
 import StatCard from '@/components/dashboard/StatCard.vue'
+import BookingCard from '@/components/dashboard/BookingCard.vue'
 
 export default {
-	components: { StatCard },
+	components: { StatCard, BookingCard },
 	setup() {
 		return {
 			store: useAuthentificationStore(),
@@ -78,32 +79,8 @@ export default {
 			>
 				<p class="text-sm text-neutral-400 italic">Aucune arrivée prévue aujourd'hui.</p>
 			</div>
-			<div v-else class="flex flex-col gap-2">
-				<div
-					v-for="booking in todayArrivals"
-					:key="booking.id"
-					class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm"
-				>
-					<div class="flex items-center justify-between">
-						<div class="flex flex-col gap-1">
-							<span class="text-sm font-medium text-neutral-700"
-								>Réservation #{{ booking.id }}</span
-							>
-							<span class="text-xs text-neutral-500"
-								>Chambre {{ booking.roomId }} — {{ booking.personCount }} pers.</span
-							>
-							<span class="text-xs text-neutral-500"
-								>{{ booking.beginDate }} → {{ booking.endDate }}</span
-							>
-						</div>
-						<div class="flex flex-col items-end gap-1">
-							<span class="text-sm font-semibold text-neutral-700"
-								>{{ booking.bookingPrice }} €</span
-							>
-							<span class="text-xs text-neutral-400">{{ booking.paymentStatus }}</span>
-						</div>
-					</div>
-				</div>
+			<div v-else class="flex w-full flex-wrap gap-4">
+				<BookingCard v-for="booking in todayArrivals" :key="booking.id" :booking="booking" />
 			</div>
 		</section>
 	</div>
