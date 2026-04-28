@@ -19,7 +19,7 @@ export default {
 </script>
 
 <template>
-	<div class="flex- w-full max-w-sm rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+	<div class="w-full rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
 		<div class="flex items-center justify-between">
 			<div class="flex flex-col gap-1">
 				<span class="text-sm font-medium text-neutral-700"

@@ -80,7 +80,14 @@ export default {
 				<p class="text-sm text-neutral-400 italic">Aucune arrivée prévue aujourd'hui.</p>
 			</div>
 			<div v-else class="flex w-full flex-wrap gap-4">
-				<BookingCard v-for="booking in todayArrivals" :key="booking.id" :booking="booking" />
+				<router-link
+					v-for="booking in todayArrivals"
+					:key="booking.id"
+					:to="{ name: 'adminreservationUpdate', params: { BookingId: booking.id } }"
+					class="w-full max-w-sm"
+				>
+					<BookingCard :booking="booking" />
+				</router-link>
 			</div>
 		</section>
 	</div>
