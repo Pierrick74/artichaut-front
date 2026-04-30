@@ -22,7 +22,7 @@ export default {
 </script>
 
 <template>
-	<section class="min-h-[80vh] w-full px-6 py-20">
+	<section class="min-h-[70vh] w-full px-6 py-20">
 		<div class="mx-auto flex max-w-6xl flex-col gap-16">
 			<div class="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
 				<div class="flex flex-col gap-3">

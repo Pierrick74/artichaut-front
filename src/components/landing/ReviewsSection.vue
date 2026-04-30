@@ -40,7 +40,7 @@ export default {
 </script>
 
 <template>
-	<section v-if="active" class="bg-brand-neutral/40 h-[80vh] w-full px-6">
+	<section v-if="active" class="bg-brand-neutral/40 h-[70vh] w-full px-6">
 		<div class="mx-auto flex max-w-4xl flex-col items-center gap-12 text-center">
 			<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">{{ kicker }}</span>
 

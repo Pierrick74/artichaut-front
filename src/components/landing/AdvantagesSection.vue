@@ -34,7 +34,7 @@ export default {
 </script>
 
 <template>
-	<section class="flex h-[80vh] w-full items-center justify-center px-6">
+	<section class="flex h-[70vh] w-full items-center justify-center px-6">
 		<div class="mx-auto flex max-w-6xl flex-col items-center gap-16">
 			<div class="flex flex-col items-center gap-4 text-center">
 				<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">{{ kicker }}</span>
