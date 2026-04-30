@@ -28,6 +28,7 @@ import BookingUpdateAdminView from '@/views/dashboard/BookingUpdateAdminView.vue
 import ProfileNotAllowed from '@/views/profile/ProfileNotAllowed.vue'
 import LandingAdminView from '@/views/dashboard/LandingAdminView.vue'
 import NewsAdminView from '@/views/dashboard/NewsAdminView.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 
 declare module 'vue-router' {
 	interface RouteMeta {
@@ -200,6 +201,12 @@ const router = createRouter({
 					component: NewsAdminView,
 				},
 			],
+		},
+		{
+			path: '/:pathMatch(.*)*',
+			name: 'notFound',
+			component: NotFoundView,
+			meta: { title: "Page introuvable — L'Artichaut" },
 		},
 	],
 })
