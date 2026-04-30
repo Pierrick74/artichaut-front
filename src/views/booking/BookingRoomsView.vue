@@ -36,9 +36,11 @@ export default {
 </script>
 
 <template>
-	<div class="flex justify-center">
+	<div class="flex max-w-5xl justify-center">
 		<div class="flex w-full flex-col gap-6" data-testid="room-list">
-			<h1 class="text-brand-primary text-3xl font-semibold tracking-tight">Sélectionner votre chambre</h1>
+			<h1 class="text-brand-primary text-3xl font-semibold tracking-tight">
+				Sélectionner votre chambre
+			</h1>
 			<RoomCard
 				v-for="availability in sortedAvailabilities"
 				:key="availability.roomType.idType"
