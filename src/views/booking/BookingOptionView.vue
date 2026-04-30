@@ -49,7 +49,11 @@ export default {
 					/>
 				</div>
 				<span class="sticky top-5 self-start">
-					<BookingSummaryCard :is-validate="true" class="border-brand-secondary border" />
+					<BookingSummaryCard
+						:is-validate="true"
+						:is-light="true"
+						class="border-brand-secondary border"
+					/>
 				</span>
 			</div>
 			<div class="flex w-full justify-center">

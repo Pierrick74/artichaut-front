@@ -11,6 +11,10 @@ export default {
 			type: Boolean,
 			default: false,
 		},
+		isLight: {
+			type: Boolean,
+			default: false,
+		},
 		class: {
 			type: String,
 			default: '',
@@ -42,14 +46,16 @@ export default {
 	<div :class="cn('min-w-md space-y-6 rounded-xl bg-white p-6', $props.class)">
 		<div class="flex items-center gap-3">
 			<Briefcase class="h-7 w-7" />
-			<h1 class="text-3xl font-bold">{{ isValidate ? 'Séjour validé' : 'Votre séjour' }}</h1>
+			<h1 class="text-3xl font-bold">
+				{{ isLight ? 'Séjour' : isValidate ? 'Séjour validé' : 'Votre séjour' }}
+			</h1>
 		</div>
 
 		<p class="text-base text-gray-700">
 			Durée total: {{ nombreDeNuits }} nuit{{ nombreDeNuits > 1 ? 's' : '' }}
 		</p>
 
-		<div class="flex items-start justify-between gap-4">
+		<div v-if="!isLight" class="flex items-start justify-between gap-4">
 			<div>
 				<p class="text-xl font-bold">{{ $formatDate(store.beginDate) }}</p>
 				<p class="text-sm text-gray-600">Date d'arrivée 16:00</p>
