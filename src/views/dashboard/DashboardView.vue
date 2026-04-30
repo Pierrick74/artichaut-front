@@ -46,7 +46,7 @@ export default {
 		},
 	},
 	async mounted() {
-		const today = new Date().toISOString().split('T')[0]
+		const today = new Date().toISOString().split('T')[0]!
 		await Promise.all([this.dashboardStore.fetch(), this.bookingsByDateStore.fetchByDate(today)])
 	},
 }
