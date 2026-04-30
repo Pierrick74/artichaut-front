@@ -22,7 +22,7 @@ export default {
 				<img
 					:src="logo"
 					alt="logo"
-					class="aspect-auto h-35 w-35 object-cover"
+					class="aspect-auto h-35 w-35 object-cover opacity-15"
 					:style="{ transform: `rotate(-30deg)` }"
 				/>
 			</span>
@@ -35,11 +35,11 @@ export default {
 				</span>
 				<span class="flex gap-2">
 					<Phone :size="18" />
-					<p class="text-brand-primary">+33 (0)4 50 57 12 14</p>
+					<a class="text-brand-primary" href="tel:+33450571214">+33 (0)4 50 57 12 14</a>
 				</span>
 				<span class="flex gap-2">
 					<AtSign :size="18" />
-					<p class="text-brand-primary">hotel@artichaut.com</p>
+					<a class="text-brand-primary" href="mailto:hotel@artichaut.com">hotel@artichaut.com</a>
 				</span>
 			</div>
 			<div class="flex flex-col gap-4">
