@@ -1,5 +1,4 @@
 <script lang="ts">
-import { Users, Expand, BedSingle, ChevronDown } from 'lucide-vue-next'
 import type { PropType } from 'vue'
 import type { OptionType, RoomOption } from '@/stores/roomsTypeStore'
 import Button from '@/components/ui/button/Button.vue'
@@ -12,13 +11,8 @@ import {
 } from '@/components/ui/number-field'
 import { useCartStore } from '@/stores/cartStore'
 
-//TODO mettre une description
 export default {
 	components: {
-		Users,
-		Expand,
-		BedSingle,
-		ChevronDown,
 		Button,
 		NumberField,
 		NumberFieldContent,
@@ -38,7 +32,6 @@ export default {
 	},
 	data() {
 		return {
-			isDetailsOpen: false,
 			isSelected: false,
 			quantity: 0,
 		}
@@ -46,6 +39,9 @@ export default {
 	computed: {
 		isPerPerson(): boolean {
 			return this.optionType.priceMode === 'PER_PERSON_PER_NIGHT'
+		},
+		showNumberField(): boolean {
+			return this.isPerPerson && this.infoStore.nombrePersonnes > 1
 		},
 		priceDescription(): string {
 			switch (this.optionType.priceMode) {
@@ -61,25 +57,20 @@ export default {
 		},
 	},
 	methods: {
-		toggleSelect() {
-			this.isSelected = !this.isSelected
-			if (this.isSelected) {
-				if (this.quantity === 0) this.quantity = 1
-				this.$emit('select', { ...this.optionType, quantity: this.quantity })
+		setQuantity(val: number) {
+			this.quantity = val
+			this.isSelected = val > 0
+			if (val > 0) {
+				this.$emit('select', { ...this.optionType, quantity: val })
 			} else {
-				this.quantity = 0
 				this.$emit('unselect', this.optionType)
 			}
 		},
+		toggleSelect() {
+			this.setQuantity(this.isSelected ? 0 : this.quantity || 1)
+		},
 		onQuantityChange(val: number) {
-			this.quantity = val
-			if (val > 0) {
-				this.isSelected = true
-				this.$emit('select', { ...this.optionType, quantity: val })
-			} else {
-				this.isSelected = false
-				this.$emit('unselect', this.optionType)
-			}
+			this.setQuantity(val)
 		},
 	},
 }
@@ -116,28 +107,24 @@ export default {
 						>
 					</div>
 				</div>
-				<template v-if="isPerPerson">
-					<div>
-						<div class="mx-auto max-w-40">
-							<NumberField
-								:min="0"
-								:max="infoStore.nombrePersonnes"
-								:model-value="quantity"
-								@update:model-value="onQuantityChange"
-							>
-								<NumberFieldContent>
-									<NumberFieldDecrement
-										class="bg-brand-secondary hover:bg-brand-primary rounded-lg hover:text-white"
-									/>
-									<NumberFieldInput class="border-0 shadow-none focus-visible:ring-0" />
-									<NumberFieldIncrement
-										class="bg-brand-secondary hover:bg-brand-primary rounded-lg hover:text-white"
-									/>
-								</NumberFieldContent>
-							</NumberField>
-						</div>
-					</div>
-				</template>
+				<div v-if="showNumberField" class="mx-auto max-w-40">
+					<NumberField
+						:min="0"
+						:max="infoStore.nombrePersonnes"
+						:model-value="quantity"
+						@update:model-value="onQuantityChange"
+					>
+						<NumberFieldContent>
+							<NumberFieldDecrement
+								class="bg-brand-secondary hover:bg-brand-primary rounded-lg hover:text-white"
+							/>
+							<NumberFieldInput class="border-0 shadow-none focus-visible:ring-0" />
+							<NumberFieldIncrement
+								class="bg-brand-secondary hover:bg-brand-primary rounded-lg hover:text-white"
+							/>
+						</NumberFieldContent>
+					</NumberField>
+				</div>
 				<Button
 					v-else
 					:class="[
