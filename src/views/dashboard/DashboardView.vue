@@ -1,14 +1,17 @@
 <script lang="ts">
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import { useDashboardStore } from '@/stores/dashboardStore'
+import { useBookingsByDateStore } from '@/stores/bookingsByDateStore'
 import StatCard from '@/components/dashboard/StatCard.vue'
+import BookingCard from '@/components/dashboard/BookingCard.vue'
 
 export default {
-	components: { StatCard },
+	components: { StatCard, BookingCard },
 	setup() {
 		return {
 			store: useAuthentificationStore(),
 			dashboardStore: useDashboardStore(),
+			bookingsByDateStore: useBookingsByDateStore(),
 		}
 	},
 	computed: {
@@ -35,9 +38,16 @@ export default {
 				{ label: 'Total chambres', value: String(d.totalRooms) },
 			]
 		},
+		todayArrivals() {
+			return this.bookingsByDateStore.bookings
+		},
+		arrivalsLoading() {
+			return this.bookingsByDateStore.loading
+		},
 	},
 	async mounted() {
-		await this.dashboardStore.fetch()
+		const today = new Date().toISOString().split('T')[0]
+		await Promise.all([this.dashboardStore.fetch(), this.bookingsByDateStore.fetchByDate(today)])
 	},
 }
 </script>
@@ -57,8 +67,27 @@ export default {
 		<!-- Arrivées du jour -->
 		<section class="flex flex-col gap-3">
 			<h2 class="text-base font-semibold text-neutral-700">Arrivées du jour</h2>
-			<div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+			<div
+				v-if="arrivalsLoading"
+				class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm"
+			>
+				<p class="text-sm text-neutral-400 italic">Chargement…</p>
+			</div>
+			<div
+				v-else-if="todayArrivals.length === 0"
+				class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm"
+			>
 				<p class="text-sm text-neutral-400 italic">Aucune arrivée prévue aujourd'hui.</p>
+			</div>
+			<div v-else class="flex w-full flex-wrap gap-4">
+				<router-link
+					v-for="booking in todayArrivals"
+					:key="booking.id"
+					:to="{ name: 'adminreservationUpdate', params: { BookingId: booking.id } }"
+					class="w-full max-w-sm"
+				>
+					<BookingCard :booking="booking" />
+				</router-link>
 			</div>
 		</section>
 	</div>

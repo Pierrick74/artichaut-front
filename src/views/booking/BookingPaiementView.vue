@@ -18,6 +18,7 @@ export default {
 			isLoading: false,
 			showCheckout: false,
 			checkout: null as StripeEmbeddedCheckout | null,
+			errorMessage: '' as string,
 		}
 	},
 	setup() {
@@ -80,8 +81,15 @@ export default {
 				this.$nextTick(() => {
 					this.checkout?.mount('#checkout')
 				})
-			} catch (error) {
-				console.error('Erreur lors de la création de la session de paiement', error)
+			} catch (error: any) {
+				const backendError = error?.response?.data?.error as string | undefined
+				if (backendError === 'réservation déjà présente pour ce client') {
+					this.errorMessage =
+						'Une réservation existe déjà pour ce client. Veuillez contacter notre équipe si vous souhaitez modifier votre réservation.'
+				} else {
+					this.errorMessage =
+						backendError ?? 'Une erreur est survenue lors du paiement. Veuillez réessayer.'
+				}
 			} finally {
 				this.isLoading = false
 			}
@@ -100,7 +108,21 @@ export default {
 				<BookingSummaryCard />
 			</div>
 
+			<template v-if="errorMessage">
+				<div
+					class="w-full max-w-md rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700"
+				>
+					{{ errorMessage }}
+				</div>
+				<Button
+					class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full max-w-md rounded-md py-3 font-semibold uppercase hover:text-white"
+					@click="$router.push({ name: 'selection-date' })"
+					>Recommencer une réservation</Button
+				>
+			</template>
+
 			<Button
+				v-else
 				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full max-w-md rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
 				:disabled="isLoading"
 				@click="handlePay"

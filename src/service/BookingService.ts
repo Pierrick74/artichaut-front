@@ -39,6 +39,7 @@ export interface BookingOptionResponse {
 export interface CreateBookingResponse {
 	id: number
 	clientId: number
+	clientName: string
 	roomId: number
 	beginDate: string
 	endDate: string
@@ -52,5 +53,8 @@ export interface CreateBookingResponse {
 export const BookingService = {
 	async createBooking(data: CreateBookingRequest) {
 		return await apiClient.post<CreateBookingResponse>('/bookings/full', data)
+	},
+	async getByDate(date: string) {
+		return await apiClient.get<CreateBookingResponse[]>('/bookings/by-date', { params: { date } })
 	},
 }
