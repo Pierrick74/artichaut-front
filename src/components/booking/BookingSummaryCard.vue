@@ -2,6 +2,7 @@
 import { useCartStore } from '@/stores/cartStore'
 import { Briefcase, ArrowRight, Users } from 'lucide-vue-next'
 import router from '@/router'
+import { cn } from '@/lib/utils'
 
 export default {
 	components: { Briefcase, ArrowRight, Users },
@@ -9,6 +10,10 @@ export default {
 		isValidate: {
 			type: Boolean,
 			default: false,
+		},
+		class: {
+			type: String,
+			default: '',
 		},
 	},
 	setup() {
@@ -21,6 +26,7 @@ export default {
 		},
 	},
 	methods: {
+		cn,
 		removeRoom() {
 			router.push({ name: 'selection-date' })
 			return
@@ -33,7 +39,7 @@ export default {
 }
 </script>
 <template>
-	<div class="space-y-6 rounded-xl bg-white p-6">
+	<div :class="cn('min-w-md space-y-6 rounded-xl bg-white p-6', $props.class)">
 		<div class="flex items-center gap-3">
 			<Briefcase class="h-7 w-7" />
 			<h1 class="text-3xl font-bold">{{ isValidate ? 'Séjour validé' : 'Votre séjour' }}</h1>
@@ -60,11 +66,15 @@ export default {
 			<div v-if="store.selectedRoomType">
 				<div class="flex items-center justify-between">
 					<p class="font-semibold">1 x Chambre {{ store.selectedRoomType.roomType.typeName }}</p>
-					<p class="font-semibold">{{ store.selectedRoomType.roomType.priceRoom * nombreDeNuits }}€</p>
+					<p class="font-semibold">
+						{{ store.selectedRoomType.roomType.priceRoom * nombreDeNuits }}€
+					</p>
 				</div>
 				<div class="mt-1 flex items-center gap-1 text-gray-700">
 					<Users class="h-4 w-4" />
-					<span class="text-sm">{{ store.nombrePersonnes }} personne{{ store.nombrePersonnes > 1 ? 's' : '' }}</span>
+					<span class="text-sm"
+						>{{ store.nombrePersonnes }} personne{{ store.nombrePersonnes > 1 ? 's' : '' }}</span
+					>
 				</div>
 				<button
 					v-if="!isValidate"
@@ -81,9 +91,7 @@ export default {
 			<div v-for="option in store.selectedOptions" :key="option.id" class="space-y-1">
 				<div class="flex items-center justify-between">
 					<p class="font-semibold">{{ option.quantity }} x {{ option.nameOption }}</p>
-					<p class="font-semibold">
-						{{ $calculateOptionTotal(option, nombreDeNuits) }}€
-					</p>
+					<p class="font-semibold">{{ $calculateOptionTotal(option, nombreDeNuits) }}€</p>
 				</div>
 				<button
 					v-if="!isValidate"
