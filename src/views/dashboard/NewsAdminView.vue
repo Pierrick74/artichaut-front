@@ -126,9 +126,9 @@ export default {
 
 		<section
 			v-if="showForm"
-			class="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
+			class="border-brand-light bg-brand-fond rounded-lg border p-6 shadow-sm"
 		>
-			<h2 class="mb-4 text-lg font-semibold text-neutral-800">
+			<h2 class="text-brand-primary mb-4 text-lg font-semibold">
 				{{ editingId !== null ? 'Modifier une actualité' : 'Nouvelle actualité' }}
 			</h2>
 			<div class="flex flex-col gap-4">
@@ -141,7 +141,7 @@ export default {
 					<textarea
 						v-model="form.newsText"
 						rows="4"
-						class="w-full rounded-md border border-neutral-300 p-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
+						class="border-brand-light focus:ring-brand-secondary w-full rounded-md border p-2 text-sm focus:ring-2 focus:outline-none"
 						placeholder="Contenu de l'actualité"
 					/>
 				</div>
@@ -151,7 +151,11 @@ export default {
 				</div>
 				<div class="flex flex-col gap-2">
 					<UiLabel>Date de publication</UiLabel>
-					<UiInput type="date" :model-value="form.publicationDate ?? ''" @update:model-value="form.publicationDate = ($event as string) || null" />
+					<UiInput
+						type="date"
+						:model-value="form.publicationDate ?? ''"
+						@update:model-value="form.publicationDate = ($event as string) || null"
+					/>
 				</div>
 				<div class="flex items-center gap-2">
 					<input id="isPublished" type="checkbox" v-model="form.isPublished" class="h-4 w-4" />
@@ -174,7 +178,7 @@ export default {
 			</div>
 		</section>
 
-		<div v-if="loading" class="text-center text-neutral-500">Chargement…</div>
+		<div v-if="loading" class="text-brand-secondary text-center">Chargement…</div>
 
 		<div v-else class="flex flex-col gap-4">
 			<AdminListItem
@@ -186,18 +190,29 @@ export default {
 				@delete="handleDelete(n.id)"
 			>
 				<div class="flex items-center gap-2">
-					<span class="font-semibold text-neutral-800">{{ n.newsTitle }}</span>
+					<span class="text-brand-primary font-semibold">{{ n.newsTitle }}</span>
 					<span
-						:class="n.isPublished ? 'bg-green-100 text-green-700' : 'bg-neutral-100 text-neutral-500'"
+						:class="
+							n.isPublished
+								? 'bg-green-100 text-green-700'
+								: 'bg-brand-neutral text-brand-secondary'
+						"
 						class="rounded-full px-2 py-0.5 text-xs font-medium"
 					>
 						{{ n.isPublished ? 'Publié' : 'Brouillon' }}
 					</span>
+					<span v-if="n.publicationDate" class="text-brand-secondary text-xs">{{
+						n.publicationDate
+					}}</span>
 				</div>
-				<p class="line-clamp-2 text-sm text-neutral-600">{{ n.newsText }}</p>
-				<span v-if="n.publicationDate" class="text-xs text-neutral-400">{{ n.publicationDate }}</span>
+				<p class="text-brand-primary line-clamp-2 text-sm">{{ n.newsText }}</p>
+				<span v-if="n.eventDate" class="text-brand-primary text-xs font-thin">{{
+					n.eventDate
+				}}</span>
 			</AdminListItem>
-			<p v-if="news.length === 0" class="text-center italic text-neutral-400">Aucune actualité.</p>
+			<p v-if="news.length === 0" class="text-brand-secondary text-center font-bold italic">
+				Aucune actualité.
+			</p>
 		</div>
 	</div>
 </template>
