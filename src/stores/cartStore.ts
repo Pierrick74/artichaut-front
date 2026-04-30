@@ -39,7 +39,8 @@ export const useCartStore = defineStore('cart', {
 			return this.selectedOptions.reduce((sum, opt) => sum + calculateOptionTotal(opt, nights), 0)
 		},
 		getTotalBeforePromo(): number {
-			return (this.selectedRoomType?.roomType.priceRoom ?? 0) + this.getTotalOption
+			const nights = calculateNights(this.beginDate, this.endDate)
+			return (this.selectedRoomType?.roomType.priceRoom ?? 0) * nights + this.getTotalOption
 		},
 		getDiscount(): number {
 			if (!this.promocode) return 0
