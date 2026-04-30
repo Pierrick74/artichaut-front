@@ -21,6 +21,7 @@ export interface LandingNewsItem {
 	title: string
 	description: string
 	imageUrl: string
+	eventDate: string
 }
 
 export interface LandingEditorialContent {
@@ -126,6 +127,7 @@ export const useLandingContentStore = defineStore('landingContent', {
 						title: n.newsTitle ?? '',
 						description: n.newsText ?? '',
 						imageUrl: n.imageUrl ?? '',
+						eventDate: n.eventDate ?? '',
 					}))
 				this.loaded = true
 			} catch (e) {
