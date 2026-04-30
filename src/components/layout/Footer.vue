@@ -26,8 +26,8 @@ export default {
 					:style="{ transform: `rotate(-30deg)` }"
 				/>
 			</span>
-			<div class="flex flex-col justify-start gap-3">
-				<p class="text-brand-primary text-xl uppercase">Hotel Artichaut</p>
+			<div class="flex flex-col justify-start gap-0">
+				<p class="text-brand-primary mb-2 text-xl uppercase">Hotel Artichaut</p>
 				<span>
 					<p class="text-brand-primary">Esplanade Augustin</p>
 					<p class="text-brand-primary">1 Rue Eugène Aussedat</p>
