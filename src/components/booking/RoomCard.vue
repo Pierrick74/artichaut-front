@@ -47,7 +47,7 @@ export default {
 </script>
 <template>
 	<div
-		class="border-brand-secondary bg-brand-fond mx-3 flex w-full flex-col gap-3 rounded-lg border md:w-md lg:w-full lg:flex-row"
+		class="border-brand-secondary bg-brand-fond flex w-full flex-col gap-3 rounded-lg border md:w-md lg:mx-3 lg:w-full lg:flex-row"
 		:class="{ 'opacity-50 grayscale': !active }"
 	>
 		<img
