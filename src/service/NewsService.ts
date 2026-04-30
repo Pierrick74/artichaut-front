@@ -4,6 +4,7 @@ export interface NewsDto {
 	id: number
 	newsTitle: string
 	newsText: string
+	eventDate: string
 	publicationDate: string | null
 	isPublished: boolean
 	imageUrl: string
@@ -12,6 +13,7 @@ export interface NewsDto {
 export interface NewsPayload {
 	newsTitle: string
 	newsText: string
+	eventDate: string
 	publicationDate: string | null
 	isPublished: boolean
 	imageUrl: string

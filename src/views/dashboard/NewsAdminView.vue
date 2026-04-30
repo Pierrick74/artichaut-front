@@ -10,6 +10,7 @@ import { NewsService, type NewsDto, type NewsPayload } from '@/service/NewsServi
 const emptyForm = (): NewsPayload => ({
 	newsTitle: '',
 	newsText: '',
+	eventDate: '',
 	publicationDate: null,
 	isPublished: false,
 	imageUrl: '',
@@ -57,6 +58,7 @@ export default {
 			this.form = {
 				newsTitle: n.newsTitle,
 				newsText: n.newsText,
+				eventDate: n.eventDate,
 				publicationDate: n.publicationDate,
 				isPublished: n.isPublished,
 				imageUrl: n.imageUrl,
@@ -142,6 +144,10 @@ export default {
 						class="w-full rounded-md border border-neutral-300 p-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
 						placeholder="Contenu de l'actualité"
 					/>
+				</div>
+				<div class="flex flex-col gap-2">
+					<UiLabel>Date de l'événement</UiLabel>
+					<UiInput type="date" v-model="form.eventDate" />
 				</div>
 				<div class="flex flex-col gap-2">
 					<UiLabel>Date de publication</UiLabel>
