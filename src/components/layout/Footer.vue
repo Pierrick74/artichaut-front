@@ -4,11 +4,12 @@ import twitter from '@/assets/sociaux/Twitter.webp'
 import linkedin from '@/assets/sociaux/linkedin.webp'
 import youtube from '@/assets/sociaux/youtube.webp'
 import facebook from '@/assets/sociaux/facebook.webp'
+import logo from '@/assets/photo/logo_artichaut.png'
 
 export default {
 	components: { Phone, AtSign },
 	data() {
-		return { twitter, linkedin, youtube, facebook }
+		return { twitter, linkedin, youtube, facebook, logo }
 	},
 }
 </script>
@@ -16,7 +17,15 @@ export default {
 <template>
 	<div class="border-brand-primary/20 flex w-full flex-col items-center border-t bg-white pb-10">
 		<div class="grid w-full grid-cols-1 gap-6 px-10 py-5 md:grid-cols-3 lg:grid-cols-4">
-			<span class="hidden md:col-span-1 md:block lg:col-span-2"></span>
+			<span class="hidden md:col-span-1 md:block lg:col-span-1"></span>
+			<span class="flex flex-col items-center justify-center">
+				<img
+					:src="logo"
+					alt="logo"
+					class="aspect-auto h-35 w-35 object-cover"
+					:style="{ transform: `rotate(-30deg)` }"
+				/>
+			</span>
 			<div class="flex flex-col justify-start gap-3">
 				<p class="text-brand-primary text-xl uppercase">Hotel Artichaut</p>
 				<span>
