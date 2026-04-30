@@ -22,12 +22,12 @@ export default {
 		const cartStore = useCartStore()
 		return { cartStore }
 	},
-	data() {
+	data(): { adultes: number; enfants: number; bebes: number; date: DateRange | null; hasTriedSubmit: boolean } {
 		return {
 			adultes: 1,
 			enfants: 0,
 			bebes: 0,
-			date: null as DateRange | null,
+			date: null,
 			hasTriedSubmit: false,
 		}
 	},
@@ -43,8 +43,8 @@ export default {
 			const dateFin = this.date.end.toDate(getLocalTimeZone())
 
 			this.cartStore.setDates(
-				dateDebut.toISOString().split('T')[0],
-				dateFin.toISOString().split('T')[0],
+				dateDebut.toISOString().split('T')[0]!,
+				dateFin.toISOString().split('T')[0]!,
 			)
 			this.cartStore.setNombrePersonnes(this.adultes + this.enfants + this.bebes)
 
@@ -62,6 +62,14 @@ export default {
 		isDateValid() {
 			return !!this.date?.start && !!this.date?.end
 		},
+		dateModel: {
+			get(): DateRange | null {
+				return this.date as DateRange | null
+			},
+			set(val: DateRange | null | undefined) {
+				this.date = (val ?? null) as DateRange | null
+			},
+		},
 	},
 }
 </script>
@@ -70,7 +78,7 @@ export default {
 	<div class="bg-brand-fond min-h-screen w-full px-4 py-6 sm:px-6 md:py-8 lg:px-8">
 		<div class="mx-auto flex w-full max-w-md flex-col items-center gap-6">
 			<div class="my-calendar flex w-full justify-center overflow-x-auto">
-				<RangeCalendar v-model="date" />
+				<RangeCalendar v-model="dateModel" />
 			</div>
 
 			<div class="flex w-full flex-col gap-4">
