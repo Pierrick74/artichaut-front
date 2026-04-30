@@ -18,11 +18,10 @@ export default {
 		<div class="mr-auto flex gap-6">
 			<Briefcase />
 			<p class="text-brand-primary font-semibold">
-				1 Chambre {{ store.selectedRoomType?.roomType.typeName }}
+				<span>1 Chambre {{ store.selectedRoomType?.roomType.typeName }}</span>
+				<span v-if="store.selectedOptions.length !== 0"> - avec options</span>
 			</p>
 		</div>
-		<p class="text-brand-primary ml-auto font-semibold">
-			{{ store.selectedRoomType?.roomType.priceRoom }} €
-		</p>
+		<p class="text-brand-primary ml-auto font-semibold">{{ store.getTotal }} €</p>
 	</div>
 </template>
