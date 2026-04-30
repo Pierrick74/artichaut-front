@@ -35,11 +35,11 @@ export default {
 </script>
 
 <template>
-	<div class="flex justify-center py-5">
+	<div class="flex w-full justify-center py-5 lg:max-w-5xl">
 		<div class="flex w-full flex-col gap-6">
 			<h1 class="text-brand-primary text-4xl">Sélectionner vos options</h1>
-			<div class="flex flex-row gap-8">
-				<div class="grid flex-1 grid-cols-1 gap-6 md:grid-cols-1 xl:grid-cols-2">
+			<div class="flex flex-col gap-8 md:flex-row">
+				<div class="grid flex-1 grid-cols-1 gap-6 md:grid-cols-1 lg:grid-cols-2">
 					<OptionCard
 						v-for="option in cartStore.selectedRoomType?.roomType.options"
 						:key="option.id"
@@ -48,7 +48,7 @@ export default {
 						@unselect="unselectOption"
 					/>
 				</div>
-				<span class="sticky top-5 self-start">
+				<span class="md:sticky md:top-5 md:mx-0 md:max-w-none md:min-w-xs md:self-start">
 					<BookingSummaryCard
 						:is-validate="true"
 						:is-light="true"

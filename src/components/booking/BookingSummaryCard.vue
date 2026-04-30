@@ -43,7 +43,7 @@ export default {
 }
 </script>
 <template>
-	<div :class="cn('min-w-md space-y-6 rounded-xl bg-white p-6', $props.class)">
+	<div :class="cn('w-full space-y-6 rounded-xl bg-white p-6', $props.class)">
 		<div class="flex items-center gap-3">
 			<Briefcase class="h-7 w-7" />
 			<h1 class="text-3xl font-bold">
