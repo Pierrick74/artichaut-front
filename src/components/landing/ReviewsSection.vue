@@ -40,18 +40,21 @@ export default {
 </script>
 
 <template>
-	<section v-if="active" class="bg-brand-neutral/40 w-full px-6 py-32 md:py-48">
+	<section v-if="active" class="bg-brand-neutral/40 h-[80vh] w-full px-6">
 		<div class="mx-auto flex max-w-4xl flex-col items-center gap-12 text-center">
 			<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">{{ kicker }}</span>
 
 			<blockquote class="flex flex-col items-center gap-8">
 				<div class="text-brand-primary/60 font-serif text-6xl leading-none">“</div>
-				<p class="font-serif text-2xl leading-normal font-light text-neutral-800 italic md:text-4xl">
+				<p
+					class="font-serif text-2xl leading-normal font-light text-neutral-800 italic md:text-4xl"
+				>
 					{{ active.description }}
 				</p>
 				<div class="flex flex-col items-center gap-2">
 					<div class="text-brand-accent tracking-widest">
-						{{ '★'.repeat(active.rating) }}<span class="text-neutral-300">{{ '★'.repeat(5 - active.rating) }}</span>
+						{{ '★'.repeat(active.rating)
+						}}<span class="text-neutral-300">{{ '★'.repeat(5 - active.rating) }}</span>
 					</div>
 					<cite class="text-[0.7rem] tracking-[0.3em] text-neutral-500 uppercase not-italic">
 						— {{ active.name }}
@@ -60,7 +63,11 @@ export default {
 			</blockquote>
 
 			<div v-if="reviews.length > 1" class="flex items-center gap-8">
-				<button aria-label="Précédent" class="text-neutral-400 transition hover:text-neutral-800" @click="prev">
+				<button
+					aria-label="Précédent"
+					class="text-neutral-400 transition hover:text-neutral-800"
+					@click="prev"
+				>
 					<ChevronLeft :size="22" :stroke-width="1.2" />
 				</button>
 				<div class="flex gap-2">
@@ -71,7 +78,11 @@ export default {
 						:class="i === current ? 'bg-brand-primary' : 'bg-neutral-300'"
 					></span>
 				</div>
-				<button aria-label="Suivant" class="text-neutral-400 transition hover:text-neutral-800" @click="next">
+				<button
+					aria-label="Suivant"
+					class="text-neutral-400 transition hover:text-neutral-800"
+					@click="next"
+				>
 					<ChevronRight :size="22" :stroke-width="1.2" />
 				</button>
 			</div>
