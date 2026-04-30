@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Menu } from 'lucide-vue-next'
+import { Menu, User } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
 import logoArtichaut from '@/assets/photo/logo_artichaut.png'
 import {
@@ -18,7 +18,14 @@ import {
 } from '@/components/ui/navigation-menu'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 
-const BASE_LINKS = [
+interface NavLink {
+	name: string
+	to: string | null
+	icon?: boolean
+	action?: string
+}
+
+const BASE_LINKS: NavLink[] = [
 	{ name: 'Accueil', to: '/' },
 	{ name: 'Hôtel', to: '/services' },
 	{ name: 'Nos Chambres', to: '/chambres' },
@@ -28,6 +35,7 @@ const BASE_LINKS = [
 export default {
 	components: {
 		Menu,
+		User,
 		Button,
 		DropdownMenu,
 		DropdownMenuTrigger,
@@ -48,14 +56,18 @@ export default {
 			const role = this.authStore.user.role
 			return role === 'ADMIN' || role === 'SUPER_ADMIN'
 		},
-		links() {
-			const profileLink = this.authStore.isAuthenticate
-				? { name: 'Mon Profil', to: '/profil' }
-				: { name: 'Se Connecter', to: '/connexion' }
-
-			const adminLinks = this.isAdmin ? [{ name: 'Dashboard', to: '/admin/resume' }] : []
-
-			return [...BASE_LINKS, profileLink, ...adminLinks]
+		isAuthenticated(): boolean {
+			return this.authStore.isAuthenticate
+		},
+		links(): NavLink[] {
+			const adminLinks: NavLink[] = this.isAdmin ? [{ name: 'Dashboard', to: '/admin/resume' }] : []
+			const authLinks: NavLink[] = this.authStore.isAuthenticate
+				? [
+						{ name: 'Profil', to: '/profil' },
+						{ name: 'Se Déconnecter', to: null, action: 'deconnect' },
+					]
+				: [{ name: 'Se Connecter', to: '/connexion' }]
+			return [...BASE_LINKS, ...authLinks, ...adminLinks]
 		},
 	},
 	methods: {
@@ -65,6 +77,10 @@ export default {
 			} else {
 				this.$router.push({ path: '/connexion', query: { redirect: '/booking/selection-date' } })
 			}
+		},
+		deconnect() {
+			this.authStore.removeToken()
+			this.$router.push('/')
 		},
 	},
 }
@@ -83,14 +99,24 @@ export default {
 					</button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align="start" class="w-56">
-					<DropdownMenuItem v-for="link in links" :key="link.name" as-child>
-						<router-link
-							:to="link.to"
-							class="text-brand-primary w-full text-sm tracking-wider uppercase"
-						>
-							{{ link.name }}
-						</router-link>
-					</DropdownMenuItem>
+					<template v-for="link in links" :key="link.name">
+						<DropdownMenuItem v-if="link.action">
+							<button
+								class="text-brand-primary w-full text-left text-sm tracking-wider uppercase"
+								@click="deconnect"
+							>
+								{{ link.name }}
+							</button>
+						</DropdownMenuItem>
+						<DropdownMenuItem v-else as-child>
+							<router-link
+								:to="link.to!"
+								class="text-brand-primary w-full text-sm tracking-wider uppercase"
+							>
+								{{ link.name }}
+							</router-link>
+						</DropdownMenuItem>
+					</template>
 					<DropdownMenuSeparator />
 					<DropdownMenuItem>
 						<Button
@@ -132,11 +158,24 @@ export default {
 				<NavigationMenuList class="gap-1">
 					<NavigationMenuItem v-for="link in links" :key="link.name">
 						<NavigationMenuLink as-child>
-							<router-link
-								:to="link.to"
+							<button
+								v-if="link.action"
 								:class="navigationMenuTriggerStyle()"
-								class="text-brand-primary text-sm tracking-wider uppercase"
+								class="text-brand-primary cursor-pointer text-sm tracking-wider uppercase"
+								@click="deconnect"
 							>
+								{{ link.name }}
+							</button>
+							<router-link
+								v-else
+								:to="link.to!"
+								:class="[
+									navigationMenuTriggerStyle(),
+									'text-brand-primary text-sm tracking-wider uppercase',
+									link.icon ? 'flex items-center gap-1.5' : '',
+								]"
+							>
+								<User v-if="link.icon" class="h-4 w-4" />
 								{{ link.name }}
 							</router-link>
 						</NavigationMenuLink>

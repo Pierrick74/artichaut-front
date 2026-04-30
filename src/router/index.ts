@@ -28,12 +28,14 @@ import BookingUpdateAdminView from '@/views/dashboard/BookingUpdateAdminView.vue
 import ProfileNotAllowed from '@/views/profile/ProfileNotAllowed.vue'
 import LandingAdminView from '@/views/dashboard/LandingAdminView.vue'
 import NewsAdminView from '@/views/dashboard/NewsAdminView.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 
 declare module 'vue-router' {
 	interface RouteMeta {
 		requiresAuth?: boolean
 		requiresAdmin?: boolean
 		requiresClient?: boolean
+		title?: string
 	}
 }
 
@@ -53,6 +55,7 @@ const router = createRouter({
 					path: '',
 					name: 'home',
 					component: LandingView,
+					meta: { title: "L'Artichaut — Hôtel de charme" },
 				},
 			],
 		},
@@ -64,37 +67,43 @@ const router = createRouter({
 					path: 'chambres',
 					name: 'rooms',
 					component: RoomsView,
+					meta: { title: "Nos chambres — L'Artichaut" },
 				},
 				{
 					path: 'services',
 					name: 'services',
 					component: ServicesView,
+					meta: { title: "Nos services — L'Artichaut" },
 				},
 				{
 					path: 'actualités',
 					name: 'actualités',
 					component: NewsletterView,
+					meta: { title: "Actualités — L'Artichaut" },
 				},
 				{
 					path: 'connexion',
 					name: 'connexion',
 					component: ConnexionView,
+					meta: { title: "Connexion — L'Artichaut" },
 				},
 				{
 					path: 'profil',
 					name: 'profil',
 					component: ProfileView,
-					meta: { requiresAuth: true },
+					meta: { requiresAuth: true, title: "Mon profil — L'Artichaut" },
 				},
 				{
 					path: 'profil/role-erreur',
 					name: 'erreurProfile',
 					component: ProfileNotAllowed,
+					meta: { title: "Accès refusé — L'Artichaut" },
 				},
 				{
 					path: 'inscription',
 					name: 'createAcount',
 					component: CreateAcountView,
+					meta: { title: "Créer un compte — L'Artichaut" },
 				},
 			],
 		},
@@ -107,31 +116,37 @@ const router = createRouter({
 					path: 'selection-date',
 					name: 'selection-date',
 					component: BookingSelectView,
+					meta: { requiresAuth: true, title: "Choix des dates — L'Artichaut" },
 				},
 				{
 					path: 'selection-chambre',
 					name: 'selection-chambre',
 					component: BookingRoomsView,
+					meta: { requiresAuth: true, title: "Choix de la chambre — L'Artichaut" },
 				},
 				{
 					path: 'selection-option-chambre',
 					name: 'selection-option-chambre',
 					component: BookingOptionView,
+					meta: { requiresAuth: true, title: "Options — L'Artichaut" },
 				},
 				{
 					path: 'resume',
 					name: 'resume',
 					component: BookingInformationView,
+					meta: { requiresAuth: true, title: "Récapitulatif — L'Artichaut" },
 				},
 				{
 					path: 'paiement',
 					name: 'paiement',
 					component: BookingPaiementView,
+					meta: { requiresAuth: true, title: "Paiement — L'Artichaut" },
 				},
 				{
 					path: 'validation',
 					name: 'validation',
 					component: BookingSummaryView,
+					meta: { requiresAuth: true, title: "Réservation confirmée — L'Artichaut" },
 				},
 			],
 		},
@@ -187,6 +202,12 @@ const router = createRouter({
 				},
 			],
 		},
+		{
+			path: '/:pathMatch(.*)*',
+			name: 'notFound',
+			component: NotFoundView,
+			meta: { title: "Page introuvable — L'Artichaut" },
+		},
 	],
 })
 
@@ -200,6 +221,10 @@ router.beforeEach((to) => {
 			return { name: 'erreurProfile' }
 		}
 	}
+})
+
+router.afterEach((to) => {
+	document.title = (to.meta.title as string) ?? "L'Artichaut — Hôtel"
 })
 
 export default router

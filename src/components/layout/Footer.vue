@@ -4,11 +4,12 @@ import twitter from '@/assets/sociaux/Twitter.webp'
 import linkedin from '@/assets/sociaux/linkedin.webp'
 import youtube from '@/assets/sociaux/youtube.webp'
 import facebook from '@/assets/sociaux/facebook.webp'
+import logo from '@/assets/photo/logo_artichaut.png'
 
 export default {
 	components: { Phone, AtSign },
 	data() {
-		return { twitter, linkedin, youtube, facebook }
+		return { twitter, linkedin, youtube, facebook, logo }
 	},
 }
 </script>
@@ -16,9 +17,17 @@ export default {
 <template>
 	<div class="border-brand-primary/20 flex w-full flex-col items-center border-t bg-white pb-10">
 		<div class="grid w-full grid-cols-1 gap-6 px-10 py-5 md:grid-cols-3 lg:grid-cols-4">
-			<span class="hidden md:col-span-1 md:block lg:col-span-2"></span>
-			<div class="flex flex-col justify-start gap-3">
-				<p class="text-brand-primary text-xl uppercase">Hotel Artichaut</p>
+			<span class="hidden md:col-span-1 md:block lg:col-span-1"></span>
+			<span class="flex flex-col items-center justify-center">
+				<img
+					:src="logo"
+					alt="logo"
+					class="aspect-auto h-35 w-35 object-cover opacity-15"
+					:style="{ transform: `rotate(-30deg)` }"
+				/>
+			</span>
+			<div class="flex flex-col justify-start gap-0">
+				<p class="text-brand-primary mb-2 text-xl uppercase">Hotel Artichaut</p>
 				<span>
 					<p class="text-brand-primary">Esplanade Augustin</p>
 					<p class="text-brand-primary">1 Rue Eugène Aussedat</p>
@@ -26,11 +35,11 @@ export default {
 				</span>
 				<span class="flex gap-2">
 					<Phone :size="18" />
-					<p class="text-brand-primary">+33 (0)4 50 57 12 14</p>
+					<a class="text-brand-primary" href="tel:+33450571214">+33 (0)4 50 57 12 14</a>
 				</span>
 				<span class="flex gap-2">
 					<AtSign :size="18" />
-					<p class="text-brand-primary">hotel@artichaut.com</p>
+					<a class="text-brand-primary" href="mailto:hotel@artichaut.com">hotel@artichaut.com</a>
 				</span>
 			</div>
 			<div class="flex flex-col gap-4">

@@ -34,14 +34,16 @@ export default {
 </script>
 
 <template>
-	<section class="w-full px-6 py-32 md:py-48">
+	<section class="flex h-[70vh] w-full items-center justify-center px-6">
 		<div class="mx-auto flex max-w-6xl flex-col items-center gap-16">
 			<div class="flex flex-col items-center gap-4 text-center">
 				<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">{{ kicker }}</span>
 				<h2 class="font-serif text-4xl font-light text-neutral-900 md:text-5xl">{{ title }}</h2>
 			</div>
 
-			<div class="flex w-full flex-col flex-wrap justify-center md:flex-row md:divide-x md:divide-neutral-200">
+			<div
+				class="flex w-full flex-col flex-wrap justify-center md:flex-row md:divide-x md:divide-neutral-200"
+			>
 				<div
 					v-for="(a, i) in advantages"
 					:key="i"

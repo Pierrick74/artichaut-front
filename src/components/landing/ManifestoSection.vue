@@ -8,10 +8,7 @@ export default {
 </script>
 
 <template>
-	<section
-		id="manifesto"
-		class="flex w-full items-center justify-center px-6 py-32 md:py-48"
-	>
+	<section id="manifesto" class="flex h-[70vh] w-full items-center justify-center px-6">
 		<div class="flex max-w-3xl flex-col items-center gap-8 text-center">
 			<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">{{ kicker }}</span>
 			<p class="font-serif text-3xl leading-[1.4] font-light text-neutral-800 italic md:text-4xl">
