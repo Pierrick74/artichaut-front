@@ -60,11 +60,11 @@ export default {
 			<div v-if="store.selectedRoomType">
 				<div class="flex items-center justify-between">
 					<p class="font-semibold">1 x Chambre {{ store.selectedRoomType.roomType.typeName }}</p>
-					<p class="font-semibold">{{ store.selectedRoomType.roomType.priceRoom }}€</p>
+					<p class="font-semibold">{{ store.selectedRoomType.roomType.priceRoom * nombreDeNuits }}€</p>
 				</div>
 				<div class="mt-1 flex items-center gap-1 text-gray-700">
 					<Users class="h-4 w-4" />
-					<span class="text-sm">2 personnes</span>
+					<span class="text-sm">{{ store.nombrePersonnes }} personne{{ store.nombrePersonnes > 1 ? 's' : '' }}</span>
 				</div>
 				<button
 					v-if="!isValidate"
