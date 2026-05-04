@@ -68,7 +68,7 @@ export default {
 		</div>
 
 		<Button
-			class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+			class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:px-10"
 			:disabled="!isFormValid"
 			@click="handlePay"
 			>Continuer</Button

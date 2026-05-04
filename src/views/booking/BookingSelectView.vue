@@ -104,7 +104,7 @@ export default {
 		</div>
 
 		<Button
-			class="bg-brand-secondary hover:bg-brand-hover rounded-md px-10 py-2 text-black"
+			class="bg-brand-hover hover:bg-brand-primary text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white lg:w-auto lg:px-10"
 			@click="handleRechercher"
 		>
 			Rechercher
