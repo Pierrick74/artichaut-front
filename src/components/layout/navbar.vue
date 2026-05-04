@@ -137,6 +137,8 @@ export default {
 					<img
 						:src="logoArtichaut"
 						alt="Logo Hotel Artichaut"
+						width="40"
+						height="40"
 						class="hidden h-10 w-10 rounded-full object-cover md:block"
 					/>
 					<p class="ml-5 md:m-0">Hotel Artichaut</p>
