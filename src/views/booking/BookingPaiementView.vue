@@ -115,7 +115,7 @@ export default {
 					{{ errorMessage }}
 				</div>
 				<Button
-					class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full max-w-md rounded-md py-3 font-semibold uppercase hover:text-white"
+					class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white lg:w-auto lg:px-10"
 					@click="$router.push({ name: 'selection-date' })"
 					>Recommencer une réservation</Button
 				>
@@ -123,7 +123,7 @@ export default {
 
 			<Button
 				v-else
-				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full max-w-md rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+				class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:px-10"
 				:disabled="isLoading"
 				@click="handlePay"
 				>{{ isLoading ? 'CHARGEMENT...' : 'PAYER' }}</Button

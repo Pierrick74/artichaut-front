@@ -10,7 +10,7 @@ import { useCartStore } from '@/stores/cartStore'
 import { PromocodeService } from '@/service/PromocodeService'
 import { toISODate } from '@/plugins/dateUtils'
 import type { DateRange } from 'reka-ui'
-import { getLocalTimeZone } from '@internationalized/date'
+import { getLocalTimeZone, today } from '@internationalized/date'
 
 export default {
 	components: {
@@ -75,6 +75,9 @@ export default {
 		surname() {
 			return useAuthentificationStore().user.surname
 		},
+		aujourdHui() {
+			return today(getLocalTimeZone())
+		},
 	},
 }
 </script>
@@ -83,7 +86,7 @@ export default {
 	<div class="bg-brand-fond flex w-full flex-col items-center justify-center gap-6">
 		<div class="my-calendar">
 			<!-- @vue-ignore -->
-			<RangeCalendar v-model="date" />
+			<RangeCalendar v-model="date" locale="fr-FR" :min-value="aujourdHui" />
 		</div>
 
 		<div class="flex w-full max-w-md flex-col gap-4">
@@ -101,7 +104,7 @@ export default {
 		</div>
 
 		<Button
-			class="bg-brand-secondary hover:bg-brand-hover w-full max-w-md rounded-md px-6 py-3 text-black"
+			class="bg-brand-hover hover:bg-brand-primary text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white lg:w-auto lg:px-10"
 			@click="handleRechercher"
 		>
 			Rechercher
