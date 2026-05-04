@@ -5,12 +5,33 @@ import ShowcaseIntro from '@/components/showcase/ShowcaseIntro.vue'
 import ShowcaseCta from '@/components/showcase/ShowcaseCta.vue'
 import RoomShowcaseRow from '@/components/showcase/RoomShowcaseRow.vue'
 import { useRoomsTypeStore } from '@/stores/roomsTypeStore'
+import { useHead } from '@unhead/vue'
+
+const SITE_URL = import.meta.env.VITE_SITE_URL ?? ''
 
 export default {
 	name: 'RoomsView',
 	components: { ShowcaseHero, ShowcaseIntro, ShowcaseCta, RoomShowcaseRow },
 	setup() {
 		const roomsTypeStore = useRoomsTypeStore()
+		useHead({
+			title: "Nos chambres — L'Artichaut Hôtel",
+			meta: [
+				{ name: 'description', content: "Explorez nos chambres de charme : singles, doubles, suites. Chaque espace conjugue confort, lumière et raffinement. Réservez votre nuit à L'Artichaut." },
+				{ property: 'og:title', content: "Nos chambres — L'Artichaut Hôtel" },
+				{ property: 'og:description', content: "Découvrez nos chambres uniques, pensées pour le repos et l'élégance." },
+				{ property: 'og:type', content: 'website' },
+				{ property: 'og:url', content: SITE_URL + '/chambres' },
+				{ property: 'og:image', content: SITE_URL + '/og-rooms.jpg' },
+				{ property: 'og:image:width', content: '1200' },
+				{ property: 'og:image:height', content: '630' },
+				{ property: 'og:locale', content: 'fr_FR' },
+				{ name: 'twitter:card', content: 'summary_large_image' },
+				{ name: 'twitter:title', content: "Nos chambres — L'Artichaut Hôtel" },
+				{ name: 'twitter:image', content: SITE_URL + '/og-rooms.jpg' },
+			],
+			link: [{ rel: 'canonical', href: SITE_URL + '/chambres' }],
+		})
 		return { roomsTypeStore }
 	},
 	data() {
