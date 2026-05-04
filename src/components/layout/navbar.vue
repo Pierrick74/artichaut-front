@@ -94,7 +94,7 @@ export default {
 			<!-- burger -->
 			<DropdownMenu>
 				<DropdownMenuTrigger as-child class="lg:hidden">
-					<button class="text-brand-primary">
+					<button class="text-brand-primary" aria-label="Menu de navigation">
 						<Menu class="h-6 w-6" />
 					</button>
 				</DropdownMenuTrigger>

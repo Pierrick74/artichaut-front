@@ -11,7 +11,9 @@ export default {
 <template>
 	<div class="bg-brand-fond flex min-h-screen flex-col">
 		<Navbar />
-		<router-view />
+		<main>
+			<router-view />
+		</main>
 		<Footer />
 	</div>
 </template>
