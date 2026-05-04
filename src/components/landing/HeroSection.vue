@@ -1,5 +1,5 @@
 <script lang="ts">
-import posterFallback from '@/assets/poster.png'
+import posterFallback from '@/assets/poster.webp'
 
 export default {
 	props: {
