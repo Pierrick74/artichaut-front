@@ -26,7 +26,8 @@ export default {
 			muted
 			loop
 			playsinline
-			preload="auto"
+			preload="none"
+			fetchpriority="high"
 			:poster="poster"
 			class="absolute inset-0 h-full w-full object-cover"
 		>
@@ -46,10 +47,16 @@ export default {
 					class="text-[0.75rem] font-medium tracking-[0.35em] uppercase [text-shadow:0_2px_8px_rgba(0,0,0,0.95),0_0_2px_rgba(0,0,0,1)]"
 					>Hôtel ★★★</span
 				>
-				<h1 class="font-serif text-6xl leading-[1.05] font-light md:text-8xl [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_2px_6px_rgba(0,0,0,1)]">
+				<h1
+					class="font-serif text-6xl leading-[1.05] font-light [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_2px_6px_rgba(0,0,0,1)] md:text-8xl"
+				>
 					{{ title }}
 				</h1>
-				<p class="font-serif text-xl italic md:text-2xl [text-shadow:0_2px_12px_rgba(0,0,0,0.95),0_1px_3px_rgba(0,0,0,1)]">{{ subtitle }}</p>
+				<p
+					class="font-serif text-xl italic [text-shadow:0_2px_12px_rgba(0,0,0,0.95),0_1px_3px_rgba(0,0,0,1)] md:text-2xl"
+				>
+					{{ subtitle }}
+				</p>
 			</div>
 
 			<div class="flex items-center gap-10">
