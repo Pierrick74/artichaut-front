@@ -1,4 +1,6 @@
 <script lang="ts">
+import posterFallback from '@/assets/poster.png'
+
 export default {
 	props: {
 		title: { type: String, required: true },
@@ -10,6 +12,7 @@ export default {
 	},
 	data() {
 		return {
+			posterFallback,
 			checkIn: '',
 			checkOut: '',
 			guests: 2,
@@ -21,19 +24,19 @@ export default {
 <template>
 	<section class="relative flex h-screen min-h-160 w-full items-end overflow-hidden">
 		<video
-			v-if="videoSrc"
 			autoplay
 			muted
 			loop
 			playsinline
-			preload="none"
+			preload="metadata"
 			fetchpriority="high"
-			:poster="poster"
+			:poster="poster || posterFallback"
 			class="absolute inset-0 h-full w-full object-cover"
 		>
 			<source :src="videoSrc" type="video/mp4" />
 		</video>
-		<div v-else class="absolute inset-0 bg-neutral-400"></div>
+
+		<div v-if="!poster && !videoSrc" class="absolute inset-0 animate-pulse bg-neutral-400"></div>
 
 		<div
 			class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_75%,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.8)_40%,rgba(0,0,0,0.35)_75%,transparent_100%)]"
