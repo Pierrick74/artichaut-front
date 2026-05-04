@@ -1,6 +1,5 @@
 <script lang="ts">
 import { Button } from '@/components/ui/button'
-import { useAuthentificationStore } from '@/stores/authentificationStore'
 import { RangeCalendar } from '@/components/ui/range-calendar'
 import router from '@/router'
 import ClientCounter from '@/components/ClientCounter.vue'
@@ -69,12 +68,6 @@ export default {
 	},
 
 	computed: {
-		name() {
-			return useAuthentificationStore().user.name
-		},
-		surname() {
-			return useAuthentificationStore().user.surname
-		},
 		aujourdHui() {
 			return today(getLocalTimeZone())
 		},
