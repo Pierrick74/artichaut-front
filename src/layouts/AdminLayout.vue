@@ -12,7 +12,7 @@ import {
 	LogOut,
 	UserPlus,
 } from 'lucide-vue-next'
-import logo from '@/assets/photo/logo_artichaut.png'
+import logo from '@/assets/photo/logo_artichaut.webp'
 
 export default {
 	name: 'AdminLayout',
@@ -69,7 +69,7 @@ export default {
 				class="bg-brand-fond m-6 flex items-center gap-3 rounded-xl px-1 py-3"
 			>
 				<img
-					src="@/assets/photo/logo_artichaut.png"
+					src="@/assets/photo/logo_artichaut.webp"
 					alt="L'artichaut"
 					class="h-10 w-10 object-contain"
 				/>

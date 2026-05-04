@@ -13,10 +13,12 @@
 		"lint:oxlint": "oxlint . --fix",
 		"lint:eslint": "eslint . --fix --cache",
 		"format": "prettier --write --experimental-cli src/",
-"testUi": "npx playwright test --project=chromium",
+		"testUi": "npx playwright test --project=chromium",
 		"test": "vitest"
 	},
 	"dependencies": {
+		"@fontsource-variable/inter": "^5.2.8",
+		"@fontsource/cormorant-garamond": "^5.2.11",
 		"@internationalized/date": "^3.12.0",
 		"@lucide/vue": "^1.7.0",
 		"@stripe/stripe-js": "^9.0.1",

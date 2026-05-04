@@ -1,7 +1,7 @@
 <script lang="ts">
 import { Menu, User } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
-import logoArtichaut from '@/assets/photo/logo_artichaut.png'
+import logoArtichaut from '@/assets/photo/logo_artichaut.webp'
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,
@@ -94,7 +94,7 @@ export default {
 			<!-- burger -->
 			<DropdownMenu>
 				<DropdownMenuTrigger as-child class="lg:hidden">
-					<button class="text-brand-primary">
+					<button class="text-brand-primary" aria-label="Menu de navigation">
 						<Menu class="h-6 w-6" />
 					</button>
 				</DropdownMenuTrigger>
@@ -137,6 +137,8 @@ export default {
 					<img
 						:src="logoArtichaut"
 						alt="Logo Hotel Artichaut"
+						width="40"
+						height="40"
 						class="hidden h-10 w-10 rounded-full object-cover md:block"
 					/>
 					<p class="ml-5 md:m-0">Hotel Artichaut</p>
