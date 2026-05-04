@@ -51,7 +51,7 @@ const router = createRouter({
 				{
 					path: 'actualites',
 					name: 'actualites',
-					component: () => import('@/views/showcase/NewsletterView.vue'),
+					component: () => import('@/views/Build.vue'),
 					meta: { title: "Actualités — L'Artichaut" },
 				},
 				{
@@ -77,6 +77,12 @@ const router = createRouter({
 					name: 'createAcount',
 					component: () => import('@/views/profile/CreateAcountView.vue'),
 					meta: { title: "Créer un compte — L'Artichaut" },
+				},
+				{
+					path: 'construction',
+					name: 'build',
+					component: () => import('@/views/Build.vue'),
+					meta: { title: "en construction — L'Artichaut" },
 				},
 			],
 		},

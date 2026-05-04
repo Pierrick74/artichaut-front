@@ -31,12 +31,12 @@ export default {
 					}}</span>
 					<h2 class="font-serif text-4xl font-light text-neutral-900 md:text-5xl">{{ title }}</h2>
 				</div>
-				<a
-					href="#"
+				<router-link
+					to="/construction"
 					class="text-[0.7rem] tracking-[0.3em] text-neutral-600 uppercase transition hover:text-neutral-900"
 				>
 					Voir tout →
-				</a>
+				</router-link>
 			</div>
 
 			<div class="grid gap-6 md:grid-cols-2 md:grid-rows-2">

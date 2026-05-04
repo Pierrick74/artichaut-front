@@ -47,19 +47,57 @@ export default {
 			<div class="flex flex-col gap-4">
 				<p class="text-brand-primary text-lg uppercase">Retrouvez-nous sur:</p>
 				<div class="flex gap-4">
-					<img :src="twitter" alt="twitter" width="24" height="24" class="aspect-auto h-6 object-cover" />
-					<img :src="linkedin" alt="linkedin" width="24" height="24" class="aspect-auto h-6 object-cover" />
-					<img :src="youtube" alt="youtube" width="34" height="24" class="aspect-auto h-6 object-cover" />
-					<img :src="facebook" alt="facebook" width="24" height="24" class="aspect-auto h-6 object-cover" />
+					<router-link :to="{ name: 'build' }">
+						<img
+							:src="twitter"
+							alt="twitter"
+							width="24"
+							height="24"
+							class="aspect-auto h-6 object-cover"
+						/>
+					</router-link>
+					<router-link :to="{ name: 'build' }">
+						<img
+							:src="linkedin"
+							alt="linkedin"
+							width="24"
+							height="24"
+							class="aspect-auto h-6 object-cover"
+						/>
+					</router-link>
+					<router-link :to="{ name: 'build' }">
+						<img
+							:src="youtube"
+							alt="youtube"
+							width="34"
+							height="24"
+							class="aspect-auto h-6 object-cover"
+						/>
+					</router-link>
+					<router-link :to="{ name: 'build' }">
+						<img
+							:src="facebook"
+							alt="facebook"
+							width="24"
+							height="24"
+							class="aspect-auto h-6 object-cover"
+						/>
+					</router-link>
 				</div>
 			</div>
 			<div class="flex flex-col gap-4 md:col-span-4 lg:col-span-4">
 				<div class="flex flex-col justify-center gap-2 md:flex-row md:gap-8">
-					<p class="text-brand-primary">Accès & contact</p>
-					<p class="text-brand-primary">Mobilité réduite</p>
-					<p class="text-brand-primary">Presse</p>
-					<p class="text-brand-primary">Recrutement</p>
-					<p class="text-brand-primary">Gallerie Photos</p>
+					<router-link :to="{ name: 'build' }" class="text-brand-primary"
+						>Accès & contact</router-link
+					>
+					<router-link :to="{ name: 'build' }" class="text-brand-primary"
+						>Mobilité réduite</router-link
+					>
+					<router-link :to="{ name: 'build' }" class="text-brand-primary">Presse</router-link>
+					<router-link :to="{ name: 'build' }" class="text-brand-primary">Recrutement</router-link>
+					<router-link :to="{ name: 'build' }" class="text-brand-primary"
+						>Gallerie Photos</router-link
+					>
 				</div>
 			</div>
 		</div>
