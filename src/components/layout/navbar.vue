@@ -1,7 +1,7 @@
 <script lang="ts">
 import { Menu, User } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
-import logoArtichaut from '@/assets/photo/logo_artichaut.png'
+import logoArtichaut from '@/assets/photo/logo_artichaut.webp'
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,

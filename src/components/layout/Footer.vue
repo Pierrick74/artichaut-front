@@ -4,7 +4,7 @@ import twitter from '@/assets/sociaux/Twitter.webp'
 import linkedin from '@/assets/sociaux/linkedin.webp'
 import youtube from '@/assets/sociaux/youtube.webp'
 import facebook from '@/assets/sociaux/facebook.webp'
-import logo from '@/assets/photo/logo_artichaut.png'
+import logo from '@/assets/photo/logo_artichaut.webp'
 
 export default {
 	components: { Phone, AtSign },

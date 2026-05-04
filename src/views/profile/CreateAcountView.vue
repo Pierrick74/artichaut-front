@@ -1,6 +1,6 @@
 <script lang="ts">
 import CreateAccountForm from '@/components/CreateAccountForm.vue'
-import artichaut from '@/assets/photo/interieur_hotel.jpeg'
+import artichaut from '@/assets/photo/interieur_hotel.webp'
 
 export default {
 	components: { CreateAccountForm },

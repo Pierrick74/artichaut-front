@@ -1,7 +1,7 @@
 <script lang="ts">
 import { Button } from '@/components/ui/button'
-import logoArtichaut from '@/assets/photo/logo_artichaut.png'
-import artichautImg from '@/assets/photo/artichaut.jpeg'
+import logoArtichaut from '@/assets/photo/logo_artichaut.webp'
+import artichautImg from '@/assets/photo/artichaut.webp'
 import router from '@/router'
 
 export default {

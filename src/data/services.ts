@@ -9,10 +9,10 @@ import {
 	Bed,
 	CalendarHeart,
 } from 'lucide-vue-next'
-import spaImage from '@/assets/photo/services/spa.jpeg'
-import gymImage from '@/assets/photo/services/gym.jpeg'
-import restaurantImage from '@/assets/photo/services/restaurant.jpeg'
-import piscineImage from '@/assets/photo/services/piscine.jpeg'
+import spaImage from '@/assets/photo/services/spa.webp'
+import gymImage from '@/assets/photo/services/gym.webp'
+import restaurantImage from '@/assets/photo/services/restaurant.webp'
+import piscineImage from '@/assets/photo/services/piscine.webp'
 
 export interface ServiceHighlight {
 	icon: Component

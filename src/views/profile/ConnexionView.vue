@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Connexion from '@/components/ConnexionForm.vue'
-import artichaut from '@/assets/photo/artichaut.jpeg'
+import artichaut from '@/assets/photo/artichaut.webp'
 </script>
 
 <template>

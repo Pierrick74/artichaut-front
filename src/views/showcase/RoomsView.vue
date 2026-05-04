@@ -1,5 +1,5 @@
 <script lang="ts">
-import interieurHotel from '@/assets/photo/interieur_hotel.jpeg'
+import interieurHotel from '@/assets/photo/interieur_hotel.webp'
 import ShowcaseHero from '@/components/showcase/ShowcaseHero.vue'
 import ShowcaseIntro from '@/components/showcase/ShowcaseIntro.vue'
 import ShowcaseCta from '@/components/showcase/ShowcaseCta.vue'
