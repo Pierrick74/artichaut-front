@@ -1,4 +1,6 @@
 <script lang="ts">
+import posterFallback from '@/assets/poster.png'
+
 export default {
 	props: {
 		title: { type: String, required: true },
@@ -10,6 +12,7 @@ export default {
 	},
 	data() {
 		return {
+			posterFallback,
 			checkIn: '',
 			checkOut: '',
 			guests: 2,
@@ -21,18 +24,19 @@ export default {
 <template>
 	<section class="relative flex h-screen min-h-160 w-full items-end overflow-hidden">
 		<video
-			v-if="videoSrc"
 			autoplay
 			muted
 			loop
 			playsinline
-			preload="auto"
-			:poster="poster"
+			preload="metadata"
+			fetchpriority="high"
+			:poster="poster || posterFallback"
 			class="absolute inset-0 h-full w-full object-cover"
 		>
 			<source :src="videoSrc" type="video/mp4" />
 		</video>
-		<div v-else class="absolute inset-0 bg-neutral-400"></div>
+
+		<div v-if="!poster && !videoSrc" class="absolute inset-0 animate-pulse bg-neutral-400"></div>
 
 		<div
 			class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_75%,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.8)_40%,rgba(0,0,0,0.35)_75%,transparent_100%)]"
@@ -46,10 +50,16 @@ export default {
 					class="text-[0.75rem] font-medium tracking-[0.35em] uppercase [text-shadow:0_2px_8px_rgba(0,0,0,0.95),0_0_2px_rgba(0,0,0,1)]"
 					>Hôtel ★★★</span
 				>
-				<h1 class="font-serif text-6xl leading-[1.05] font-light md:text-8xl [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_2px_6px_rgba(0,0,0,1)]">
+				<h1
+					class="font-serif text-6xl leading-[1.05] font-light [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_2px_6px_rgba(0,0,0,1)] md:text-8xl"
+				>
 					{{ title }}
 				</h1>
-				<p class="font-serif text-xl italic md:text-2xl [text-shadow:0_2px_12px_rgba(0,0,0,0.95),0_1px_3px_rgba(0,0,0,1)]">{{ subtitle }}</p>
+				<p
+					class="font-serif text-xl italic [text-shadow:0_2px_12px_rgba(0,0,0,0.95),0_1px_3px_rgba(0,0,0,1)] md:text-2xl"
+				>
+					{{ subtitle }}
+				</p>
 			</div>
 
 			<div class="flex items-center gap-10">

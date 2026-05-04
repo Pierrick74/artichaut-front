@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { MailIcon, EyeIcon, EyeOffIcon } from 'lucide-vue-next'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
-import logoArtichaut from '@/assets/photo/logo_artichaut.png'
+import logoArtichaut from '@/assets/photo/logo_artichaut.webp'
 
 export default {
 	components: {

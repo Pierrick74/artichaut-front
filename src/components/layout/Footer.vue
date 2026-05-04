@@ -4,7 +4,7 @@ import twitter from '@/assets/sociaux/Twitter.webp'
 import linkedin from '@/assets/sociaux/linkedin.webp'
 import youtube from '@/assets/sociaux/youtube.webp'
 import facebook from '@/assets/sociaux/facebook.webp'
-import logo from '@/assets/photo/logo_artichaut.png'
+import logo from '@/assets/photo/logo_artichaut.webp'
 
 export default {
 	components: { Phone, AtSign },
@@ -22,6 +22,8 @@ export default {
 				<img
 					:src="logo"
 					alt="logo"
+					width="140"
+					height="140"
 					class="aspect-auto h-35 w-35 object-cover opacity-15"
 					:style="{ transform: `rotate(-30deg)` }"
 				/>
@@ -45,10 +47,10 @@ export default {
 			<div class="flex flex-col gap-4">
 				<p class="text-brand-primary text-lg uppercase">Retrouvez-nous sur:</p>
 				<div class="flex gap-4">
-					<img :src="twitter" alt="twitter" class="aspect-auto h-6 object-cover" />
-					<img :src="linkedin" alt="linkedin" class="aspect-auto h-6 object-cover" />
-					<img :src="youtube" alt="youtube" class="aspect-auto h-6 object-cover" />
-					<img :src="facebook" alt="facebook" class="aspect-auto h-6 object-cover" />
+					<img :src="twitter" alt="twitter" width="24" height="24" class="aspect-auto h-6 object-cover" />
+					<img :src="linkedin" alt="linkedin" width="24" height="24" class="aspect-auto h-6 object-cover" />
+					<img :src="youtube" alt="youtube" width="34" height="24" class="aspect-auto h-6 object-cover" />
+					<img :src="facebook" alt="facebook" width="24" height="24" class="aspect-auto h-6 object-cover" />
 				</div>
 			</div>
 			<div class="flex flex-col gap-4 md:col-span-4 lg:col-span-4">

@@ -42,7 +42,7 @@ export default {
 <template>
 	<section v-if="active" class="bg-brand-neutral/40 h-[70vh] w-full px-6">
 		<div class="mx-auto flex max-w-4xl flex-col items-center gap-12 text-center">
-			<span class="text-[0.7rem] tracking-[0.35em] text-neutral-500 uppercase">{{ kicker }}</span>
+			<span class="text-[0.7rem] tracking-[0.35em] text-neutral-700 uppercase">{{ kicker }}</span>
 
 			<blockquote class="flex flex-col items-center gap-8">
 				<div class="text-brand-primary/60 font-serif text-6xl leading-none">“</div>
@@ -74,8 +74,8 @@ export default {
 					<span
 						v-for="(_, i) in reviews"
 						:key="i"
-						class="h-px w-8 transition"
-						:class="i === current ? 'bg-brand-primary' : 'bg-neutral-300'"
+						class="bg-brand-primary h-px w-8 transition-opacity duration-300"
+						:class="i === current ? 'opacity-100' : 'opacity-25'"
 					></span>
 				</div>
 				<button

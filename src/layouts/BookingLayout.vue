@@ -1,6 +1,6 @@
 <script lang="ts">
 import BookingSummaryToolbar from '@/components/booking/BookingSummaryToolbar.vue'
-import logoArtichaut from '@/assets/photo/logo_artichaut.png'
+import logoArtichaut from '@/assets/photo/logo_artichaut.webp'
 import Footer from '@/components/layout/Footer.vue'
 import { useCartStore } from '@/stores/cartStore'
 import Navbar from '@/components/layout/navbar.vue'

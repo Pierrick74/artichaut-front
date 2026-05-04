@@ -9,7 +9,7 @@ import hotelVideo from '@/assets/hotel.mp4'
 import { useLandingContentStore } from '@/stores/landingContentStore'
 import { useHead } from '@unhead/vue'
 
-const SITE_URL = import.meta.env.VITE_SITE_URL ?? ''
+const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/$/, '')
 
 export default {
 	components: {
@@ -30,14 +30,14 @@ export default {
 				{ property: 'og:description', content: "Un hôtel boutique pensé pour votre confort : chambres uniques, petit-déjeuner maison et service attentionné." },
 				{ property: 'og:type', content: 'website' },
 				{ property: 'og:url', content: SITE_URL + '/' },
-				{ property: 'og:image', content: SITE_URL + '/og-home.jpg' },
-				{ property: 'og:image:width', content: '1200' },
-				{ property: 'og:image:height', content: '630' },
+				{ property: 'og:image', content: SITE_URL + '/og-home.webp' },
+				{ property: 'og:image:width', content: '1408' },
+				{ property: 'og:image:height', content: '768' },
 				{ property: 'og:locale', content: 'fr_FR' },
 				{ name: 'twitter:card', content: 'summary_large_image' },
 				{ name: 'twitter:title', content: "L'Artichaut — Hôtel de charme" },
 				{ name: 'twitter:description', content: "Un hôtel boutique pensé pour votre confort." },
-				{ name: 'twitter:image', content: SITE_URL + '/og-home.jpg' },
+				{ name: 'twitter:image', content: SITE_URL + '/og-home.webp' },
 			],
 			link: [{ rel: 'canonical', href: SITE_URL + '/' }],
 		})
