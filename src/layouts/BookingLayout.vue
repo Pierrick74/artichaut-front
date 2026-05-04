@@ -1,13 +1,18 @@
 <script lang="ts">
-import BookingSummaryToolbar from '@/components/booking/BookingSummaryToolbar.vue'
-import logoArtichaut from '@/assets/photo/logo_artichaut.webp'
-import Footer from '@/components/layout/Footer.vue'
+import { defineAsyncComponent } from 'vue'
 import { useCartStore } from '@/stores/cartStore'
-import Navbar from '@/components/layout/navbar.vue'
+import logoArtichaut from '@/assets/photo/logo_artichaut.webp'
 
 export default {
 	name: 'BookingLayout',
-	components: { BookingSummaryToolbar, Footer, Navbar },
+	components: {
+		// Lazy loading pour chaque composant
+		Navbar: defineAsyncComponent(() => import('@/components/layout/navbar.vue')),
+		Footer: defineAsyncComponent(() => import('@/components/layout/Footer.vue')),
+		BookingSummaryToolbar: defineAsyncComponent(
+			() => import('@/components/booking/BookingSummaryToolbar.vue'),
+		),
+	},
 	setup() {
 		const cartStore = useCartStore()
 		return { cartStore }
@@ -28,13 +33,36 @@ export default {
 
 <template>
 	<div class="bg-brand-fond flex flex-col items-center">
-		<Navbar />
+		<Suspense>
+			<template #default>
+				<Navbar />
+			</template>
+			<template #fallback>
+				<div class="h-16"></div>
+			</template>
+		</Suspense>
 		<div class="flex w-full flex-col items-center gap-6 p-6">
 			<span class="flex flex-col gap-2 lg:w-full lg:flex-row lg:justify-around">
 				<BookingSummaryToolbar v-if="showSummaryToolbar" />
 			</span>
-			<router-view />
+			<router-view v-slot="{ Component }">
+				<Suspense>
+					<template #default>
+						<component :is="Component" />
+					</template>
+					<template #fallback>
+						<div>Chargement...</div>
+					</template>
+				</Suspense>
+			</router-view>
 		</div>
-		<Footer />
+		<Suspense>
+			<template #default>
+				<Footer />
+			</template>
+			<template #fallback>
+				<div class="h-24"></div>
+			</template>
+		</Suspense>
 	</div>
 </template>
