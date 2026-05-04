@@ -41,7 +41,7 @@ export default {
 			</h2>
 			<div class="bg-brand-primary/40 h-px w-12"></div>
 			<ul
-				class="flex flex-col gap-3 text-base text-neutral-600"
+				class="flex flex-col gap-3 text-base text-neutral-600 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-3 xl:gap-x-5"
 				:class="reverse ? 'items-start' : 'md:items-end'"
 			>
 				<li class="flex items-center gap-3">
