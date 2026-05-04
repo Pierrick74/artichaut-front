@@ -8,7 +8,7 @@ import ShowcaseCta from '@/components/showcase/ShowcaseCta.vue'
 import { serviceHighlights, serviceAmenities } from '@/data/services'
 import { useHead } from '@unhead/vue'
 
-const SITE_URL = import.meta.env.VITE_SITE_URL ?? ''
+const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/$/, '')
 
 export default {
 	name: 'ServicesView',
@@ -23,8 +23,8 @@ export default {
 				{ property: 'og:type', content: 'website' },
 				{ property: 'og:url', content: SITE_URL + '/services' },
 				{ property: 'og:image', content: SITE_URL + '/og-rooms.jpg' },
-				{ property: 'og:image:width', content: '1200' },
-				{ property: 'og:image:height', content: '630' },
+				{ property: 'og:image:width', content: '1408' },
+				{ property: 'og:image:height', content: '768' },
 				{ property: 'og:locale', content: 'fr_FR' },
 				{ name: 'twitter:card', content: 'summary_large_image' },
 				{ name: 'twitter:title', content: "Nos services — L'Artichaut Hôtel" },

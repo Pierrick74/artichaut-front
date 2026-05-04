@@ -4,7 +4,7 @@ import { useAuthentificationStore } from '@/stores/authentificationStore'
 import router from '@/router'
 import { useHead } from '@unhead/vue'
 
-const SITE_URL = import.meta.env.VITE_SITE_URL ?? ''
+const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/$/, '')
 
 export default {
 	components: { Button },
@@ -18,8 +18,12 @@ export default {
 				{ property: 'og:type', content: 'website' },
 				{ property: 'og:url', content: SITE_URL + '/actualites' },
 				{ property: 'og:image', content: SITE_URL + '/og-home.jpg' },
+				{ property: 'og:image:width', content: '1408' },
+				{ property: 'og:image:height', content: '768' },
 				{ property: 'og:locale', content: 'fr_FR' },
 				{ name: 'twitter:card', content: 'summary_large_image' },
+				{ name: 'twitter:title', content: "Actualités — L'Artichaut Hôtel" },
+				{ name: 'twitter:image', content: SITE_URL + '/og-home.jpg' },
 			],
 			link: [{ rel: 'canonical', href: SITE_URL + '/actualites' }],
 		})
