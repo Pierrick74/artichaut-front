@@ -76,8 +76,8 @@ const router = createRouter({
 					meta: { title: "Nos services — L'Artichaut" },
 				},
 				{
-					path: 'actualités',
-					name: 'actualités',
+					path: 'actualites',
+					name: 'actualites',
 					component: NewsletterView,
 					meta: { title: "Actualités — L'Artichaut" },
 				},
@@ -201,6 +201,10 @@ const router = createRouter({
 					component: NewsAdminView,
 				},
 			],
+		},
+		{
+			path: '/actualités',
+			redirect: '/actualites',
 		},
 		{
 			path: '/:pathMatch(.*)*',

@@ -2,9 +2,28 @@
 import { Button } from '@/components/ui/button'
 import { useAuthentificationStore } from '@/stores/authentificationStore'
 import router from '@/router'
+import { useHead } from '@unhead/vue'
+
+const SITE_URL = import.meta.env.VITE_SITE_URL ?? ''
 
 export default {
 	components: { Button },
+	setup() {
+		useHead({
+			title: "Actualités — L'Artichaut Hôtel",
+			meta: [
+				{ name: 'description', content: "Retrouvez les dernières actualités de L'Artichaut : événements, offres spéciales, nouveautés et conseils pour profiter au mieux de votre séjour." },
+				{ property: 'og:title', content: "Actualités — L'Artichaut Hôtel" },
+				{ property: 'og:description', content: "Événements, offres et nouveautés de L'Artichaut." },
+				{ property: 'og:type', content: 'website' },
+				{ property: 'og:url', content: SITE_URL + '/actualites' },
+				{ property: 'og:image', content: SITE_URL + '/og-home.jpg' },
+				{ property: 'og:locale', content: 'fr_FR' },
+				{ name: 'twitter:card', content: 'summary_large_image' },
+			],
+			link: [{ rel: 'canonical', href: SITE_URL + '/actualites' }],
+		})
+	},
 	methods: {
 		handleLogout() {
 			const store = useAuthentificationStore()

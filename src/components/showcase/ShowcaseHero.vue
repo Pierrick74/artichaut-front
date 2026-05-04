@@ -13,7 +13,7 @@ export default {
 
 <template>
 	<section class="relative flex h-[60vh] min-h-96 w-full items-end overflow-hidden">
-		<img :src="image" :alt="imageAlt" class="absolute inset-0 h-full w-full object-cover" />
+		<img :src="image" :alt="imageAlt" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
 		<div
 			class="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_75%,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.55)_50%,rgba(0,0,0,0.2)_100%)]"
 		></div>

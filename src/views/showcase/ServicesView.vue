@@ -6,10 +6,33 @@ import FeatureRow from '@/components/showcase/FeatureRow.vue'
 import AmenitiesSection from '@/components/showcase/AmenitiesSection.vue'
 import ShowcaseCta from '@/components/showcase/ShowcaseCta.vue'
 import { serviceHighlights, serviceAmenities } from '@/data/services'
+import { useHead } from '@unhead/vue'
+
+const SITE_URL = import.meta.env.VITE_SITE_URL ?? ''
 
 export default {
 	name: 'ServicesView',
 	components: { ShowcaseHero, ShowcaseIntro, FeatureRow, AmenitiesSection, ShowcaseCta },
+	setup() {
+		useHead({
+			title: "Nos services — L'Artichaut Hôtel",
+			meta: [
+				{ name: 'description', content: "Petit-déjeuner maison, spa, lounge, service en chambre… Découvrez tous les services de L'Artichaut pour un séjour d'exception." },
+				{ property: 'og:title', content: "Nos services — L'Artichaut Hôtel" },
+				{ property: 'og:description', content: "Du premier café à l'aube jusqu'au dernier verre au lounge, chaque service prolonge la même intention : prendre soin de vous." },
+				{ property: 'og:type', content: 'website' },
+				{ property: 'og:url', content: SITE_URL + '/services' },
+				{ property: 'og:image', content: SITE_URL + '/og-rooms.jpg' },
+				{ property: 'og:image:width', content: '1200' },
+				{ property: 'og:image:height', content: '630' },
+				{ property: 'og:locale', content: 'fr_FR' },
+				{ name: 'twitter:card', content: 'summary_large_image' },
+				{ name: 'twitter:title', content: "Nos services — L'Artichaut Hôtel" },
+				{ name: 'twitter:image', content: SITE_URL + '/og-rooms.jpg' },
+			],
+			link: [{ rel: 'canonical', href: SITE_URL + '/services' }],
+		})
+	},
 	data() {
 		return {
 			heroImage: interieurHotel,
