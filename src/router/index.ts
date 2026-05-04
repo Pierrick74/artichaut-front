@@ -89,25 +89,24 @@ const router = createRouter({
 		{
 			path: '/booking',
 			component: () => import('@/layouts/BookingLayout.vue'),
-			meta: { requiresAuth: true },
 			children: [
 				{
 					path: 'selection-date',
 					name: 'selection-date',
 					component: () => import('@/views/booking/BookingSelectView.vue'),
-					meta: { requiresAuth: true, title: "Choix des dates — L'Artichaut" },
+					meta: { title: "Choix des dates — L'Artichaut" },
 				},
 				{
 					path: 'selection-chambre',
 					name: 'selection-chambre',
 					component: () => import('@/views/booking/BookingRoomsView.vue'),
-					meta: { requiresAuth: true, title: "Choix de la chambre — L'Artichaut" },
+					meta: { title: "Choix de la chambre — L'Artichaut" },
 				},
 				{
 					path: 'selection-option-chambre',
 					name: 'selection-option-chambre',
 					component: () => import('@/views/booking/BookingOptionView.vue'),
-					meta: { requiresAuth: true, title: "Options — L'Artichaut" },
+					meta: { title: "Options — L'Artichaut" },
 				},
 				{
 					path: 'resume',
