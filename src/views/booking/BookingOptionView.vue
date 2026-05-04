@@ -58,7 +58,7 @@ export default {
 			</div>
 			<div class="flex w-full justify-center">
 				<Button
-					class="hover:bg-brand-primary bg-brand-hover text-brand-primary mx-auto w-full max-w-sm rounded-md py-3 font-semibold uppercase hover:text-white"
+					class="hover:bg-brand-primary bg-brand-hover text-brand-primary w-full rounded-md py-3 font-semibold uppercase hover:text-white lg:w-auto lg:px-10"
 					@click="continuer"
 				>
 					Continuer
