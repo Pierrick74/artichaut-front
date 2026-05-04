@@ -71,6 +71,8 @@ export default {
 			<img
 				:src="imageSrc"
 				:alt="roomType.typeName"
+				loading="lazy"
+				decoding="async"
 				class="aspect-4/5 w-full max-w-lg object-cover md:max-w-md"
 			/>
 		</div>

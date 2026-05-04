@@ -47,6 +47,8 @@ export default {
 				v-if="image"
 				:src="image"
 				:alt="imageAlt || title"
+				loading="lazy"
+				decoding="async"
 				class="aspect-4/5 w-full max-w-md object-cover md:max-w-md"
 			/>
 		</div>

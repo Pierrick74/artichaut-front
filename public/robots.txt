@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /booking/
+Disallow: /profil/
+
+Sitemap: https://front-2a-staging.le-campus.eu/sitemap.xml
