@@ -1,6 +1,5 @@
 <script lang="ts">
 import { Button } from '@/components/ui/button'
-import { useAuthentificationStore } from '@/stores/authentificationStore'
 import { RangeCalendar } from '@/components/ui/range-calendar'
 import router from '@/router'
 import ClientCounter from '@/components/ClientCounter.vue'
@@ -69,12 +68,6 @@ export default {
 	},
 
 	computed: {
-		name() {
-			return useAuthentificationStore().user.name
-		},
-		surname() {
-			return useAuthentificationStore().user.surname
-		},
 		aujourdHui() {
 			return today(getLocalTimeZone())
 		},
@@ -89,13 +82,13 @@ export default {
 			<RangeCalendar v-model="date" locale="fr-FR" :min-value="aujourdHui" />
 		</div>
 
-		<div class="flex w-full max-w-md flex-col gap-4">
+		<div class="flex w-full max-w-xs flex-col gap-4">
 			<ClientCounter label="Adultes" v-model="adultes" :min="1" />
 			<ClientCounter label="Enfants" subtitle="Jusqu'à 12 ans" v-model="enfants" />
 			<ClientCounter label="Bébé" subtitle="Jusqu'à 3 ans" v-model="bebes" />
 		</div>
 
-		<div class="flex w-full max-w-md flex-col gap-1">
+		<div class="flex w-full max-w-xs flex-col gap-1">
 			<Label for="mon-champ">Promocode</Label>
 			<Input id="mon-champ" v-model="promocode" placeholder="" @blur="verifierPromocode" />
 			<p v-if="promocodeChargement" class="text-sm text-gray-500">Vérification...</p>

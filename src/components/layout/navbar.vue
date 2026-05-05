@@ -72,11 +72,7 @@ export default {
 	},
 	methods: {
 		goToBooking() {
-			if (this.authStore.isAuthenticate) {
-				this.$router.push('/booking/selection-date')
-			} else {
-				this.$router.push({ path: '/connexion', query: { redirect: '/booking/selection-date' } })
-			}
+			this.$router.push({ path: '/booking/selection-date' })
 		},
 		deconnect() {
 			this.authStore.removeToken()
